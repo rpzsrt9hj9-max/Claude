@@ -1428,13 +1428,13 @@
         title: "3 → 10 Jan — Pic Puissance « Piste Noire » Cardio & Plio",
         desc: "Charge maximale en « descentes simulées » de 2 à 3 min (chaise + Skaters + Pop Squats sans pause) suivies d'un temps de télésiège. Deux jours durs puis un jour de récup.",
         cardio: "Pic HIIT Piste Noire", legs: "Combo Chaise + Sauts", knees: "Réception de velours", workoutType: "black_slope" },
-      { id: "p7", start: "2027-01-11", end: "2027-01-13", load: 40, shortName: "Affûtage #2 (-40%)",
-        title: "11 → 13 Jan — Affûtage #2 (Jambes de feu sans fatigue)",
-        desc: "Baisse de volume avant le 14 janvier : on garde le peps nerveux en vidant toute la fatigue du chantier et de l'entraînement.",
+      { id: "p7", start: "2027-01-11", end: "2027-01-13", load: 40, shortName: "Affûtage #2 • La Mongie",
+        title: "11 → 13 Jan — Fraîcheur avant La Mongie",
+        desc: "Lundi 11 : séance modérée (rien de nouveau). Mardi 12 : 20 min d'activation vive. Mercredi 13 : veille, mobilité seulement, sac prêt et coucher tôt (départ tôt, 2h30 de route).",
         cardio: "Tonicité courte", legs: "Zéro fatigue", knees: "Déverrouillés", workoutType: "taper" },
       { id: "peak2", start: "2027-01-14", end: "2027-01-14", load: 100, isPeak: true, shortName: "JOUR DE SKI #2",
-        title: "🏔️ 14 Janvier — JOUR DE SKI #2",
-        desc: "Deuxième échéance ski atteinte à 100% de tes moyens ! Échauffement Flash 4 min en bas des pistes et profite.",
+        title: "🏔️ 14 Janvier — La Mongie",
+        desc: "Aller-retour dans la journée (2h30 de route). Après la voiture, Flash 4 min en bas des pistes obligatoire : les jambes sont raides. Profite !",
         cardio: "Pleine caisse !", legs: "Puissance max", knees: "Solides & stables", workoutType: "peak_day" }
     ];
 
@@ -1450,7 +1450,7 @@
       "2026-12-30": ["hard", 80], "2026-12-31": ["recovery", 35], "2027-01-01": ["rest", 0], "2027-01-02": ["test", 50],
       "2027-01-03": ["medium", 65], "2027-01-04": ["hard", 90], "2027-01-05": ["medium", 65],
       "2027-01-06": ["hard", 95], "2027-01-07": ["medium", 70], "2027-01-08": ["hard", 100], "2027-01-09": ["medium", 65], "2027-01-10": ["recovery", 40],
-      "2027-01-11": ["taper", 55], "2027-01-12": ["taper", 40], "2027-01-13": ["mobility", 20],
+      "2027-01-11": ["medium", 60], "2027-01-12": ["taper", 40], "2027-01-13": ["mobility", 20],
       "2027-01-14": ["peak", 100]
     };
 
@@ -3956,6 +3956,8 @@
       if (day.adaptNote && !day.adaptNote.includes("rattrapée")) notes.unshift(day.adaptNote);
       if (day.shifted) notes.push(day.partner ? `Séance échangée avec le ${formatShortDayMonth(day.partner)}.` : "Séance intense décalée à demain : aujourd'hui, récup.");
       if (p.t.d.phase.id === "trip") notes.push(tripNote(iso));
+      if (p.t.d.phase.id === "peak2") notes.push("La Mongie, aller-retour dans la journée : grignote et bois sur la route. En arrivant, Flash 4 min (2h30 de voiture = jambes raides). Pause toutes les 1h30. Avant de reprendre la voiture : 5 min d'étirements (psoas, mollets), et décompression ce soir.");
+      if (iso === "2027-01-13") notes.push("Veille de La Mongie : sac et skis prêts ce soir, coucher tôt pour le départ.");
       $("gNotes").textContent = notes.join(" ");
       $("gNotes").classList.toggle("hidden", !notes.length);
 
