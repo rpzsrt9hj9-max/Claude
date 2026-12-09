@@ -252,6 +252,24 @@
         </div>
       </div>
 
+      <!-- DEMAIN -->
+      <div id="tomorrowCard" class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">DEMAIN</span>
+            <h3 id="tmTitle" class="text-sm font-black text-white mt-0.5"></h3>
+          </div>
+          <button onclick="selectPlanDayAndPreview(addDaysISO(realTodayISO(), 1))" class="text-[11px] font-bold text-slate-300 bg-alpine-bg border border-alpine-border px-2.5 py-1 rounded-xl shrink-0">Voir en détail →</button>
+        </div>
+        <div id="tmRows" class="space-y-1"></div>
+        <div id="tmBring" class="hidden rounded-xl border border-amber-400/50 bg-amber-400/10 px-3 py-2"></div>
+        <div class="flex gap-2">
+          <button onclick="copyAgenda(1, this)" class="flex-1 py-2.5 rounded-xl bg-alpine-bg border border-alpine-border text-[11px] font-black text-slate-200">📋 Copier demain pour Claude</button>
+          <button onclick="copyAgenda(3, this)" class="flex-1 py-2.5 rounded-xl bg-alpine-bg border border-alpine-border text-[11px] font-black text-slate-200">📋 Les 3 prochains jours</button>
+        </div>
+        <p class="text-[10px] text-slate-500 leading-snug">À coller dans une conversation avec Claude pour organiser ta journée. Le plan est aussi enregistré sur ton compte (document « agenda » de l'app).</p>
+      </div>
+
       <!-- + AJOUTER UN STACK -->
       <div id="stackCard" class="bg-alpine-card border border-alpine-orange/50 rounded-3xl p-4 space-y-2.5">
         <div>
@@ -4357,12 +4375,98 @@ type : flow = mobilité, work = effort musculaire, pulse = effort cardio, rest =
       openWorkoutPlayer("stack", null, { custom: lastClaudeSnack });
     }
 
+    // =======================================================================
+    // 14. DEMAIN & AGENDA PARTAGEABLE (pour organiser ta journée avec Claude)
+    // =======================================================================
+    function agendaDay(iso) {
+      const p = planDay(iso);
+      const sc = state.schedule;
+      const type = p.t.type;
+      const work = isWorkDay(iso), gym = isGymDay(iso);
+      const items = [];
+      p.blocks.forEach(b => {
+        const a = b.alloc, tot = a.cardio + a.force;
+        if (b.kind === "wake") { const m = work ? 4 : 15; items.push({ start: b.t, min: m, what: `${b.label} (${m} min, classique = cardio ou lymphatique = réveil doux)` }); }
+        else if (b.kind === "gym") items.push({ start: b.t, min: sc.maxGym, what: `SALLE DE SPORT ${sc.maxGym} min (charges + vélo/rameur)` });
+        else if (b.kind === "stack" && tot >= 60) items.push({ start: b.t, min: Math.round(tot / 60), what: `${b.label} ≈ ${Math.round(tot / 60)} min (${blockAllocTxt(a)})${b.evening ? ", sans cardio intense" : ""}` });
+        else if (b.kind === "decomp") items.push({ start: b.t, min: 12, what: "Décompression avant de dormir (12 min, détente)" });
+        else if (b.kind === "flash") items.push({ start: b.t, min: 4, what: "Flash bas des pistes (4 min)" });
+        else if (b.kind === "ski") items.push({ start: b.t, min: 0, what: "Journée de ski" });
+      });
+      const bring = [];
+      if (gym) bring.push(`Sac de salle : tenue, baskets, serviette, gourde, cadenas. Salle vers ${fmtMin(toMin(sc.leave) + 30)} après la dépose des enfants, fin vers ${fmtMin(toMin(sc.leave) + 30 + sc.maxGym)}${work ? ` : arrivée au chantier vers ${fmtMin(toMin(sc.leave) + 30 + sc.maxGym + 20)} au lieu de ${sc.workStart}` : ""}.`);
+      if (work && !gym && p.t.total) bring.push("Stacks sur le chantier : prévois une tenue où tu peux bouger (et les haltères dans la voiture si tu veux t'en servir).");
+      if (type === "peak") bring.push(iso === PEAK_2_DATE ? "La Mongie : skis, chaussures, casque, gants, masque, forfait, en-cas et eau pour la route (2h30)." : "Ski : en-cas et eau dans le sac, crème solaire, décompression le soir.");
+      if (type === "mobility") bring.push(iso === "2026-12-18" || iso === "2026-12-19" ? "Trajet : 3 min de mobilité à chaque pause (chevilles, hanches, dos)." : "Veille : sac prêt, coucher tôt.");
+      const day = getDayPlan(iso);
+      return { iso, label: formatFrenchDate(iso), type, typeLabel: DAY_TYPES[type].label, work, gym, targetMin: Math.round(p.t.total / 60),
+        cardioMin: Math.round(p.t.cardio / 60), forceMin: Math.round(p.t.force / 60), items, bring,
+        note: type === "peak" ? (day.phase.id === "trip" ? tripNote(iso) : "") : DAY_TYPES[type].note };
+    }
+
+    function agendaText(n) {
+      const sc = state.schedule;
+      const lines = [`Mon programme sportif (préparation ski) — horaires habituels : réveil ${sc.wake}, départ ${sc.leave} (dépose des enfants), chantier ${sc.workStart}-${sc.workEnd}, dispo le soir ${sc.eveningFree}, coucher ${sc.bed}.`,
+        "Les stacks sont des mini-séances flexibles : je peux les décaler dans la journée, l'important est de faire les minutes prévues (cardio de préférence avant 20h)."];
+      for (let i = 1; i <= n; i++) {
+        const iso = addDaysISO(realTodayISO(), i);
+        if (!DAY_PLAN[iso]) continue;
+        const a = agendaDay(iso);
+        lines.push("", `## ${a.label} — ${a.typeLabel}${a.work ? ", chantier" : ", pas de chantier"}${a.gym ? ", SALLE" : ""}`);
+        if (a.targetMin) lines.push(`Objectif : ${a.targetMin} min d'exercice (cardio ${a.cardioMin}, force ${a.forceMin}).`);
+        a.items.forEach(it => lines.push(`- ${fmtMin(it.start)}${it.min ? `-${fmtMin(it.start + it.min)}` : ""} : ${it.what}`));
+        a.bring.forEach(b => lines.push(`À prévoir : ${b}`));
+      }
+      return lines.join("\n");
+    }
+
+    async function copyAgenda(n, btn) {
+      const txt = agendaText(n);
+      try { await navigator.clipboard.writeText(txt); showToast("Copié : colle-le dans ta conversation avec Claude", "📋"); }
+      catch (e) {
+        const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); showToast("Copié : colle-le dans ta conversation avec Claude", "📋"); } catch (e2) { showToast("Copie impossible sur cet appareil", "⚠️"); }
+        ta.remove();
+      }
+    }
+
+    function renderTomorrow() {
+      const t = addDaysISO(realTodayISO(), 1);
+      const show = Boolean(DAY_PLAN[t]) && state.selectedDate === realTodayISO();
+      $("tomorrowCard").classList.toggle("hidden", !show);
+      if (!show) return;
+      const a = agendaDay(t);
+      $("tmTitle").textContent = `${formatShortDayMonth(t)} • ${a.typeLabel}${a.gym ? " • 🏋️ salle" : ""}${a.targetMin ? ` • ${a.targetMin} min` : ""}`;
+      $("tmRows").innerHTML = a.items.map(it => `<div class="flex gap-2 text-[11px]"><span class="font-black tabular-nums text-white w-11 shrink-0">${fmtMin(it.start)}</span><span class="text-slate-300">${esc(it.what)}</span></div>`).join("");
+      $("tmBring").classList.toggle("hidden", !a.bring.length);
+      $("tmBring").innerHTML = a.bring.map(b => `<p class="text-[11px] font-bold text-amber-200 leading-snug">🎒 ${esc(b)}</p>`).join("");
+      scheduleAgendaPush();
+    }
+
+    // Enregistre les 3 prochains jours sur ton compte (lisible par Claude avec l'accès aux données de l'app)
+    let agendaTimer = null, lastAgenda = "";
+    function scheduleAgendaPush() {
+      clearTimeout(agendaTimer);
+      agendaTimer = setTimeout(async () => {
+        if (!cloud.db || !cloud.uid || !cloud.prefsLive) return;
+        const days = [0, 1, 2, 3].map(i => addDaysISO(realTodayISO(), i)).filter(d => DAY_PLAN[d]).map(agendaDay);
+        const text = agendaText(3);
+        const key = JSON.stringify(days);
+        if (key === lastAgenda) return;
+        try {
+          await cloud.db.collection("data/users/" + cloud.uid).doc("agenda").set({ updatedAt: Date.now(), today: realTodayISO(), text, days });
+          lastAgenda = key;
+        } catch (e) { /* hors ligne : réessai au prochain rendu */ }
+      }, 3000);
+    }
+
     function renderAll() {
       renderHeader();
       renderTodayView();
       renderGauges();
       renderDay();
       renderStackCard();
+      renderTomorrow();
       renderScheduleCard();
       renderTestView();
       renderVisualLibraryView();
