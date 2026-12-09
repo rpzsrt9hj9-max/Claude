@@ -563,13 +563,16 @@
         </div>
         <div class="grid grid-cols-2 gap-2">
           <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Réveil</span><input id="schWake" type="time" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></label>
-          <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Début chantier</span><input id="schWorkStart" type="time" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></label>
-          <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Retour du chantier</span><input id="schWorkEnd" type="time" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></label>
+          <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Départ de la maison</span><input id="schLeave" type="time" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></label>
+          <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Arrivée chantier</span><input id="schWorkStart" type="time" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></label>
+          <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Départ du chantier</span><input id="schWorkEnd" type="time" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></label>
+          <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Dispo le soir (après le rush)</span><input id="schEveningFree" type="time" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></label>
           <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Coucher</span><input id="schBed" type="time" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></label>
         </div>
         <div>
           <span class="block text-[11px] font-bold text-slate-300 mb-1.5">Quand faire le bloc ski les jours de chantier ?</span>
-          <div id="slotChips" class="grid grid-cols-3 gap-1.5"></div>
+          <p class="text-[10px] text-slate-400 mb-1.5 leading-snug">Auto : l'intense le soir (pas de jambes cramées avant une journée physique), le modéré et le léger en arrivant sur le chantier.</p>
+          <div id="slotChips" class="flex flex-wrap gap-1.5"></div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Temps max (jour de chantier)</span><select id="schMaxWork" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></select></label>
@@ -1348,17 +1351,19 @@
 
     const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
     const CAP_CHOICES = [10, 15, 20, 25, 30, 40, 45, 60];
+    const SLOT_KEYS = ["auto", "morning", "arrival", "noon", "evening"];
     function freshSchedule() {
-      return { workDays: [1, 2, 3, 4, 5], wake: "06:00", workStart: "07:30", workEnd: "17:00", bed: "22:30", skiSlot: "evening", maxWork: 25, maxOff: 40 };
+      return { v: 2, workDays: [1, 2, 3, 4, 5], wake: "07:30", leave: "08:15", workStart: "09:15", workEnd: "17:45", eveningFree: "20:30", bed: "22:30", skiSlot: "auto", maxWork: 30, maxOff: 40 };
     }
     function sanitizeSchedule(x) {
       const d = freshSchedule();
-      if (!x || typeof x !== "object") return d;
+      if (!x || typeof x !== "object" || x.v !== 2) return d; // anciens horaires génériques : remplacés par les tiens
       const t = k => (TIME_RE.test(x[k]) ? x[k] : d[k]);
       return {
         workDays: Array.isArray(x.workDays) ? [...new Set(x.workDays.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6))].sort() : d.workDays,
-        wake: t("wake"), workStart: t("workStart"), workEnd: t("workEnd"), bed: t("bed"),
-        skiSlot: oneOf(x.skiSlot, ["morning", "noon", "evening"], d.skiSlot),
+        v: 2,
+        wake: t("wake"), leave: t("leave"), workStart: t("workStart"), workEnd: t("workEnd"), eveningFree: t("eveningFree"), bed: t("bed"),
+        skiSlot: oneOf(x.skiSlot, SLOT_KEYS, d.skiSlot),
         maxWork: CAP_CHOICES.includes(Number(x.maxWork)) ? Number(x.maxWork) : d.maxWork,
         maxOff: CAP_CHOICES.includes(Number(x.maxOff)) ? Number(x.maxOff) : d.maxOff
       };
@@ -1820,7 +1825,24 @@
     }
 
     // Temps disponible pour le bloc ski selon tes horaires
-    function getSkiCap(iso) { return getSkiCapFor(isWorkDay(iso)); }
+    // Où et combien de temps pour le bloc ski ce jour-là
+    // auto : séance intense le soir (pas avant une journée physique de chantier), le reste en arrivant sur le chantier
+    function resolveSkiSlot(iso, type) {
+      const sc = state.schedule;
+      const wake = toMin(sc.wake), leave = toMin(sc.leave), free = toMin(sc.eveningFree), bed = toMin(sc.bed);
+      if (!isWorkDay(iso)) return { slot: "off", t: Math.max(wake + 150, 10 * 60), cap: sc.maxOff };
+      const eveningRoom = bed - free - 45;
+      let slot = sc.skiSlot;
+      if (slot === "auto") slot = type === "hard" && eveningRoom >= 15 ? "evening" : "arrival";
+      const at = {
+        morning: { t: wake + 10, cap: Math.min(sc.maxWork, Math.max(10, leave - wake - 20)) },
+        arrival: { t: toMin(sc.workStart), cap: sc.maxWork },
+        noon: { t: 12 * 60 + 15, cap: Math.min(sc.maxWork, 25) },
+        evening: { t: free, cap: Math.min(sc.maxWork, Math.max(10, eveningRoom)) }
+      }[slot];
+      return { slot, ...at };
+    }
+    function getSkiCap(iso) { return resolveSkiSlot(iso, getDayPlan(iso).type).cap * 60; }
 
     function phaseAvgLoad(p) {
       const loads = Object.keys(DAY_PLAN).filter(d => d >= p.start && d <= p.end).map(getBasePlan).filter(b => b.type !== "rest").map(b => b.load);
@@ -3186,7 +3208,7 @@
       const sc = state.schedule;
       const day = getDayPlan(iso);
       const work = isWorkDay(iso);
-      const wake = toMin(sc.wake), ws = toMin(sc.workStart), we = toMin(sc.workEnd), bed = toMin(sc.bed);
+      const wake = toMin(sc.wake), leave = toMin(sc.leave), bed = toMin(sc.bed);
       const done = sessionsOn(iso);
       const items = [];
       if (day.type === "peak") {
@@ -3194,16 +3216,17 @@
         items.push({ t: bed - 45, key: "evening", label: "Décompression du soir (prioritaire en séjour)", done: done.some(s => s.type === "evening") });
         return { day, work, items };
       }
-      const skiMorning = work && sc.skiSlot === "morning";
+      const slot = resolveSkiSlot(iso, day.type);
       const lightDay = ["rest", "taper", "mobility", "test"].includes(day.type);
-      if (!skiMorning) {
-        const shortMorning = lightDay || (work && ws - wake - 35 < 15);
+      if (!(slot.slot === "morning" && day.type !== "rest")) {
+        const shortMorning = lightDay || (work && leave - wake < 60);
         items.push({ t: wake + 10, key: shortMorning ? "morning_short" : "morning", label: shortMorning ? "Réveil express (4 min)" : "Séance du matin", done: done.some(s => MORNING_KEYS.includes(s.type)) });
       }
       if (day.type !== "rest") {
-        const t = !work ? Math.max(wake + 150, 10 * 60) : sc.skiSlot === "morning" ? wake + 10 : sc.skiSlot === "noon" ? 12 * 60 + 15 : we + 40;
         const mins = Math.round(totalWorkoutSeconds(buildDailySkiBlock(iso)) / 60);
-        items.push({ t, key: "ski_daily", label: `Bloc ski : ${DAY_TYPES[day.type].label.toLowerCase()} (${mins} min)`, done: done.some(s => s.type === "ski_daily"), main: true });
+        const where = { arrival: " • en arrivant au chantier", evening: " • ce soir", noon: " • pause midi", morning: " • avant de partir", off: "" }[slot.slot];
+        items.push({ t: slot.t, key: "ski_daily", label: `Bloc ski : ${DAY_TYPES[day.type].label.toLowerCase()} (${mins} min)${where}`, done: done.some(s => s.type === "ski_daily"), main: true,
+          hint: slot.slot === "arrival" ? "Avant d'attaquer le chantier : garde ta veste les 3 premières minutes s'il fait froid, sol plat et sec, chaussures de sécu OK." : "" });
       }
       items.push({ t: bed - 45, key: "evening", label: "Décompression du soir", done: done.some(s => s.type === "evening") });
       items.sort((a, b) => a.t - b.t);
@@ -3216,7 +3239,7 @@
       const { day, work, items } = buildTimeline(iso);
       const now = nowMin();
       const isToday = iso === today;
-      $("timelineTitle").textContent = `${isToday ? "Aujourd'hui" : formatShortDayMonth(iso)} • ${day.type === "peak" ? "jour de ski" : work ? "jour de chantier" : "jour sans chantier"}`;
+      $("timelineTitle").textContent = `${isToday ? "Aujourd'hui" : formatShortDayMonth(iso)} • ${day.type === "peak" ? "jour de ski" : work ? `chantier ${state.schedule.workStart}→${state.schedule.workEnd}` : "jour sans chantier"}`;
 
       const banner = $("adaptBanner");
       const shiftedTxt = day.shifted ? (day.partner ? `Séance décalée (échange avec le ${formatShortDayMonth(day.partner)}).` : "Séance intense décalée à demain : aujourd'hui, récup.") : "";
@@ -3225,7 +3248,7 @@
       banner.classList.toggle("hidden", !bTxt);
 
       // Prochain élément à faire : le bloc ski reste prioritaire tant que la soirée le permet
-      const bedLimit = toMin(state.schedule.bed) - 90;
+      const bedLimit = toMin(state.schedule.bed) - 60;
       const pending = it => !it.done && (it.main ? now < bedLimit || it.t >= now : it.t + 60 >= now);
       const nextIdx = isToday ? items.findIndex(pending) : -1;
       $("timelineList").innerHTML = items.map((it, i) => {
@@ -3240,7 +3263,8 @@
           <div class="flex items-center gap-2.5 rounded-2xl border px-3 py-2 ${i === nextIdx ? "border-alpine-cyan/60" : "border-alpine-border"} bg-alpine-bg/50">
             <span class="text-xs font-black tabular-nums text-white w-11 shrink-0">${fmtMin(it.t)}</span>
             <div class="min-w-0 flex-1">
-              <span class="block text-xs font-bold ${it.main ? "text-white" : "text-slate-300"} truncate">${esc(it.label)}</span>
+              <span class="block text-xs font-bold ${it.main ? "text-white" : "text-slate-300"} leading-snug">${esc(it.label)}</span>
+              ${it.hint && !it.done ? `<span class="block text-[10px] text-slate-400 leading-snug mt-0.5">${esc(it.hint)}</span>` : ""}
               <span class="inline-block mt-0.5 text-[9px] font-black uppercase px-1.5 py-0.5 rounded border ${cls}">${status}</span>
             </div>
             ${it.done || iso > today ? "" : `<button onclick="openWorkoutPlayer('${it.key}')" class="shrink-0 px-2.5 py-1.5 rounded-xl ${i === nextIdx ? "bg-alpine-cyan text-slate-950" : "bg-alpine-card border border-alpine-border text-slate-200"} text-[11px] font-black">▶</button>`}
@@ -3249,7 +3273,7 @@
 
       // Soirée bien entamée et bloc pas fait : proposer version courte ou décalage
       const ski = items.find(it => it.key === "ski_daily");
-      const late = isToday && ski && !ski.done && (day.type === "hard" || day.type === "medium") && now >= toMin(state.schedule.bed) - 90;
+      const late = isToday && ski && !ski.done && (day.type === "hard" || day.type === "medium") && now >= toMin(state.schedule.bed) - 60;
       $("lateBanner").classList.toggle("hidden", !late);
       if (late) $("lateText").textContent = `Il est ${fmtMin(now)} et le bloc ski n'est pas fait. Mieux vaut 10 min bien faites que rien, ou décale-le à demain (le plan s'ajuste tout seul).`;
 
@@ -3333,7 +3357,8 @@
     function onScheduleInput() {
       const next = sanitizeSchedule({
         ...state.schedule,
-        wake: $("schWake").value, workStart: $("schWorkStart").value, workEnd: $("schWorkEnd").value, bed: $("schBed").value,
+        wake: $("schWake").value, leave: $("schLeave").value, workStart: $("schWorkStart").value, workEnd: $("schWorkEnd").value,
+        eveningFree: $("schEveningFree").value, bed: $("schBed").value,
         maxWork: Number($("schMaxWork").value), maxOff: Number($("schMaxOff").value)
       });
       state.schedule = next;
@@ -3351,24 +3376,21 @@
       setIfIdle("schWake", sc.wake);
       setIfIdle("schWorkStart", sc.workStart);
       setIfIdle("schWorkEnd", sc.workEnd);
+      setIfIdle("schLeave", sc.leave);
+      setIfIdle("schEveningFree", sc.eveningFree);
       setIfIdle("schBed", sc.bed);
       const opts = v => CAP_CHOICES.map(c => `<option value="${c}" ${c === v ? "selected" : ""} class="bg-slate-900">${c} min</option>`).join("");
       if (document.activeElement !== $("schMaxWork")) $("schMaxWork").innerHTML = opts(sc.maxWork);
       if (document.activeElement !== $("schMaxOff")) $("schMaxOff").innerHTML = opts(sc.maxOff);
-      const slots = [["morning", "🌅 Matin"], ["noon", "🥪 Midi"], ["evening", "🌙 Soir"]];
-      $("slotChips").innerHTML = slots.map(([k, l]) => `<button type="button" onclick="setSkiSlot('${k}')" class="py-2 rounded-xl border text-xs font-black ${sc.skiSlot === k ? "bg-alpine-cyan/15 border-alpine-cyan text-alpine-cyan" : "bg-alpine-bg border-alpine-border text-slate-400"}">${l}</button>`).join("");
-      const capW = Math.round(getSkiCapFor(true) / 60);
-      const slotTxt = sc.skiSlot === "morning" ? `le matin avant le chantier (${fmtMin(toMin(sc.wake) + 10)})` : sc.skiSlot === "noon" ? "à la pause de midi" : `le soir en rentrant (${fmtMin(toMin(sc.workEnd) + 40)})`;
-      $("scheduleSummary").textContent = `Jours de chantier : bloc ski ${slotTxt}, ${capW} min max. Jours sans chantier : ${sc.maxOff} min max, vers ${fmtMin(Math.max(toMin(sc.wake) + 150, 600))}. Décompression à ${fmtMin(toMin(sc.bed) - 45)}.`;
+      const slots = [["auto", "✨ Auto (conseillé)"], ["arrival", "🏗️ Arrivée chantier"], ["noon", "🥪 Midi"], ["evening", "🌙 Soir"], ["morning", "🌅 Avant de partir"]];
+      $("slotChips").innerHTML = slots.map(([k, l]) => `<button type="button" onclick="setSkiSlot('${k}')" class="px-3 py-2 rounded-xl border text-xs font-black ${sc.skiSlot === k ? "bg-alpine-cyan/15 border-alpine-cyan text-alpine-cyan" : "bg-alpine-bg border-alpine-border text-slate-400"}">${l}</button>`).join("");
+      const sum = s => `${fmtMin(s.t)}, ${s.cap} min max`;
+      const anyWork = [...Array(14)].map((_, i) => addDaysISO(realTodayISO(), i)).find(d => isWorkDay(d)) || realTodayISO();
+      const hard = resolveSkiSlot(anyWork, "hard"), med = resolveSkiSlot(anyWork, "medium");
+      const morningTxt = toMin(sc.leave) - toMin(sc.wake) < 60 ? "réveil express 4 min" : "séance du matin complète";
+      $("scheduleSummary").textContent = `Jours de chantier : ${morningTxt} à ${fmtMin(toMin(sc.wake) + 10)} • séance intense à ${sum(hard)} • séance modérée/légère à ${sum(med)}. Jours sans chantier : vers ${fmtMin(Math.max(toMin(sc.wake) + 150, 600))}, ${sc.maxOff} min max. Décompression à ${fmtMin(toMin(sc.bed) - 45)}.`;
     }
 
-    function getSkiCapFor(work) {
-      const sc = state.schedule;
-      let cap = work ? sc.maxWork : sc.maxOff;
-      if (work && sc.skiSlot === "morning") cap = Math.min(cap, Math.max(10, toMin(sc.workStart) - toMin(sc.wake) - 35));
-      if (work && sc.skiSlot === "noon") cap = Math.min(cap, 20);
-      return cap * 60;
-    }
 
     // Rafraîchit statut « à suivre / en retard » chaque minute (et au changement de jour)
     let lastTickDay = realTodayISO();
