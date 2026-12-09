@@ -1,0 +1,2727 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>APEX SKI PREP — V1 | Démos Visuelles & Double Pic 19 Déc & 14 Jan</title>
+  <meta name="claude:search" content="Application de préparation physique au ski, en français : test initial, plan de 39 jours avec deux pics, séances chronométrées avec une démonstration animée de chaque exercice. Interface sombre pensée pour le téléphone, avec un chronomètre plein écran. Les tests, les réglages et les séances validées sont enregistrés d'une visite à l'autre, avec sauvegarde à copier.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            alpine: {
+              bg: '#0B111E', card: '#131D31', cardLight: '#1A2742', border: '#233454',
+              cyan: '#00E5FF', orange: '#FF6B2C', emerald: '#10B981'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #0B111E; color: #F1F5F9; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes calfBounce { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-13px); } }
+    @keyframes heelLift { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-22deg); } }
+    @keyframes armCircleLeft { 0%, 100% { transform: rotate(15deg); } 50% { transform: rotate(155deg); } }
+    @keyframes armCircleRight { 0%, 100% { transform: rotate(-15deg); } 50% { transform: rotate(-155deg); } }
+    @keyframes hipOpenLeg { 0%, 100% { transform: translate(0px, 0px) rotate(0deg); } 35% { transform: translate(0px, -18px) rotate(8deg); } 70% { transform: translate(18px, -16px) rotate(-32deg); } }
+    @keyframes breathRibs { 0%, 100% { transform: scale(1); opacity: 0.55; } 50% { transform: scale(1.18); opacity: 0.95; } }
+    @keyframes shrugShoulders { 0%, 100% { transform: translateY(2px); } 45%, 55% { transform: translateY(-10px); } }
+    @keyframes torsoTwist { 0%, 100% { transform: translateX(0px) scaleX(1); } 25% { transform: translateX(-6px) scaleX(0.88); } 75% { transform: translateX(6px) scaleX(0.88); } }
+    @keyframes armWhip { 0%, 100% { transform: translateX(0px); } 25% { transform: translateX(-18px); } 75% { transform: translateX(18px); } }
+    @keyframes ankleShinFwd { 0%, 100% { transform: rotate(0deg); } 55% { transform: rotate(22deg); } }
+    @keyframes ankleBodyFwd { 0%, 100% { transform: translate(0px, 0px); } 55% { transform: translate(16px, 8px); } }
+    @keyframes latLungeShift { 0%, 100% { transform: translate(0px, 0px); } 30% { transform: translate(20px, 14px); } 50% { transform: translate(0px, 0px); } 80% { transform: translate(-20px, 14px); } }
+    @keyframes squatDown { 0%, 100% { transform: translate(0px, 0px); } 65% { transform: translate(-8px, 26px); } 80% { transform: translate(-8px, 26px); } }
+    @keyframes plankTapLeft { 0%, 45%, 100% { transform: translate(0px, 0px); } 20%, 30% { transform: translate(18px, -22px); } }
+    @keyframes plankTapRight { 0%, 50%, 95%, 100% { transform: translate(0px, 0px); } 70%, 80% { transform: translate(-18px, -22px); } }
+    @keyframes skaterHop { 0%, 100% { transform: translate(-20px, 4px); } 25% { transform: translate(0px, -12px); } 50% { transform: translate(20px, 4px); } 75% { transform: translate(0px, -12px); } }
+    @keyframes popSquatJump { 0%, 100% { transform: translateY(14px); } 35% { transform: translateY(-18px); } 65% { transform: translateY(16px); } }
+    @keyframes pulseGlow { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    @keyframes stepDownControl { 0%, 100% { transform: translateY(0px); } 55% { transform: translateY(18px); } }
+    @keyframes revLungeDip { 0%, 100% { transform: translate(0px, 0px); } 55% { transform: translate(-6px, 20px); } }
+    @keyframes catCowMid { 0%, 100% { transform: translateY(-9px); } 50% { transform: translateY(9px); } }
+    @keyframes psoasPush { 0%, 100% { transform: translateX(0px); } 55% { transform: translateX(12px); } }
+    @keyframes supineKneeDrop { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(24deg); } }
+    @keyframes flowUpArrows { 0% { transform: translateY(14px); opacity: 0.1; } 50% { opacity: 0.95; } 100% { transform: translateY(-18px); opacity: 0.1; } }
+
+    .anim-calf-body { animation: calfBounce 1.3s ease-in-out infinite; }
+    .anim-heel { animation: heelLift 1.3s ease-in-out infinite; transform-box: fill-box; transform-origin: right bottom; }
+    .anim-arm-l { animation: armCircleLeft 1.3s ease-in-out infinite; transform-origin: 76px 56px; }
+    .anim-arm-r { animation: armCircleRight 1.3s ease-in-out infinite; transform-origin: 104px 56px; }
+    .anim-hip-leg { animation: hipOpenLeg 2.1s ease-in-out infinite; transform-origin: 96px 92px; }
+    .anim-ribs { animation: breathRibs 2.8s ease-in-out infinite; transform-origin: 90px 74px; }
+    .anim-shrug { animation: shrugShoulders 2.8s ease-in-out infinite; }
+    .anim-twist { animation: torsoTwist 2.2s ease-in-out infinite; transform-origin: 90px 75px; }
+    .anim-whip { animation: armWhip 2.2s ease-in-out infinite; }
+    .anim-shin-fwd { animation: ankleShinFwd 2.2s ease-in-out infinite; transform-origin: 92px 142px; }
+    .anim-body-fwd { animation: ankleBodyFwd 2.2s ease-in-out infinite; }
+    .anim-lat-shift { animation: latLungeShift 3.2s ease-in-out infinite; }
+    .anim-squat { animation: squatDown 2.8s ease-in-out infinite; }
+    .anim-plank-l { animation: plankTapLeft 2.4s ease-in-out infinite; }
+    .anim-plank-r { animation: plankTapRight 2.4s ease-in-out infinite; }
+    .anim-skater { animation: skaterHop 1.8s ease-in-out infinite; }
+    .anim-popsquat { animation: popSquatJump 1.6s ease-in-out infinite; }
+    .anim-glow { animation: pulseGlow 1.3s ease-in-out infinite; }
+    .anim-stepdown { animation: stepDownControl 2.4s ease-in-out infinite; }
+    .anim-revlunge { animation: revLungeDip 2.5s ease-in-out infinite; }
+    .anim-catcow { animation: catCowMid 2.8s ease-in-out infinite; }
+    .anim-psoas { animation: psoasPush 2.8s ease-in-out infinite; }
+    .anim-supine { animation: supineKneeDrop 3.2s ease-in-out infinite; transform-origin: 90px 104px; }
+    .anim-flow-up { animation: flowUpArrows 2s linear infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      [class*="anim-"] { animation-duration: 6s !important; }
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen pb-24 selection:bg-alpine-cyan selection:text-slate-950">
+
+  <!-- TOAST -->
+  <div id="toastWrap" class="fixed top-3 left-1/2 -translate-x-1/2 z-[90] w-11/12 max-w-md pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+    <div class="bg-alpine-cardLight border border-alpine-cyan/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 pointer-events-auto">
+      <span id="toastIcon" class="text-lg">⚡</span>
+      <p id="toastText" class="text-xs sm:text-sm font-bold leading-snug"></p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-30 bg-alpine-bg/95 backdrop-blur-md border-b border-alpine-border/80 px-3.5 pt-3 pb-2.5">
+    <div class="max-w-lg mx-auto space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-alpine-cyan/20 to-alpine-orange/20 border border-alpine-cyan/40 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-alpine-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+              <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19" stroke="#FF6B2C"/>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-sm font-black tracking-wider text-white">APEX SKI PREP</h1>
+              <span class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-alpine-cyan/15 text-alpine-cyan border border-alpine-cyan/30">V1</span>
+              <span id="wakeBadge" class="hidden items-center gap-1 px-1.5 py-0.5 rounded-md bg-alpine-emerald/15 border border-alpine-emerald/40 text-[9px] font-extrabold text-alpine-emerald">
+                <i class="w-1.5 h-1.5 rounded-full bg-alpine-emerald animate-pulse inline-block"></i>ÉCRAN ON
+              </span>
+            </div>
+            <div class="flex items-center gap-1.5 mt-0.5">
+              <button id="syncBadge" onclick="openDataCard()" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap">SYNC…</button>
+              <p class="text-[10px] text-slate-400 font-medium truncate">Caisse • Cuisses • Genoux</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="headerProfileBadge" onclick="switchTab('test')" class="px-2.5 py-1.5 rounded-xl border text-left transition active:scale-95"></button>
+          <button id="soundBtn" aria-label="Activer ou couper les bips" class="p-2 rounded-xl bg-alpine-card border border-alpine-border text-alpine-cyan hover:border-alpine-cyan/60 transition">
+            <svg id="iconSoundOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg id="iconSoundOff" class="w-4 h-4 hidden text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="jumpToPlanDate('2026-12-19')" class="bg-alpine-card border border-alpine-orange/40 rounded-xl px-2.5 py-1.5 text-left hover:border-alpine-orange transition">
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">SKI #1 • 19 DÉC</span>
+            <span class="text-[10px]">🎿</span>
+          </div>
+          <span id="countdownPeak1" class="block text-sm font-black text-alpine-orange tabular-nums mt-0.5">J-12</span>
+        </button>
+        <button onclick="jumpToPlanDate('2027-01-14')" class="bg-alpine-card border border-alpine-cyan/40 rounded-xl px-2.5 py-1.5 text-left hover:border-alpine-cyan transition">
+          <div class="flex items-center justify-between">
+            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">SKI #2 • 14 JAN</span>
+            <span class="text-[10px]">🏔️</span>
+          </div>
+          <span id="countdownPeak2" class="block text-sm font-black text-alpine-cyan tabular-nums mt-0.5">J-38</span>
+        </button>
+        <button onclick="switchTab('plan')" class="bg-alpine-card border border-alpine-border rounded-xl px-2.5 py-1.5 text-left hover:border-slate-500 transition">
+          <div class="flex items-center justify-between gap-1">
+            <span id="headerPhaseShort" class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400 truncate">CHARGE JOUR</span>
+            <span id="headerLoadValue" class="text-[10px] font-black text-alpine-emerald tabular-nums">65%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1.5">
+            <div id="headerLoadBar" class="h-full bg-alpine-cyan rounded-full transition-all duration-300" style="width: 65%"></div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-lg mx-auto px-3.5 pt-4 space-y-4">
+
+    <!-- VUE 1 : AUJOURD'HUI -->
+    <section id="view-today" class="space-y-4">
+
+      <!-- Reprise d'une séance interrompue -->
+      <div id="resumeCard" class="hidden bg-alpine-card border-2 border-alpine-cyan rounded-3xl p-4 space-y-3 shadow-xl">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">SÉANCE INTERROMPUE</span>
+          <h3 id="resumeTitle" class="text-sm font-black text-white mt-0.5">Séance</h3>
+          <p id="resumeDetail" class="text-[11px] text-slate-400 mt-0.5"></p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="discardResume(this)" class="px-3.5 py-3 rounded-2xl bg-alpine-bg border border-alpine-border text-xs font-extrabold text-slate-300">Abandonner</button>
+          <button onclick="resumeWorkout()" class="flex-1 py-3 rounded-2xl bg-alpine-cyan text-slate-950 font-black text-xs">▶ REPRENDRE OÙ J'EN ÉTAIS</button>
+        </div>
+      </div>
+
+      <div id="testCalloutCard" class="bg-gradient-to-br from-alpine-orange/25 via-alpine-card to-alpine-card border-2 border-alpine-orange rounded-3xl p-4 shadow-xl">
+        <div class="flex items-center gap-3">
+          <div id="calloutMiniSvg" class="w-20 h-20 rounded-2xl bg-alpine-bg border border-alpine-orange/40 shrink-0 overflow-hidden flex items-center justify-center"></div>
+          <div class="space-y-1">
+            <span class="inline-block text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md bg-alpine-orange text-slate-950">ÉTAPE 1 PRIORITAIRE</span>
+            <h2 class="text-sm sm:text-base font-black text-white">Lancer ton Test Initial (5 min)</h2>
+            <p class="text-[11px] text-slate-300 leading-snug">Avec démos visuelles animées : Chaise 90°, test genou anti-valgus, Skaters 60s et récup.</p>
+          </div>
+        </div>
+        <button onclick="switchTab('test')" class="mt-3 w-full py-3 rounded-2xl bg-alpine-orange hover:brightness-110 active:scale-[0.99] text-slate-950 font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-alpine-orange/25 transition">
+          ⏱️ LANCER LE TEST INITIAL GUIDÉ
+        </button>
+      </div>
+
+      <div id="athleteSummaryCard" class="hidden bg-alpine-card border border-alpine-border rounded-3xl p-4 shadow-lg">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xs font-black uppercase tracking-wider text-alpine-cyan" id="summaryLevelTitle">Niveau Carving</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-alpine-cyan/15 text-alpine-cyan border border-alpine-cyan/30 truncate" id="summaryFocusBadge">Focus Genoux</span>
+          </div>
+          <button onclick="switchTab('test')" class="text-[11px] font-bold text-slate-400 hover:text-white underline shrink-0">Refaire le test</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center bg-alpine-bg/70 rounded-2xl p-2.5 border border-alpine-border/60">
+          <div><span id="sumWallSit" class="block text-sm font-black text-white tabular-nums">--s</span><span class="text-[10px] text-slate-400 font-semibold">Chaise 90°</span></div>
+          <div><span id="sumSkaters" class="block text-sm font-black text-white tabular-nums">-- reps</span><span class="text-[10px] text-slate-400 font-semibold">Skaters 60s</span></div>
+          <div><span id="sumRatio" class="block text-sm font-black text-alpine-emerald tabular-nums">40s / 15s</span><span class="text-[10px] text-slate-400 font-semibold">Calibrage HIIT</span></div>
+        </div>
+      </div>
+
+      <button onclick="switchTab('visuals')" class="w-full bg-alpine-card hover:bg-alpine-cardLight border border-alpine-cyan/30 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 transition">
+        <div class="flex items-center gap-3 text-left">
+          <span class="w-9 h-9 rounded-xl bg-alpine-cyan/15 border border-alpine-cyan/40 flex items-center justify-center text-base shrink-0">👁️</span>
+          <div>
+            <span class="block text-xs font-black text-white">Pas sûr d'un nom d'exercice ?</span>
+            <span class="block text-[11px] text-slate-400">Ouvrir la Bibliothèque Visuelle Animée (16 mouvements expliqués en clair)</span>
+          </div>
+        </div>
+        <span class="text-alpine-cyan font-black text-sm shrink-0">→</span>
+      </button>
+
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 shadow-lg space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="activeDateLabel" class="text-[11px] font-extrabold uppercase tracking-wider text-alpine-cyan">LUNDI 7 DÉCEMBRE 2026</span>
+              <button id="resetTodayBtn" onclick="resetToRealToday()" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 hover:text-white">Aujourd'hui</button>
+            </div>
+            <h2 id="activePhaseTitle" class="text-base sm:text-lg font-black text-white mt-0.5 leading-snug">Phase 1</h2>
+          </div>
+          <span id="activeLoadPill" class="px-2.5 py-1 rounded-xl text-xs font-black bg-alpine-cyan/15 text-alpine-cyan border border-alpine-cyan/30 shrink-0">Charge 65%</span>
+        </div>
+        <p id="activePhaseDesc" class="text-xs text-slate-300 leading-relaxed"></p>
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="bg-alpine-bg/80 border border-alpine-border/70 rounded-xl p-2"><span class="block text-[10px] font-bold text-slate-400 uppercase">Caisse Cardio</span><span id="focusCardioTxt" class="text-xs font-extrabold text-white">Modérée</span></div>
+          <div class="bg-alpine-bg/80 border border-alpine-border/70 rounded-xl p-2"><span class="block text-[10px] font-bold text-slate-400 uppercase">Cuisses</span><span id="focusLegsTxt" class="text-xs font-extrabold text-white">Isométrie</span></div>
+          <div class="bg-alpine-bg/80 border border-alpine-border/70 rounded-xl p-2"><span class="block text-[10px] font-bold text-slate-400 uppercase">Genoux</span><span id="focusKneesTxt" class="text-xs font-extrabold text-alpine-emerald">Blindage ++</span></div>
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-b from-alpine-cardLight to-alpine-card border border-alpine-cyan/40 rounded-3xl p-4 shadow-xl space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-md bg-alpine-cyan/20 text-alpine-cyan border border-alpine-cyan/30">BLOC PRÉPA SKI DU JOUR</span>
+          <div class="flex items-center gap-1.5">
+            <span id="dailyDoneBadge" class="hidden text-[10px] font-black px-2 py-0.5 rounded-lg bg-alpine-emerald/20 text-alpine-emerald border border-alpine-emerald/40">✓ FAIT</span>
+            <span id="dailySkiDurationBadge" class="text-xs font-black text-white tabular-nums bg-alpine-bg px-2.5 py-0.5 rounded-lg border border-alpine-border">16 min</span>
+          </div>
+        </div>
+        <div>
+          <h3 id="dailySkiTitle" class="text-base font-black text-white">Caisse, Cuisses & Contrôle Anti-Valgus</h3>
+          <p id="dailySkiSubtitle" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="openWorkoutPreviewModal('ski_daily')" class="px-3.5 py-3.5 rounded-2xl bg-alpine-bg border border-alpine-cyan/40 text-alpine-cyan font-extrabold text-xs hover:bg-alpine-cyan/10 transition shrink-0">👁️ Voir les mouvements</button>
+          <button onclick="openWorkoutPlayer('ski_daily')" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-alpine-cyan to-cyan-300 hover:brightness-110 active:scale-[0.99] text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-alpine-cyan/20 transition">▶ LANCER LE BLOC SKI</button>
+        </div>
+      </div>
+
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 shadow-lg space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">MATIN AVANT CHANTIER</span>
+            <h3 class="text-sm font-black text-white mt-0.5">Réveil articulaire & lymphatique (sans fatigue)</h3>
+          </div>
+          <button onclick="openWorkoutPreviewModal('morning')" class="text-[11px] font-extrabold text-alpine-cyan bg-alpine-bg border border-alpine-border px-2.5 py-1.5 rounded-xl shrink-0">👁️ Démos</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="morningChoiceLymph" onclick="selectMorningVariant('lymphatic')" class="p-3 rounded-2xl border text-left transition">
+            <div class="flex items-center justify-between mb-1"><span class="text-xs font-black">Lymphatique Ski+</span><span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-alpine-orange text-slate-950">SKI+</span></div>
+            <p class="text-[11px] opacity-80 leading-snug">Pompe mollets, hanches, fentes latérales & pulse skaters.</p>
+          </button>
+          <button id="morningChoiceClassic" onclick="selectMorningVariant('classic')" class="p-3 rounded-2xl border text-left transition">
+            <div class="flex items-center justify-between mb-1"><span class="text-xs font-black">Classique</span><span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-700 text-slate-200">DOUX</span></div>
+            <p class="text-[11px] opacity-80 leading-snug">Chevilles, hanches, planche & mobilité sans sauts.</p>
+          </button>
+        </div>
+        <label class="flex items-center justify-between bg-alpine-bg/80 border border-alpine-border/80 rounded-2xl px-3 py-2 cursor-pointer select-none">
+          <div>
+            <span class="block text-xs font-bold text-slate-200">Option Matin Pressé — Réveil seul (4 min)</span>
+            <span class="block text-[10px] text-slate-400">Uniquement le bloc déverrouillage & drainage avant de filer</span>
+          </div>
+          <div class="relative shrink-0">
+            <input type="checkbox" id="morningExpressToggle" onchange="toggleMorningExpress(this.checked)" class="sr-only peer">
+            <div class="w-10 h-5 bg-slate-800 rounded-full peer peer-checked:bg-alpine-orange transition-colors"></div>
+            <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full transition-transform peer-checked:translate-x-5"></div>
+          </div>
+        </label>
+        <button onclick="openWorkoutPlayer('morning')" class="w-full py-3 rounded-2xl bg-alpine-cardLight hover:bg-slate-800 border border-alpine-border text-white font-extrabold text-xs tracking-wide transition">
+          <span id="launchMorningBtnTxt">▶ Lancer Matin • Lymphatique Ski+ (15:00)</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-400">SOIR POST-CHANTIER • 12'</span>
+              <button onclick="openWorkoutPreviewModal('evening')" class="text-[10px] font-bold text-indigo-300 underline">👁️ Démos</button>
+            </div>
+            <h4 class="text-sm font-black text-white mt-0.5">Décompression & Lombaires</h4>
+            <p class="text-[11px] text-slate-400 mt-1">Chat-vache, psoas, torsions au sol & jambes au mur.</p>
+          </div>
+          <button onclick="openWorkoutPlayer('evening')" class="w-full py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 font-extrabold text-xs transition">▶ Lancer Soir (12:00)</button>
+        </div>
+        <div class="bg-alpine-card border border-alpine-orange/30 rounded-3xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-alpine-orange">19 DÉC & 14 JAN • 4'</span>
+              <button onclick="openWorkoutPreviewModal('slopes_flash')" class="text-[10px] font-bold text-alpine-orange underline">👁️ Démos</button>
+            </div>
+            <h4 class="text-sm font-black text-white mt-0.5">Flash Bas des Pistes</h4>
+            <p class="text-[11px] text-slate-400 mt-1">Échauffement 4 min en chaussures de ski avant la 1re benne.</p>
+          </div>
+          <button onclick="openWorkoutPlayer('slopes_flash')" class="w-full py-2.5 rounded-xl bg-alpine-orange/15 hover:bg-alpine-orange/25 border border-alpine-orange/40 text-alpine-orange font-extrabold text-xs transition">▶ Flash Pistes (04:00)</button>
+        </div>
+      </div>
+
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">SUIVI ENREGISTRÉ</span>
+            <p class="text-sm font-black text-white mt-0.5"><span id="doneSessionsCount" class="text-alpine-emerald">0</span> séances validées • Série <span id="streakDaysCount" class="text-alpine-orange">0</span> j</p>
+          </div>
+          <button onclick="switchTab('plan')" class="px-3 py-2 rounded-xl bg-alpine-bg border border-alpine-border text-xs font-bold text-alpine-cyan hover:border-alpine-cyan transition shrink-0">Courbe 39j →</button>
+        </div>
+        <div id="recentSessionsList" class="space-y-1.5"></div>
+      </div>
+    </section>
+
+    <!-- VUE 2 : TEST INITIAL -->
+    <section id="view-test" class="hidden space-y-4">
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 shadow-lg">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-[10px] font-black uppercase tracking-widest text-alpine-orange">CALIBRATION VISUELLE</span>
+          <span class="text-[11px] font-bold text-slate-400">~5 min • Sans matériel</span>
+        </div>
+        <h2 class="text-lg font-black text-white">Test Initial : Cuisses, Genoux & Caisse</h2>
+        <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+          Regarde l'animation de chaque étape puis lance le chrono intégré. Tes scores calibrent tes séances jusqu'au <strong>19 déc</strong> et <strong>14 jan</strong>. Tes saisies sont gardées même si tu fermes l'app en cours de test.
+        </p>
+      </div>
+
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-black text-alpine-cyan uppercase">Étape 1 / 4 • Endurance Cuisses</span>
+          <button onclick="openSingleDemoModal('wall_sit')" class="text-[11px] font-bold text-alpine-cyan underline">Zoom démo</button>
+        </div>
+        <div class="flex items-center gap-3 bg-alpine-bg/80 border border-alpine-border/80 rounded-2xl p-3">
+          <div id="testSvgStep1" class="w-24 h-24 rounded-xl bg-alpine-card shrink-0 flex items-center justify-center"></div>
+          <div class="text-xs text-slate-300 space-y-1">
+            <p class="font-extrabold text-white">Chaise 90° dos contre un mur</p>
+            <p class="leading-snug text-[11px]">Assieds-toi dans le vide dos plaqué au mur, cuisses horizontales (angle droit aux genoux), mains sur les épaules. Stoppe dès que tu glisses.</p>
+          </div>
+        </div>
+        <div class="bg-alpine-bg border border-alpine-border rounded-2xl p-4 flex flex-col items-center gap-3">
+          <div id="wallSitTimerDisplay" class="text-5xl font-black tabular-nums text-white">00:00</div>
+          <div class="flex w-full gap-2">
+            <button id="wallSitToggleBtn" onclick="toggleWallSitTimer()" class="flex-1 py-3 rounded-xl bg-alpine-cyan text-slate-950 font-black text-xs tracking-wide transition">▶ DÉMARRER CHAISE</button>
+            <button onclick="resetWallSitTimer()" class="px-4 py-3 rounded-xl bg-alpine-cardLight border border-alpine-border text-slate-300 font-bold text-xs">↺</button>
+          </div>
+          <div class="w-full flex items-center justify-between gap-2 pt-1 border-t border-alpine-border/60">
+            <label for="wallSitInput" class="text-xs text-slate-400 font-semibold">Temps tenu (secondes) :</label>
+            <input id="wallSitInput" oninput="onDraftInput()" type="number" inputmode="numeric" min="5" max="600" placeholder="ex: 75" class="w-24 bg-alpine-card border border-alpine-border focus:border-alpine-cyan rounded-xl px-3 py-1.5 text-right text-base font-black text-white outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black text-alpine-emerald uppercase">Étape 2 / 4 • Alignement Genou (Anti-Entorse)</span>
+          <button onclick="openSingleDemoModal('step_down')" class="text-[11px] font-bold text-alpine-emerald underline shrink-0">Zoom démo</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-alpine-bg border border-alpine-emerald/50 rounded-2xl p-2.5 text-center">
+            <span class="inline-block text-[10px] font-black text-alpine-emerald uppercase mb-1">✓ BON : AXE DROIT</span>
+            <div id="testSvgKneeGood" class="w-full h-28 flex items-center justify-center"></div>
+            <p class="text-[10px] text-slate-300 leading-tight mt-1">La rotule plie bien droite au-dessus de la pointe du pied.</p>
+          </div>
+          <div class="bg-alpine-bg border border-rose-500/50 rounded-2xl p-2.5 text-center">
+            <span class="inline-block text-[10px] font-black text-rose-400 uppercase mb-1">✕ DANGER : VALGUS</span>
+            <div id="testSvgKneeBad" class="w-full h-28 flex items-center justify-center"></div>
+            <p class="text-[10px] text-slate-300 leading-tight mt-1">Le genou rentre vers l'intérieur : risque croisés au ski.</p>
+          </div>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed"><strong>En clair :</strong> En appui sur un seul pied (devant une glace ou en regardant ton genou), plie doucement la jambe 5 fois à gauche puis 5 fois à droite.</p>
+        <div class="flex items-center justify-between bg-alpine-bg border border-alpine-border rounded-2xl px-3.5 py-2.5">
+          <span class="text-xs font-bold text-slate-300">Chrono repère 30s / jambe :</span>
+          <div class="flex items-center gap-2">
+            <span id="kneeTestTimerDisplay" class="text-lg font-black tabular-nums text-alpine-emerald">30s</span>
+            <button id="kneeTestBtn" onclick="toggleSimpleCountdown('knee', 30)" class="px-3 py-1.5 rounded-xl bg-alpine-emerald/20 border border-alpine-emerald/40 text-alpine-emerald text-xs font-black">▶ 30s</button>
+          </div>
+        </div>
+        <div class="space-y-2 pt-1" id="kneeStabilityChoices">
+          <button type="button" data-knee="solid" onclick="selectKneeScore('solid')" class="knee-opt w-full text-left p-3 rounded-2xl border border-alpine-border bg-alpine-bg transition">
+            <span class="block text-xs font-black text-alpine-emerald">✓ Axe Vert nickel des 2 côtés</span>
+            <span class="text-[11px] text-slate-400">Le genou file droit au-dessus des orteils sans trembler.</span>
+          </button>
+          <button type="button" data-knee="wobble" onclick="selectKneeScore('wobble')" class="knee-opt w-full text-left p-3 rounded-2xl border border-alpine-border bg-alpine-bg transition">
+            <span class="block text-xs font-black text-amber-400">~ Ça tremble un peu ou cheville raide</span>
+            <span class="text-[11px] text-slate-400">Je dois me concentrer pour empêcher le genou de bouger.</span>
+          </button>
+          <button type="button" data-knee="valgus" onclick="selectKneeScore('valgus')" class="knee-opt w-full text-left p-3 rounded-2xl border border-alpine-border bg-alpine-bg transition">
+            <span class="block text-xs font-black text-alpine-orange">⚠ Le genou rentre à l'intérieur (Schéma Rouge)</span>
+            <span class="text-[11px] text-slate-400">Active automatiquement le double bloc Blindage Genoux.</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black text-alpine-orange uppercase">Étape 3 / 4 • Caisse Cardio (Skaters 60s)</span>
+          <button onclick="openSingleDemoModal('skaters')" class="text-[11px] font-bold text-alpine-orange underline shrink-0">Zoom démo</button>
+        </div>
+        <div class="flex items-center gap-3 bg-alpine-bg/80 border border-alpine-border/80 rounded-2xl p-3">
+          <div id="testSvgStep3" class="w-24 h-24 rounded-xl bg-alpine-card shrink-0 flex items-center justify-center"></div>
+          <div class="text-xs text-slate-300 space-y-1">
+            <p class="font-extrabold text-white">Pas de patineur d'un pied sur l'autre</p>
+            <p class="leading-snug text-[11px]">Saute sur le côté droit en amortissant sur le pied droit (jambe gauche derrière), puis saute à gauche. Chaque appui posé = +1.</p>
+          </div>
+        </div>
+        <div class="bg-alpine-bg border border-alpine-border rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] uppercase font-bold text-slate-400">Chrono 60 secondes</span>
+              <div id="skaterTimerDisplay" class="text-4xl font-black tabular-nums text-alpine-orange">01:00</div>
+            </div>
+            <button id="skaterTimerBtn" onclick="toggleSkaterTestTimer()" class="px-4 py-3 rounded-xl bg-alpine-orange text-slate-950 font-black text-xs">▶ LANCER 60S</button>
+          </div>
+          <div class="grid grid-cols-4 gap-2 pt-2 border-t border-alpine-border/60 items-center">
+            <button type="button" onclick="adjustSkaterReps(-1)" class="col-span-1 py-4 rounded-xl bg-alpine-card border border-alpine-border text-white font-black text-base active:scale-95">-1</button>
+            <div class="col-span-1 text-center">
+              <input id="skaterRepsInput" oninput="onDraftInput()" type="number" inputmode="numeric" min="0" max="200" value="0" class="w-full bg-transparent text-center text-2xl font-black text-white outline-none tabular-nums" />
+              <span class="block text-[9px] text-slate-400 font-bold">APPUIS</span>
+            </div>
+            <button type="button" onclick="adjustSkaterReps(1)" class="col-span-2 py-4 rounded-xl bg-alpine-cyan text-slate-950 font-black text-xl shadow-lg shadow-alpine-cyan/20 active:scale-95">+1 APPUI</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-black text-indigo-400 uppercase">Étape 4 / 4 • Récupération Souffle 60s</span>
+          <span class="text-[11px] font-bold text-slate-400 shrink-0">Simulation Télésiège</span>
+        </div>
+        <div class="flex items-center gap-3 bg-alpine-bg/80 border border-alpine-border/80 rounded-2xl p-3">
+          <div id="testSvgStep4" class="w-24 h-24 rounded-xl bg-alpine-card shrink-0 flex items-center justify-center"></div>
+          <div class="text-xs text-slate-300 space-y-1">
+            <p class="font-extrabold text-white">Retour au calme debout (1 min)</p>
+            <p class="leading-snug text-[11px]">Dès la fin des Skaters, lance ces 60s en inspirant lentement par le nez et note comment est ton souffle à la fin.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between bg-alpine-bg border border-alpine-border rounded-2xl px-3.5 py-2.5">
+          <span class="text-xs font-bold text-slate-300">Chrono récup 60s :</span>
+          <div class="flex items-center gap-2">
+            <span id="recovTestTimerDisplay" class="text-lg font-black tabular-nums text-indigo-300">60s</span>
+            <button id="recovTestBtn" onclick="toggleSimpleCountdown('recov', 60)" class="px-3 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs font-black">▶ 60s</button>
+          </div>
+        </div>
+        <div>
+          <span class="block text-xs font-bold text-slate-300 mb-2">Ton souffle au bout d'1 minute :</span>
+          <div class="grid grid-cols-5 gap-1.5" id="breathChoices">
+            <button type="button" data-breath="1" onclick="selectBreathScore(1)" class="breath-opt py-2.5 rounded-xl border border-alpine-border bg-alpine-bg text-xs font-black">1 • Zen</button>
+            <button type="button" data-breath="2" onclick="selectBreathScore(2)" class="breath-opt py-2.5 rounded-xl border border-alpine-border bg-alpine-bg text-xs font-black">2 • Frais</button>
+            <button type="button" data-breath="3" onclick="selectBreathScore(3)" class="breath-opt py-2.5 rounded-xl border border-alpine-border bg-alpine-bg text-xs font-black">3 • Moyen</button>
+            <button type="button" data-breath="4" onclick="selectBreathScore(4)" class="breath-opt py-2.5 rounded-xl border border-alpine-border bg-alpine-bg text-xs font-black">4 • Haut</button>
+            <button type="button" data-breath="5" onclick="selectBreathScore(5)" class="breath-opt py-2.5 rounded-xl border border-alpine-border bg-alpine-bg text-xs font-black">5 • Max</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <label for="hrInput" class="text-[11px] text-slate-400 font-medium">Pouls à +60s (optionnel, bpm) :</label>
+          <input id="hrInput" oninput="onDraftInput()" type="number" inputmode="numeric" min="40" max="220" placeholder="ex: 115" class="w-24 bg-alpine-bg border border-alpine-border rounded-xl px-3 py-1.5 text-right text-base font-bold text-white outline-none" />
+        </div>
+      </div>
+
+      <button onclick="saveAndCalibrateTest()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-alpine-emerald to-teal-400 hover:brightness-110 active:scale-[0.99] text-slate-950 font-black text-sm tracking-wide shadow-xl shadow-alpine-emerald/20 transition">
+        ✓ VALIDER LE TEST & CALIBRER MES SÉANCES
+      </button>
+
+      <div id="testHistorySection" class="hidden bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-2.5">
+        <h3 class="text-xs font-black uppercase tracking-wider text-slate-400">Historique de tes bilans</h3>
+        <div id="testHistoryList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- VUE 3 : PLAN 39 JOURS -->
+    <section id="view-plan" class="hidden space-y-4">
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 shadow-lg space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">PÉRIODISATION 39 JOURS</span>
+            <h2 class="text-base font-black text-white">Courbe Double Pic : 19 Déc & 14 Jan</h2>
+          </div>
+          <span class="text-[11px] font-bold text-slate-400">Touche un jour</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-[10px] font-bold text-slate-400">
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-cyan inline-block"></i>Montée en charge</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-emerald inline-block"></i>Affûtage (-40%)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-orange inline-block"></i>Jours Ski (19/12 & 14/01)</span>
+          <span class="inline-flex items-center gap-1"><span class="text-alpine-emerald">✓</span>Séance faite</span>
+        </div>
+        <div id="loadChartScroll" class="overflow-x-auto no-scrollbar pt-4 pb-2">
+          <div id="loadChartBars" class="flex items-end gap-1.5 min-w-max h-36 px-1"></div>
+        </div>
+        <div id="planDayInspector" class="bg-alpine-bg border border-alpine-border rounded-2xl p-3.5 space-y-2"></div>
+      </div>
+
+      <div class="space-y-2.5" id="phasesTimelineList"></div>
+
+      <!-- MES DONNÉES : SYNC, HISTORIQUE, SAUVEGARDE -->
+      <div id="dataCard" class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">MES DONNÉES</span>
+            <h3 class="text-base font-black text-white mt-0.5">Sauvegarde & historique</h3>
+          </div>
+          <span id="syncDetail" class="text-[11px] font-bold text-slate-400 text-right"></span>
+        </div>
+        <p id="syncExplain" class="text-xs text-slate-300 leading-relaxed"></p>
+
+        <div>
+          <span class="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1.5">Séances validées</span>
+          <div id="sessionHistoryList" class="space-y-1.5 max-h-72 overflow-y-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="copyBackup()" class="py-3 rounded-2xl bg-alpine-bg border border-alpine-border text-xs font-extrabold text-slate-200 hover:border-alpine-cyan">Copier ma sauvegarde</button>
+          <button onclick="toggleImportBox()" class="py-3 rounded-2xl bg-alpine-bg border border-alpine-border text-xs font-extrabold text-slate-200 hover:border-alpine-cyan">Importer une sauvegarde</button>
+        </div>
+        <textarea id="exportFallback" readonly class="hidden w-full h-28 bg-alpine-bg border border-alpine-border rounded-xl p-2 text-[11px] text-slate-300 font-mono"></textarea>
+        <div id="importBox" class="hidden space-y-2">
+          <textarea id="importText" placeholder="Colle ici le texte de ta sauvegarde…" class="w-full h-28 bg-alpine-bg border border-alpine-border focus:border-alpine-cyan rounded-xl p-2 text-base text-slate-200 outline-none"></textarea>
+          <button onclick="importBackup()" class="w-full py-3 rounded-2xl bg-alpine-cyan text-slate-950 font-black text-xs">Importer et fusionner</button>
+        </div>
+        <button onclick="resetAllData(this)" class="w-full py-2.5 rounded-2xl border border-rose-500/40 text-rose-300 text-xs font-extrabold hover:bg-rose-500/10">Tout réinitialiser</button>
+      </div>
+    </section>
+
+    <!-- VUE 4 : SÉANCES -->
+    <section id="view-sessions" class="hidden space-y-3.5">
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4">
+        <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">SÉANCES PRÊTES À LANCER</span>
+        <h2 class="text-base font-black text-white mt-0.5">Aperçu des mouvements avant de démarrer</h2>
+        <p id="sessionsCalibrationHint" class="text-xs text-slate-400 mt-1"></p>
+      </div>
+      <div id="sessionsCatalogList" class="space-y-3"></div>
+    </section>
+
+    <!-- VUE 5 : BIBLIOTHÈQUE VISUELLE -->
+    <section id="view-visuals" class="hidden space-y-3.5">
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-3">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">ZÉRO JARGON FITNESS</span>
+          <h2 class="text-base font-black text-white mt-0.5">Bibliothèque Visuelle Animée</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Touche n'importe quel exercice pour agrandir l'animation et lire comment te placer sans te blesser.</p>
+        </div>
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" id="visualFilterBar">
+          <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-black shrink-0">Tous</button>
+          <button onclick="setVisualFilter('matin')" data-vfilter="matin" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-black shrink-0">Matin & Drainage</button>
+          <button onclick="setVisualFilter('ski')" data-vfilter="ski" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-black shrink-0">Cuisses, Caisse & Genoux</button>
+          <button onclick="setVisualFilter('soir')" data-vfilter="soir" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-black shrink-0">Soir Décompression</button>
+        </div>
+      </div>
+      <div id="visualLibraryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+  </main>
+
+  <!-- MODALE DÉROULÉ SÉANCE -->
+  <div id="workoutPreviewModal" class="fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-alpine-card border-t sm:border border-alpine-border rounded-t-3xl sm:rounded-3xl w-full max-w-lg max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-alpine-border flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">DÉROULÉ VISUEL DE LA SÉANCE</span>
+          <h3 id="previewModalTitle" class="text-sm sm:text-base font-black text-white truncate">Séance</h3>
+        </div>
+        <button onclick="closeWorkoutPreviewModal()" class="p-2 rounded-xl bg-alpine-bg border border-alpine-border text-slate-300 font-black text-xs">✕ Fermer</button>
+      </div>
+      <p class="px-4 pt-2.5 text-[11px] text-slate-400 shrink-0">Touche une ligne pour ouvrir la fiche explicative zoomée de l'exercice.</p>
+      <div id="previewModalStepsList" class="p-4 space-y-2 overflow-y-auto flex-1"></div>
+      <div class="p-4 border-t border-alpine-border shrink-0">
+        <button id="previewModalLaunchBtn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-alpine-cyan to-cyan-300 text-slate-950 font-black text-sm">▶ DÉMARRER CETTE SÉANCE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE DÉMO 1 EXERCICE -->
+  <div id="singleDemoModal" class="fixed inset-0 z-[80] bg-black/85 backdrop-blur-sm hidden items-center justify-center p-3.5">
+    <div class="bg-alpine-card border border-alpine-cyan/40 rounded-3xl w-full max-w-md max-h-[90vh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span id="demoModalZoneBadge" class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md bg-alpine-orange/20 text-alpine-orange">ZONE CIBLÉE</span>
+          <h3 id="demoModalTitle" class="text-lg font-black text-white mt-1 leading-snug">Nom de l'exercice</h3>
+        </div>
+        <button onclick="closeSingleDemoModal()" class="p-2 rounded-xl bg-alpine-bg border border-alpine-border text-slate-300 font-black text-xs shrink-0">✕</button>
+      </div>
+      <div id="demoModalSvgStage" class="w-full h-52 rounded-2xl bg-alpine-bg border border-alpine-border flex items-center justify-center p-2"></div>
+      <div class="space-y-2.5 text-xs">
+        <div class="bg-alpine-bg/90 border border-alpine-cyan/30 rounded-2xl p-3">
+          <span class="block text-[10px] font-black uppercase tracking-wider text-alpine-cyan mb-1">EN CLAIR : COMMENT FAIRE</span>
+          <p id="demoModalHow" class="text-slate-200 leading-relaxed font-medium"></p>
+        </div>
+        <div class="bg-alpine-bg/90 border border-alpine-emerald/30 rounded-2xl p-3">
+          <span class="block text-[10px] font-black uppercase tracking-wider text-alpine-emerald mb-1">POURQUOI POUR LE SKI & LE CHANTIER</span>
+          <p id="demoModalWhy" class="text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="bg-rose-950/30 border border-rose-500/40 rounded-2xl p-3">
+          <span class="block text-[10px] font-black uppercase tracking-wider text-rose-400 mb-1">⚠ SÉCURITÉ GENOU / DOS (À ÉVITER)</span>
+          <p id="demoModalAvoid" class="text-rose-200/90 leading-relaxed font-medium"></p>
+        </div>
+      </div>
+      <button onclick="closeSingleDemoModal()" class="w-full py-3 rounded-2xl bg-alpine-cardLight border border-alpine-border text-white font-extrabold text-xs">Compris, fermer la démo</button>
+    </div>
+  </div>
+
+  <!-- PLAYER PLEIN ÉCRAN -->
+  <div id="playerOverlay" class="fixed inset-0 z-50 bg-alpine-bg hidden flex-col justify-between p-3.5 overflow-y-auto">
+    <div class="max-w-lg w-full mx-auto space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="closeWorkoutPlayer()" class="px-3 py-2 rounded-xl bg-alpine-card border border-alpine-border text-xs font-extrabold text-slate-300 hover:text-white">✕ Quitter</button>
+        <div class="text-center min-w-0">
+          <span id="playerWorkoutName" class="block text-xs font-black uppercase tracking-wider text-alpine-cyan truncate">BLOC SKI</span>
+          <span id="playerGlobalRemaining" class="block text-[11px] font-bold text-slate-400 tabular-nums">Reste 15:00</span>
+        </div>
+        <button onclick="toggleSound()" class="p-2 rounded-xl bg-alpine-card border border-alpine-border text-alpine-cyan"><span id="playerSoundLabel" class="text-xs font-black">🔊</span></button>
+      </div>
+      <div class="w-full h-1.5 bg-alpine-card rounded-full overflow-hidden">
+        <div id="playerTotalBar" class="h-full bg-gradient-to-r from-alpine-cyan to-alpine-emerald transition-all duration-200" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="max-w-lg w-full mx-auto my-auto py-2 flex flex-col items-center text-center space-y-2.5">
+      <div class="flex items-center gap-2">
+        <span id="playerPhasePill" class="text-[11px] font-black uppercase tracking-widest px-3 py-1 rounded-full bg-alpine-cyan/20 text-alpine-cyan border border-alpine-cyan/40">EFFORT</span>
+        <span id="playerStepCounter" class="text-xs font-extrabold text-slate-400 tabular-nums">1 / 14</span>
+        <button onclick="openCurrentPlayerDemo()" class="text-[11px] font-bold text-alpine-cyan bg-alpine-card border border-alpine-border px-2.5 py-0.5 rounded-full">? Aide mouvement</button>
+      </div>
+      <div id="playerSwitchSideBanner" class="hidden px-4 py-1 rounded-xl bg-alpine-orange/20 border border-alpine-orange text-alpine-orange text-xs font-black uppercase tracking-wider animate-pulse">⇄ Change de jambe / de côté !</div>
+      <div class="w-full bg-alpine-card border border-alpine-border rounded-3xl p-3 relative">
+        <div id="playerRestPreviewTag" class="hidden mb-1.5 py-1 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-black uppercase tracking-wide">SOUFFLE ! REGARDE LE MOUVEMENT À SUIVRE :</div>
+        <div class="flex items-center justify-between gap-3">
+          <div id="playerVisualStage" class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl bg-alpine-bg border border-alpine-border/80 shrink-0 flex items-center justify-center p-1"></div>
+          <div class="flex-1 flex flex-col items-center justify-center pr-1">
+            <span id="playerBlockLabel" class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-1 line-clamp-1">BLOC 1</span>
+            <span id="playerBigTime" class="text-5xl sm:text-6xl font-black tabular-nums text-white tracking-tight leading-none">00:40</span>
+            <div class="w-full h-2.5 bg-alpine-bg rounded-full overflow-hidden mt-3 border border-alpine-border">
+              <div id="playerStepBar" class="h-full bg-alpine-cyan transition-all duration-150" style="width: 100%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="w-full bg-alpine-card/70 border border-alpine-border/80 rounded-2xl px-3.5 py-2.5 text-left space-y-1">
+        <h2 id="playerExName" class="text-base sm:text-lg font-black text-white leading-snug">Nom clair</h2>
+        <p id="playerExPlainHow" class="text-xs text-slate-200 font-medium leading-relaxed"></p>
+        <p id="playerExSafety" class="text-[11px] text-alpine-emerald font-bold leading-snug"></p>
+      </div>
+    </div>
+
+    <div class="max-w-lg w-full mx-auto space-y-2.5 pb-1">
+      <div class="bg-alpine-card border border-alpine-border rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="playerNextMiniSvg" class="w-9 h-9 rounded-lg bg-alpine-bg border border-alpine-border shrink-0 flex items-center justify-center overflow-hidden"></div>
+          <div class="min-w-0">
+            <span class="block text-[9px] font-black uppercase tracking-wider text-slate-400">À SUIVRE</span>
+            <span id="playerNextName" class="block text-xs font-bold text-slate-200 truncate">—</span>
+          </div>
+        </div>
+        <span id="playerNextDur" class="text-xs font-black text-alpine-cyan tabular-nums shrink-0">15s</span>
+      </div>
+      <div class="grid grid-cols-5 gap-2.5">
+        <button onclick="playerPrevStep()" aria-label="Précédent" class="col-span-1 py-3.5 rounded-2xl bg-alpine-card border border-alpine-border text-white font-black flex items-center justify-center active:scale-95">⏮</button>
+        <button id="playerPlayPauseBtn" onclick="playerTogglePlay()" class="col-span-3 py-3.5 rounded-2xl bg-alpine-cyan text-slate-950 font-black text-base tracking-wide shadow-lg shadow-alpine-cyan/25 active:scale-95">⏸ PAUSE</button>
+        <button onclick="playerNextStep()" aria-label="Suivant" class="col-span-1 py-3.5 rounded-2xl bg-alpine-card border border-alpine-border text-white font-black flex items-center justify-center active:scale-95">⏭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE FIN DE SÉANCE -->
+  <div id="finishModal" class="fixed inset-0 z-[85] bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-alpine-card border-2 border-alpine-emerald rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+      <div class="text-4xl">🏔️✅</div>
+      <h3 class="text-xl font-black text-white">Séance validée !</h3>
+      <p id="finishModalDesc" class="text-xs text-slate-300 leading-relaxed"></p>
+      <button onclick="closeFinishModal()" class="w-full py-3.5 rounded-2xl bg-alpine-emerald text-slate-950 font-black text-sm">CONTINUER</button>
+      <button onclick="undoLastFinished()" class="w-full py-2 text-[11px] font-bold text-slate-400 underline">Ne pas compter cette séance</button>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-alpine-card/95 backdrop-blur-md border-t border-alpine-border px-1.5 py-1.5">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
+      <button data-tab="today" onclick="switchTab('today')" class="nav-tab py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition"><span class="text-base leading-none">⚡</span><span class="text-[9px] font-extrabold">Aujourd'hui</span></button>
+      <button data-tab="test" onclick="switchTab('test')" class="nav-tab py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition relative"><span class="text-base leading-none">🎯</span><span class="text-[9px] font-extrabold">Test Initial</span><span id="navTestDot" class="w-2 h-2 rounded-full bg-alpine-orange absolute top-1 right-3 animate-ping"></span></button>
+      <button data-tab="visuals" onclick="switchTab('visuals')" class="nav-tab py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition"><span class="text-base leading-none">👁️</span><span class="text-[9px] font-extrabold">Démos</span></button>
+      <button data-tab="plan" onclick="switchTab('plan')" class="nav-tab py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition"><span class="text-base leading-none">📈</span><span class="text-[9px] font-extrabold">Plan 39j</span></button>
+      <button data-tab="sessions" onclick="switchTab('sessions')" class="nav-tab py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition"><span class="text-base leading-none">🎿</span><span class="text-[9px] font-extrabold">Séances</span></button>
+    </div>
+  </nav>
+
+  <script>
+    // =======================================================================
+    // 1. DICTIONNAIRE VISUEL : 16 PANTINS SVG ANIMÉS + EXPLICATIONS
+    // =======================================================================
+    const EXERCISE_VISUALS = {
+      calf_pump: {
+        id: "calf_pump", category: "matin",
+        title: "Pompe mollets & grands cercles de bras",
+        zone: "Mollets (pompe lymphatique) + Épaules",
+        how: "Debout, monte sur la pointe des pieds en décollant souplement les talons du sol (petits rebonds sans taper) tout en faisant de grands cercles avec tes bras tendus vers le plafond.",
+        why: "Les mollets servent de « deuxième cœur » pour chasser les toxines de la nuit et chauffer tes tendons d'Achille avant le chantier et les chaussures de ski.",
+        avoid: "Ne retombe pas lourdement les talons à plat sur le carrelage : garde un rebond élastique sur l'avant du pied.",
+        safetyShort: "✓ Rebond souple sur l'avant-pied • Grands bras jusqu'en haut",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="25" y1="158" x2="155" y2="158" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 38 95 A 52 52 0 0 1 65 26" fill="none" stroke="#00E5FF" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"/>
+            <path d="M 142 95 A 52 52 0 0 0 115 26" fill="none" stroke="#00E5FF" stroke-width="2" stroke-dasharray="4 3" opacity="0.7"/>
+            <path d="M 132 150 L 132 130 M 127 135 L 132 129 L 137 135" fill="none" stroke="#FF6B2C" stroke-width="2.5" stroke-linecap="round"/>
+            <g class="anim-calf-body">
+              <circle cx="90" cy="34" r="11" fill="#E2E8F0"/>
+              <line x1="90" y1="46" x2="90" y2="94" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <g class="anim-arm-l"><line x1="78" y1="54" x2="48" y2="84" stroke="#00E5FF" stroke-width="6.5" stroke-linecap="round"/></g>
+              <g class="anim-arm-r"><line x1="102" y1="54" x2="132" y2="84" stroke="#00E5FF" stroke-width="6.5" stroke-linecap="round"/></g>
+              <line x1="83" y1="94" x2="80" y2="124" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+              <line x1="97" y1="94" x2="100" y2="124" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+              <line x1="80" y1="124" x2="78" y2="150" stroke="#CBD5E1" stroke-width="7" stroke-linecap="round"/>
+              <line x1="100" y1="124" x2="102" y2="150" stroke="#CBD5E1" stroke-width="7" stroke-linecap="round"/>
+              <ellipse cx="77" cy="135" rx="5.5" ry="9" fill="#FF6B2C" class="anim-glow"/>
+              <ellipse cx="103" cy="135" rx="5.5" ry="9" fill="#FF6B2C" class="anim-glow"/>
+              <line x1="78" y1="150" x2="67" y2="155" stroke="#00E5FF" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="102" y1="150" x2="113" y2="155" stroke="#00E5FF" stroke-width="5.5" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      hip_open: {
+        id: "hip_open", category: "matin",
+        title: "Ouverture / Rotation de hanche debout",
+        zone: "Articulation de la Hanche & Pli de l'aine",
+        how: "Debout en équilibre sur un pied (tiens-toi à un mur si besoin), monte l'autre genou devant toi à hauteur du nombril, puis ouvre ce genou sur le côté vers l'extérieur avant de reposer le pied. Alterne gauche et droite.",
+        why: "Dérouille la capsule de la hanche et active les ganglions de l'aine : indispensable pour écarter les skis en virage sans tirer sur le bas du dos.",
+        avoid: "Ne tourne pas tout ton ventre : garde le nombril face à toi, c'est uniquement la cuisse qui dessine un cercle.",
+        safetyShort: "✓ Monte le genou devant puis ouvre-le sur le côté • Bassin de face",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="30" y1="158" x2="150" y2="158" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 96 76 Q 134 66 140 96" fill="none" stroke="#FF6B2C" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <polygon points="140,100 135,91 144,92" fill="#FF6B2C"/>
+            <circle cx="86" cy="34" r="11" fill="#E2E8F0"/>
+            <line x1="86" y1="46" x2="86" y2="94" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+            <line x1="78" y1="56" x2="54" y2="78" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="94" y1="56" x2="118" y2="74" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+            <line x1="80" y1="94" x2="78" y2="154" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+            <line x1="78" y1="154" x2="66" y2="155" stroke="#00E5FF" stroke-width="5.5" stroke-linecap="round"/>
+            <circle cx="94" cy="94" r="7" fill="#FF6B2C" class="anim-glow"/>
+            <g class="anim-hip-leg">
+              <line x1="94" y1="94" x2="108" y2="108" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
+              <line x1="108" y1="108" x2="106" y2="136" stroke="#00E5FF" stroke-width="7" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      breath_shrug: {
+        id: "breath_shrug", category: "matin",
+        title: "Amorçage respiratoire & haussement d'épaules",
+        zone: "Diaphragme & Clavicules (Entrée lymphatique)",
+        how: "Inspire profondément par le nez en gonflant le ventre et la poitrine pendant que tu montes tes épaules jusqu'aux oreilles, puis souffle longuement par la bouche en laissant tomber les épaules d'un coup.",
+        why: "Débloque le carrefour sous les clavicules (là où tout le système lymphatique se vide) et relâche les trapèzes raidis.",
+        avoid: "Ne bloque pas ta mâchoire : laisse tomber les épaules lourdement à chaque expiration.",
+        safetyShort: "✓ Inspire nez + monte les épaules • Souffle bouche + relâche tout",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <circle cx="90" cy="82" r="28" fill="#00E5FF" opacity="0.18" class="anim-ribs"/>
+            <circle cx="90" cy="82" r="20" fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-dasharray="4 3" class="anim-ribs"/>
+            <circle cx="90" cy="36" r="12" fill="#E2E8F0"/>
+            <rect x="76" y="60" width="28" height="48" rx="10" fill="#334155" stroke="#CBD5E1" stroke-width="2"/>
+            <g class="anim-shrug">
+              <line x1="62" y1="62" x2="118" y2="62" stroke="#FF6B2C" stroke-width="7" stroke-linecap="round"/>
+              <line x1="62" y1="62" x2="54" y2="102" stroke="#CBD5E1" stroke-width="6.5" stroke-linecap="round"/>
+              <line x1="118" y1="62" x2="126" y2="102" stroke="#CBD5E1" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M 46 68 L 46 50 M 42 54 L 46 49 L 50 54" fill="none" stroke="#FF6B2C" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M 134 68 L 134 50 M 130 54 L 134 49 L 138 54" fill="none" stroke="#FF6B2C" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+            <line x1="82" y1="108" x2="80" y2="154" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="98" y1="108" x2="100" y2="154" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+          </svg>`
+      },
+      torso_twist: {
+        id: "torso_twist", category: "matin",
+        title: "Rotations souples du buste (bras relâchés)",
+        zone: "Colonne vertébrale, Obliques & Bassin",
+        how: "Pieds écartés largeur d'épaules, tourne la poitrine à gauche puis à droite en laissant tes bras complètement mous se balancer autour de ta taille comme des cordes. Décolle le talon opposé pour ne pas tordre le genou.",
+        why: "Essore en douceur les disques du dos avant le chantier et prépare la dissociation haut/bas du corps en godille.",
+        avoid: "INTERDIT de garder les deux pieds vissés au sol si ça tire dans le genou : laisse pivoter la pointe du pied arrière !",
+        safetyShort: "✓ Bras tout mous • Laisse pivoter le talon arrière avec la hanche",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="25" y1="158" x2="155" y2="158" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="90" cy="88" rx="52" ry="14" fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-dasharray="5 3"/>
+            <polygon points="142,88 134,83 135,93" fill="#00E5FF"/>
+            <polygon points="38,88 46,83 45,93" fill="#00E5FF"/>
+            <line x1="83" y1="98" x2="70" y2="154" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="97" y1="98" x2="110" y2="154" stroke="#94A3B8" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="110" cy="154" r="4.5" fill="#FF6B2C" class="anim-glow"/>
+            <g class="anim-twist">
+              <circle cx="90" cy="34" r="11" fill="#E2E8F0"/>
+              <rect x="77" y="48" width="26" height="48" rx="9" fill="#CBD5E1"/>
+              <rect x="79" y="76" width="22" height="14" rx="4" fill="#FF6B2C" opacity="0.85"/>
+            </g>
+            <g class="anim-whip">
+              <path d="M 78 56 Q 54 80 62 94" fill="none" stroke="#00E5FF" stroke-width="6.5" stroke-linecap="round"/>
+              <path d="M 102 56 Q 126 80 118 94" fill="none" stroke="#00E5FF" stroke-width="6.5" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      ankle_flex: {
+        id: "ankle_flex", category: "matin",
+        title: "Flexions chevilles & genoux (angle chaussure de ski)",
+        zone: "Chevilles, Tendon d'Achille & Genoux",
+        how: "Un pied devant l'autre face à un mur, pousse ton genou avant loin vers l'avant au-dessus de tes orteils SANS JAMAIS décoller le talon du sol, puis reviens. Exactement comme quand tu appuies ton tibia sur la languette de ta chaussure de ski.",
+        why: "Une cheville souple absorbe le terrain et protège à 100% tes ligaments croisés en évitant d'être « assis à l'arrière » des skis.",
+        avoid: "Si ton talon décolle du sol, tu vas trop loin : recule un peu et garde le talon collé au sol.",
+        safetyShort: "✓ Talon collé au sol • Pousse le tibia vers l'avant comme dans la chaussure",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="25" y1="156" x2="155" y2="156" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <line x1="138" y1="45" x2="138" y2="156" stroke="#475569" stroke-width="4" stroke-dasharray="6 4"/>
+            <line x1="76" y1="96" x2="50" y2="152" stroke="#64748B" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="92" y1="152" x2="124" y2="152" stroke="#10B981" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="92" cy="148" r="6" fill="#FF6B2C" class="anim-glow"/>
+            <g class="anim-shin-fwd"><line x1="92" y1="150" x2="100" y2="112" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/></g>
+            <g class="anim-body-fwd">
+              <circle cx="84" cy="36" r="11" fill="#E2E8F0"/>
+              <line x1="84" y1="48" x2="80" y2="94" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <line x1="80" y1="94" x2="104" y2="114" stroke="#CBD5E1" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M 110 104 L 130 104 M 125 99 L 131 104 L 125 109" fill="none" stroke="#00E5FF" stroke-width="2.5" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      lateral_lunge: {
+        id: "lateral_lunge", category: "ski",
+        title: "Fentes latérales (appui carre extérieure)",
+        zone: "Cuisses, Fessiers & Intérieur des cuisses (Adducteurs)",
+        how: "Debout jambes bien écartées, plie franchement la jambe droite en poussant les fesses en arrière tout en gardant la jambe gauche complètement tendue. Pousse fort sur le pied droit pour revenir au milieu, puis fais pareil à gauche.",
+        why: "Reproduit à l'identique l'appui sur le ski extérieur en plein virage coupé (carving) tout en assouplissant les adducteurs.",
+        avoid: "Garde les deux pieds bien à plat pointés vers l'avant et le buste redressé (regarde devant toi, pas tes pieds).",
+        safetyShort: "✓ Une jambe pliée + l'autre tendue • Fesses en arrière, pieds à plat",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="156" x2="160" y2="156" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <line x1="42" y1="153" x2="56" y2="153" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+            <line x1="124" y1="153" x2="138" y2="153" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 65 22 L 115 22 M 70 18 L 64 22 L 70 26 M 110 18 L 116 22 L 110 26" fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+            <g class="anim-lat-shift">
+              <circle cx="90" cy="44" r="10.5" fill="#E2E8F0"/>
+              <line x1="90" y1="56" x2="90" y2="96" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <line x1="90" y1="66" x2="90" y2="78" stroke="#00E5FF" stroke-width="7" stroke-linecap="round"/>
+              <line x1="86" y1="96" x2="52" y2="148" stroke="#FF6B2C" stroke-width="8" stroke-linecap="round"/>
+              <line x1="94" y1="96" x2="128" y2="148" stroke="#FF6B2C" stroke-width="8" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      squat_tempo: {
+        id: "squat_tempo", category: "ski",
+        title: "Squats tempo contrôlés (3s descente / montée tonique)",
+        zone: "Quadriceps (avant des cuisses) & Fessiers",
+        how: "Pieds largeur d'épaules, descends tout doucement en comptant 3 secondes comme pour t'asseoir sur une chaise basse jusqu'à avoir les cuisses horizontales, puis remonte de façon tonique sans claquer les genoux en haut.",
+        why: "Freiner la descente (travail excentrique) construit le bouclier musculaire qui absorbe les bosses et la neige trafolée sans brûler.",
+        avoid: "Ne décolle pas les talons et ne laisse pas les genoux rentrer vers l'intérieur pendant la remontée.",
+        safetyShort: "✓ 1-2-3 je freine la descente • Boum je remonte tonique dos droit",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="30" y1="156" x2="150" y2="156" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <line x1="45" y1="120" x2="125" y2="120" stroke="#10B981" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <rect x="144" y="64" width="10" height="68" rx="5" fill="#1E293B" stroke="#334155" stroke-width="1.5"/>
+            <text x="149" y="57" fill="#00E5FF" font-size="9" font-weight="900" text-anchor="middle">3s</text>
+            <line x1="92" y1="152" x2="116" y2="152" stroke="#10B981" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="96" y1="150" x2="104" y2="118" stroke="#CBD5E1" stroke-width="7.5" stroke-linecap="round"/>
+            <g class="anim-squat">
+              <circle cx="88" cy="38" r="11" fill="#E2E8F0"/>
+              <line x1="88" y1="50" x2="76" y2="94" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <line x1="84" y1="60" x2="118" y2="62" stroke="#00E5FF" stroke-width="6" stroke-linecap="round"/>
+              <line x1="76" y1="94" x2="104" y2="116" stroke="#FF6B2C" stroke-width="9.5" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      plank_taps: {
+        id: "plank_taps", category: "ski",
+        title: "Planche touche-épaules (gainage anti-rotation)",
+        zone: "Abdos profonds, Lombaires & Épaules",
+        how: "En position haute de pompe sur les mains, écarte largement les pieds pour être stable. Décolle une main pour venir toucher l'épaule opposée, repose, puis change de main SANS que tes fesses ne basculent à gauche ou à droite.",
+        why: "Verrouille ton tronc contre les fautes de carre et protège tes lombaires quand tu portes du matériel sur chantier.",
+        avoid: "Ne creuse jamais le bas du dos : serre les fesses et rentre le nombril (quitte à poser les genoux au sol si ça cambre).",
+        safetyShort: "✓ Écarte les pieds • Tes hanches ne doivent pas bouger d'un centimètre",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="25" y1="150" x2="155" y2="150" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <line x1="52" y1="92" x2="128" y2="92" stroke="#10B981" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <line x1="78" y1="92" x2="64" y2="128" stroke="#64748B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="102" y1="92" x2="116" y2="128" stroke="#64748B" stroke-width="7" stroke-linecap="round"/>
+            <rect x="68" y="64" width="44" height="32" rx="10" fill="#1E293B" stroke="#FF6B2C" stroke-width="3"/>
+            <circle cx="90" cy="52" r="11" fill="#E2E8F0"/>
+            <g class="anim-plank-l"><line x1="70" y1="70" x2="64" y2="146" stroke="#00E5FF" stroke-width="7" stroke-linecap="round"/></g>
+            <g class="anim-plank-r"><line x1="110" y1="70" x2="116" y2="146" stroke="#00E5FF" stroke-width="7" stroke-linecap="round"/></g>
+          </svg>`
+      },
+      skaters: {
+        id: "skaters", category: "ski",
+        title: "Pas de patineur (Skaters)",
+        zone: "Cardio (Caisse), Appui latéral & Stabilité Genou",
+        how: "Saute latéralement vers la droite pour atterrir en souplesse sur ton pied droit seul (genou fléchi, pied gauche qui passe dans l'air derrière), puis repousse tout de suite pour sauter sur ton pied gauche.",
+        why: "L'exercice roi du skieur : fait monter le cardio tout en apprenant à tes genoux à encaisser le transfert d'un ski sur l'autre.",
+        avoid: "À chaque réception, amortis en pliant le genou BIEN DROIT au-dessus du pied (ligne verte) et sans faire de bruit au sol.",
+        safetyShort: "✓ Saute d'un pied sur l'autre • Amortis genou fléchi dans l'axe vert",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="156" x2="160" y2="156" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 52 142 Q 90 106 128 142" fill="none" stroke="#FF6B2C" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <line x1="68" y1="95" x2="68" y2="156" stroke="#10B981" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.65"/>
+            <line x1="112" y1="95" x2="112" y2="156" stroke="#10B981" stroke-width="1.8" stroke-dasharray="3 3" opacity="0.65"/>
+            <g class="anim-skater">
+              <circle cx="94" cy="44" r="10.5" fill="#E2E8F0"/>
+              <line x1="94" y1="55" x2="88" y2="94" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <line x1="92" y1="64" x2="118" y2="78" stroke="#00E5FF" stroke-width="6" stroke-linecap="round"/>
+              <line x1="90" y1="64" x2="64" y2="74" stroke="#00E5FF" stroke-width="6" stroke-linecap="round"/>
+              <line x1="88" y1="94" x2="92" y2="122" stroke="#FF6B2C" stroke-width="8.5" stroke-linecap="round"/>
+              <line x1="92" y1="122" x2="90" y2="150" stroke="#CBD5E1" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="86" y1="94" x2="64" y2="130" stroke="#64748B" stroke-width="7" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      pop_squats: {
+        id: "pop_squats", category: "ski",
+        title: "Pop Squats (petits sauts amortis en schuss)",
+        zone: "Explosivité Cuisses, Souffle & Absorption des chocs",
+        how: "Fais un mini-saut de quelques centimètres seulement et atterris sur l'avant des pieds en pliant immédiatement chevilles et genoux en position « tout schuss » SANS FAIRE AUCUN BRUIT sur le sol.",
+        why: "Entraîne tes cuisses à agir comme des amortisseurs hydrauliques sur les réceptions de bosses et changements de pente.",
+        avoid: "Ne cherche pas à sauter haut ! Ce qui compte, c'est une réception de chat 100% silencieuse jambes fléchies.",
+        safetyShort: "✓ Décolle de 5 cm seulement • Réception de velours en position schuss",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="25" y1="156" x2="155" y2="156" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="90" cy="154" rx="34" ry="5" fill="none" stroke="#10B981" stroke-width="2" class="anim-glow"/>
+            <g class="anim-popsquat">
+              <circle cx="90" cy="40" r="10.5" fill="#E2E8F0"/>
+              <line x1="90" y1="52" x2="90" y2="92" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <line x1="82" y1="62" x2="64" y2="82" stroke="#00E5FF" stroke-width="6" stroke-linecap="round"/>
+              <line x1="98" y1="62" x2="116" y2="82" stroke="#00E5FF" stroke-width="6" stroke-linecap="round"/>
+              <line x1="84" y1="92" x2="70" y2="118" stroke="#FF6B2C" stroke-width="8.5" stroke-linecap="round"/>
+              <line x1="96" y1="92" x2="110" y2="118" stroke="#FF6B2C" stroke-width="8.5" stroke-linecap="round"/>
+              <line x1="70" y1="118" x2="74" y2="140" stroke="#CBD5E1" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="110" y1="118" x2="106" y2="140" stroke="#CBD5E1" stroke-width="7.5" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      wall_sit: {
+        id: "wall_sit", category: "ski",
+        title: "Chaise 90° dos contre un mur",
+        zone: "Endurance pure des Quadriceps (Brûlure longue descente)",
+        how: "Colle ton dos et ta tête contre un mur lisse, avance tes pieds et glisse vers le bas jusqu'à former un angle droit (90°) avec tes genoux (cuisses parallèles au sol). Croise les bras sur la poitrine et respire calmement.",
+        why: "Habitue tes cuisses à tolérer l'acide lactique d'une descente de 4 km sans t'arrêter au bord de la piste.",
+        avoid: "INTERDIT de poser et pousser tes mains sur tes cuisses (c'est de la triche !) et garde les tibias bien verticaux.",
+        safetyShort: "✓ Angle droit 90° • Mains sur les épaules (pas sur les cuisses !)",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="30" y1="156" x2="155" y2="156" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <line x1="52" y1="24" x2="52" y2="156" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+            <polyline points="96,112 96,124 108,124" fill="none" stroke="#10B981" stroke-width="2.5"/>
+            <text x="126" y="102" fill="#FF6B2C" font-size="10" font-weight="900">90°</text>
+            <circle cx="64" cy="46" r="11" fill="#E2E8F0"/>
+            <line x1="62" y1="58" x2="62" y2="110" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+            <line x1="64" y1="70" x2="84" y2="78" stroke="#00E5FF" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="62" y1="110" x2="110" y2="110" stroke="#FF6B2C" stroke-width="11" stroke-linecap="round" class="anim-glow"/>
+            <line x1="110" y1="110" x2="110" y2="151" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+            <line x1="110" y1="152" x2="130" y2="152" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+          </svg>`
+      },
+      step_down: {
+        id: "step_down", category: "ski",
+        title: "Blindage Genou sur 1 jambe (Axe laser anti-valgus)",
+        zone: "Stabilité Ligaments Croisés, Moyen Fessier & Rotule",
+        how: "En équilibre sur un seul pied, plie lentement ton genou de 15-20 cm pendant que ton autre pied va toucher légèrement le sol devant puis sur le côté. Regarde ta rotule : elle doit suivre une ligne droite pile au-dessus du milieu de ta chaussure.",
+        why: "C'est l'assurance-vie de tes genoux au ski : empêche le genou de plonger vers l'intérieur quand un ski accroche dans la neige lourde.",
+        avoid: "Ne laisse JAMAIS ton genou dévier vers l'autre jambe (intérieur) : pousse-le légèrement vers le petit orteil.",
+        safetyShort: "✓ Sur 1 pied • Vise le milieu de tes orteils avec ta rotule (ligne verte)",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="25" y1="156" x2="155" y2="156" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <line x1="78" y1="24" x2="78" y2="162" stroke="#10B981" stroke-width="2.5" stroke-dasharray="5 3"/>
+            <text x="44" y="34" fill="#10B981" font-size="9" font-weight="900">AXE OK</text>
+            <line x1="70" y1="153" x2="86" y2="153" stroke="#10B981" stroke-width="6.5" stroke-linecap="round"/>
+            <g class="anim-stepdown">
+              <circle cx="84" cy="36" r="10.5" fill="#E2E8F0"/>
+              <line x1="84" y1="48" x2="84" y2="92" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <line x1="76" y1="58" x2="50" y2="76" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+              <line x1="92" y1="58" x2="118" y2="76" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+              <line x1="78" y1="92" x2="78" y2="122" stroke="#FF6B2C" stroke-width="8.5" stroke-linecap="round"/>
+              <circle cx="78" cy="122" r="6" fill="#10B981"/>
+              <line x1="90" y1="92" x2="122" y2="136" stroke="#00E5FF" stroke-width="6.5" stroke-linecap="round"/>
+            </g>
+            <line x1="78" y1="122" x2="78" y2="152" stroke="#CBD5E1" stroke-width="7.5" stroke-linecap="round"/>
+          </svg>`
+      },
+      reverse_lunge: {
+        id: "reverse_lunge", category: "ski",
+        title: "Fentes arrière freinées (Force excentrique cuisses)",
+        zone: "Quadriceps, Fessiers & Équilibre avant/arrière",
+        how: "Debout, fais un grand pas en arrière et descends lentement (3 secondes) jusqu'à ce que ton genou arrière frôle le sol sans le cogner, puis pousse fort sur ton talon AVANT pour remonter debout. Alterne les jambes.",
+        why: "Beaucoup plus doux pour la rotule que la fente avant, tout en doublant la force de chaque cuisse séparément.",
+        avoid: "Ne penche pas le dos en avant et ne tape jamais la rotule arrière contre le sol.",
+        safetyShort: "✓ Grand pas derrière • Freine la descente • Pousse sur le pied avant",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="156" x2="160" y2="156" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <line x1="104" y1="153" x2="128" y2="153" stroke="#10B981" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="110" y1="150" x2="110" y2="116" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+            <g class="anim-revlunge">
+              <circle cx="86" cy="38" r="10.5" fill="#E2E8F0"/>
+              <line x1="86" y1="50" x2="86" y2="94" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <line x1="86" y1="94" x2="110" y2="116" stroke="#FF6B2C" stroke-width="9" stroke-linecap="round"/>
+              <line x1="84" y1="94" x2="64" y2="132" stroke="#00E5FF" stroke-width="7.5" stroke-linecap="round"/>
+              <line x1="64" y1="132" x2="42" y2="146" stroke="#00E5FF" stroke-width="7" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      cat_cow: {
+        id: "cat_cow", category: "soir",
+        title: "Chat-Vache (Dos rond / Dos creux à 4 pattes)",
+        zone: "Colonne vertébrale complète & Bas du dos",
+        how: "À quatre pattes mains sous les épaules et genoux sous les hanches : souffle en arrondissant fort le dos vers le plafond (rentre le menton), puis inspire en laissant doucement descendre le ventre vers le sol en levant le regard.",
+        why: "Réhydrate les disques intervertébraux tassés par une journée debout sur le chantier.",
+        avoid: "Va tout doucement sans forcer la cambrure lombaire si le bas du dos est raide.",
+        safetyShort: "✓ À 4 pattes • Souffle = gros dos rond • Inspire = creuse en douceur",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="152" x2="160" y2="152" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <line x1="122" y1="92" x2="124" y2="148" stroke="#CBD5E1" stroke-width="7.5" stroke-linecap="round"/>
+            <line x1="58" y1="92" x2="56" y2="148" stroke="#CBD5E1" stroke-width="8.5" stroke-linecap="round"/>
+            <line x1="56" y1="148" x2="34" y2="148" stroke="#94A3B8" stroke-width="6.5" stroke-linecap="round"/>
+            <circle cx="138" cy="88" r="10" fill="#E2E8F0"/>
+            <g class="anim-catcow">
+              <path d="M 58 92 Q 90 72 122 92" fill="none" stroke="#818CF8" stroke-width="10" stroke-linecap="round"/>
+              <path d="M 90 58 L 90 44 M 86 48 L 90 43 L 94 48" fill="none" stroke="#00E5FF" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      psoas_stretch: {
+        id: "psoas_stretch", category: "soir",
+        title: "Étirement du Psoas en fente basse au sol",
+        zone: "Avant de la hanche (Psoas) & Décharge lombaire",
+        how: "Pose un genou au sol (mets un coussin dessous) et l'autre pied à plat devant. Garde le buste bien droit, serre la fesse du côté du genou au sol et avance légèrement le bassin de 5 cm jusqu'à sentir l'étirement dans le pli de l'aine arrière.",
+        why: "Un psoas raccourci tire directement sur tes vertèbres lombaires : l'étirer le soir soulage 80% des raideurs de bas du dos.",
+        avoid: "Ne cambre pas le dos vers l'arrière ! Serre la fesse arrière pour sentir l'étirement devant la hanche, pas dans les reins.",
+        safetyShort: "✓ Genou arrière sur coussin • Serre la fesse arrière et garde le buste droit",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="154" x2="160" y2="154" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <rect x="52" y="146" width="24" height="7" rx="3.5" fill="#475569"/>
+            <line x1="64" y1="146" x2="36" y2="150" stroke="#94A3B8" stroke-width="7" stroke-linecap="round"/>
+            <line x1="122" y1="150" x2="142" y2="150" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+            <g class="anim-psoas">
+              <circle cx="86" cy="44" r="10.5" fill="#E2E8F0"/>
+              <line x1="86" y1="56" x2="86" y2="102" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <line x1="86" y1="102" x2="64" y2="146" stroke="#818CF8" stroke-width="8.5" stroke-linecap="round"/>
+              <circle cx="78" cy="112" r="7" fill="#FF6B2C" class="anim-glow"/>
+              <line x1="86" y1="102" x2="122" y2="110" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+              <line x1="122" y1="110" x2="122" y2="150" stroke="#CBD5E1" stroke-width="7.5" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      supine_twist: {
+        id: "supine_twist", category: "soir",
+        title: "Torsion lombaire douce allongé sur le dos",
+        zone: "Bas du dos, Fessiers & Relâchement nerveux",
+        how: "Allongé sur le dos, ouvre tes deux bras en croix au sol. Replie les deux genoux joints et laisse-les descendre tout doucement d'un côté vers le sol pendant que tes deux épaules restent collées au tapis. Change de côté à mi-temps.",
+        why: "Décomprime en douceur la charnière lombaire et calme le système nerveux avant de dormir.",
+        avoid: "Ne force pas avec la main pour plaquer les genoux : laisse juste agir la gravité en soufflant profondément.",
+        safetyShort: "✓ Dos au sol bras en croix • Les 2 épaules restent collées au tapis",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <rect x="38" y="20" width="104" height="140" rx="16" fill="#131D31" stroke="#233454" stroke-width="2"/>
+            <circle cx="90" cy="42" r="10.5" fill="#E2E8F0"/>
+            <line x1="44" y1="64" x2="136" y2="64" stroke="#10B981" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="90" y1="54" x2="90" y2="102" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+            <g class="anim-supine">
+              <line x1="90" y1="104" x2="112" y2="124" stroke="#818CF8" stroke-width="9" stroke-linecap="round"/>
+              <line x1="112" y1="124" x2="96" y2="146" stroke="#818CF8" stroke-width="8" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      },
+      legs_up_wall: {
+        id: "legs_up_wall", category: "soir",
+        title: "Jambes relevées au mur / canapé & respiration lente",
+        zone: "Retour veineux jambes lourdes & Système nerveux",
+        how: "Allonge-toi le dos bien à plat au sol et pose tes mollets sur l'assise d'un canapé/chaise (ou jambes tendues contre un mur). Inspire 4 secondes par le nez en gonflant le ventre, puis souffle tout doucement pendant 7 à 8 secondes.",
+        why: "Vide instantanément le sang stagnant des jambes après le chantier ou le ski et fait basculer le corps en mode récupération profonde.",
+        avoid: "Éloigne légèrement les fesses du mur si l'arrière des cuisses tire trop : ça doit être 100% confortable.",
+        safetyShort: "✓ Jambes en hauteur • Inspire 4s par le nez, souffle 7s tout doucement",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="146" x2="146" y2="146" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <line x1="136" y1="24" x2="136" y2="146" stroke="#64748B" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="42" cy="134" r="10.5" fill="#E2E8F0"/>
+            <line x1="54" y1="138" x2="124" y2="138" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+            <circle cx="88" cy="128" r="9" fill="#00E5FF" opacity="0.35" class="anim-ribs"/>
+            <line x1="126" y1="138" x2="128" y2="54" stroke="#818CF8" stroke-width="9" stroke-linecap="round"/>
+            <line x1="128" y1="54" x2="116" y2="52" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+            <g class="anim-flow-up">
+              <path d="M 114 70 L 114 106 M 110 100 L 114 107 L 118 100" fill="none" stroke="#00E5FF" stroke-width="2.3" stroke-linecap="round"/>
+            </g>
+          </svg>`
+      }
+    };
+
+    function renderGoodVsBadKneeSvg(isGood) {
+      if (isGood) {
+        return `
+          <svg viewBox="0 0 120 120" class="w-full h-full">
+            <line x1="20" y1="108" x2="100" y2="108" stroke="#334155" stroke-width="3"/>
+            <line x1="60" y1="12" x2="60" y2="112" stroke="#10B981" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <line x1="60" y1="26" x2="60" y2="64" stroke="#CBD5E1" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="60" cy="64" r="7" fill="#10B981"/>
+            <line x1="60" y1="64" x2="60" y2="102" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+            <ellipse cx="60" cy="104" rx="11" ry="4.5" fill="#10B981"/>
+          </svg>`;
+      }
+      return `
+        <svg viewBox="0 0 120 120" class="w-full h-full">
+          <line x1="20" y1="108" x2="100" y2="108" stroke="#334155" stroke-width="3"/>
+          <line x1="68" y1="12" x2="68" y2="112" stroke="#475569" stroke-width="1.8" stroke-dasharray="3 3"/>
+          <line x1="70" y1="26" x2="44" y2="64" stroke="#FDA4AF" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="44" cy="64" r="7.5" fill="#F43F5E" class="anim-glow"/>
+          <line x1="44" y1="64" x2="68" y2="102" stroke="#FDA4AF" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 58 64 L 34 64 M 39 59 L 33 64 L 39 69" fill="none" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="68" cy="104" rx="11" ry="4.5" fill="#64748B"/>
+        </svg>`;
+    }
+
+    function getVisualSvgHtml(visualId) { return (EXERCISE_VISUALS[visualId] || EXERCISE_VISUALS.calf_pump).svg(); }
+    function getVisualMeta(visualId) { return EXERCISE_VISUALS[visualId] || EXERCISE_VISUALS.calf_pump; }
+
+    // =======================================================================
+    // 2. CYCLE FIXE : 7 DÉC 2026 -> 19 DÉC 2026 -> 14 JAN 2027
+    // =======================================================================
+    const PROGRAM_START = "2026-12-07";
+    const PEAK_1_DATE   = "2026-12-19";
+    const PEAK_2_DATE   = "2027-01-14";
+
+    const PHASES_CONFIG = [
+      { id: "p1", start: "2026-12-07", end: "2026-12-11", load: 65, shortName: "Bloc Choc 1A • Activation",
+        title: "7 → 11 Déc — Réveil Neuromusculaire & Blindage Genoux",
+        desc: "Mise en route caisse, alignement genou dans l'axe du pied et premières chaises sans courbatures bloquantes pour le chantier.",
+        cardio: "Modérée (Aérobie)", legs: "Isométrie & Tempo", knees: "Blindage Axe Vert ++", workoutType: "activation" },
+      { id: "p2", start: "2026-12-12", end: "2026-12-15", load: 85, shortName: "Bloc Choc 1B • Caisse",
+        title: "12 → 15 Déc — Bloc Choc Court Caisse & Cuisses",
+        desc: "Pic d'intensité avant le 19 décembre : pré-fatigue en chaise 90° + Skaters et fentes freinées pour encaisser ta 1re sortie.",
+        cardio: "Haute (HIIT Skaters)", legs: "Chaise + Fentes", knees: "Amorti contrôlé", workoutType: "shock1" },
+      { id: "p3", start: "2026-12-16", end: "2026-12-18", load: 40, shortName: "Affûtage #1 (-40%)",
+        title: "16 → 18 Déc — Affûtage #1 (Fraîcheur 100% pour le 19 Déc)",
+        desc: "Volume réduit de 40% : zéro courbature, rappels courts toniques et souplesse cheville pour arriver au top le 19 décembre.",
+        cardio: "Rappels brefs", legs: "Fraîcheur maximale", knees: "Souplesse chaussure", workoutType: "taper" },
+      { id: "peak1", start: "2026-12-19", end: "2026-12-19", load: 100, isPeak: true, shortName: "JOUR DE SKI #1",
+        title: "🎿 19 Décembre — JOUR DE SKI #1",
+        desc: "Première session sur les pistes ! Lance le Flash Bas des Pistes (4 min) en chaussures de ski avant la 1re remontée.",
+        cardio: "Sur les pistes !", legs: "100% fraîches", knees: "Chauds dès 9h", workoutType: "peak_day" },
+      { id: "p4", start: "2026-12-20", end: "2026-12-22", load: 35, shortName: "Régénération Post-Ski",
+        title: "20 → 22 Déc — Régénération & Drainage Post-Ski",
+        desc: "Drainage lymphatique des cuisses et décompression du dos après la journée du 19 déc avant d'attaquer le cycle de janvier.",
+        cardio: "Récup active", legs: "Drainage doux", knees: "Relâchement", workoutType: "regen" },
+      { id: "p5a", start: "2026-12-23", end: "2026-12-31", load: 80, shortName: "Force Excentrique",
+        title: "23 → 31 Déc — Force Excentrique Cuisses & Foncier",
+        desc: "Construction des grosses cuisses pour le 14 janvier : descentes freinées 3s, fentes arrière et appuis latéraux soutenus.",
+        cardio: "Foncier 80%", legs: "Freinage excentrique", knees: "Stabilité 1 jambe", workoutType: "eccentric" },
+      { id: "p6", start: "2027-01-01", end: "2027-01-10", load: 100, shortName: "Pic « Piste Noire »",
+        title: "1 → 10 Jan — Pic Puissance « Piste Noire » Cardio & Plio",
+        desc: "Charge maximale (100%) : enchaînements Chaise 90° + Pop Squats amortis silencieux + Skaters haute cadence.",
+        cardio: "Pic HIIT Piste Noire", legs: "Combo Chaise + Sauts", knees: "Réception de velours", workoutType: "black_slope" },
+      { id: "p7", start: "2027-01-11", end: "2027-01-13", load: 40, shortName: "Affûtage #2 (-40%)",
+        title: "11 → 13 Jan — Affûtage #2 (Jambes de feu sans fatigue)",
+        desc: "Baisse de volume avant le 14 janvier : on garde le peps nerveux en vidant toute la fatigue du chantier et de l'entraînement.",
+        cardio: "Tonicité courte", legs: "Zéro fatigue", knees: "Déverrouillés", workoutType: "taper" },
+      { id: "peak2", start: "2027-01-14", end: "2027-01-14", load: 100, isPeak: true, shortName: "JOUR DE SKI #2",
+        title: "🏔️ 14 Janvier — JOUR DE SKI #2",
+        desc: "Deuxième échéance ski atteinte à 100% de tes moyens ! Échauffement Flash 4 min en bas des pistes et profite.",
+        cardio: "Pleine caisse !", legs: "Puissance max", knees: "Solides & stables", workoutType: "peak_day" }
+    ];
+
+    // =======================================================================
+    // 3. ÉTAT + PERSISTANCE (cache local + compte Claude via db)
+    // =======================================================================
+    const STORAGE_KEY  = "apex_ski_prep_v1_double_peak"; // clé d'origine conservée
+    const PENDING_KEY  = STORAGE_KEY + "_pending";
+    const MIGRATED_KEY = STORAGE_KEY + "_migrated";
+    const RESUME_KEY   = STORAGE_KEY + "_resume";
+    const ISO_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+    function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const $ = id => document.getElementById(id);
+
+    function getSystemClampedDate() {
+      const now = new Date();
+      const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+      if (iso < PROGRAM_START) return PROGRAM_START;
+      if (iso > PEAK_2_DATE) return PEAK_2_DATE;
+      return iso;
+    }
+
+    function clampNum(v, min, max, dflt) {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.min(max, Math.max(min, Math.round(n))) : dflt;
+    }
+    function str(v, max = 120) { return typeof v === "string" ? v.slice(0, max) : ""; }
+    function oneOf(v, list, dflt) { return list.includes(v) ? v : dflt; }
+    function digits(v) { return String(v ?? "").replace(/[^\d]/g, "").slice(0, 3); }
+
+    function freshDraft() { return { wallSit: "", skaters: "", hr: "", knee: "wobble", breath: 3 }; }
+    function freshState() {
+      return {
+        soundOn: true, morningVariant: "lymphatic", morningExpress: false,
+        selectedDate: getSystemClampedDate(), profile: null, testHistory: [], completedSessions: [],
+        testDraft: freshDraft(), updatedAt: 0, resetAt: 0
+      };
+    }
+
+    function sanitizeProfile(p) {
+      if (!p || typeof p !== "object") return null;
+      return {
+        level: clampNum(p.level, 1, 3, 1), levelName: str(p.levelName, 40) || "Socle (Niveau 1)",
+        focus: str(p.focus, 60) || "Profil Équilibré",
+        workSec: clampNum(p.workSec, 10, 120, 35), restSec: clampNum(p.restSec, 5, 90, 15),
+        kneeAlert: Boolean(p.kneeAlert), kneeRaw: oneOf(p.kneeRaw, ["solid", "wobble", "valgus"], "wobble"),
+        wallSitSec: clampNum(p.wallSitSec, 0, 999, 0), skaterReps: clampNum(p.skaterReps, 0, 999, 0),
+        breathScore: clampNum(p.breathScore, 1, 5, 3),
+        hr: p.hr == null || p.hr === "" ? null : clampNum(p.hr, 30, 250, null),
+        date: ISO_RE.test(p.date) ? p.date : toISODate(new Date())
+      };
+    }
+    function sanitizeSession(s) {
+      if (!s || typeof s !== "object") return null;
+      const ts = clampNum(s.ts, 0, 9e15, 0);
+      const id = str(String(s.id ?? (ts || "")), 40).replace(/[^\w-]/g, "");
+      if (!id) return null;
+      return { id, date: ISO_RE.test(s.date) ? s.date : getSystemClampedDate(), type: str(s.type, 40), title: str(s.title, 160), ts };
+    }
+    function sanitizeDraft(d) {
+      const x = d && typeof d === "object" ? d : {};
+      return {
+        wallSit: digits(x.wallSit), skaters: digits(x.skaters), hr: digits(x.hr),
+        knee: oneOf(x.knee, ["solid", "wobble", "valgus"], "wobble"), breath: clampNum(x.breath, 1, 5, 3)
+      };
+    }
+
+    function normalizeState(raw) {
+      const s = freshState();
+      if (!raw || typeof raw !== "object") return s;
+      s.soundOn = raw.soundOn !== false;
+      s.morningVariant = oneOf(raw.morningVariant, ["lymphatic", "classic"], "lymphatic");
+      s.morningExpress = Boolean(raw.morningExpress);
+      s.profile = sanitizeProfile(raw.profile);
+      s.testHistory = (Array.isArray(raw.testHistory) ? raw.testHistory : []).map(sanitizeProfile).filter(Boolean).slice(0, 30);
+      const seen = new Set();
+      s.completedSessions = (Array.isArray(raw.completedSessions) ? raw.completedSessions : [])
+        .map(sanitizeSession).filter(x => x && !seen.has(x.id) && seen.add(x.id))
+        .sort((a, b) => a.ts - b.ts);
+      s.testDraft = sanitizeDraft(raw.testDraft);
+      s.updatedAt = clampNum(raw.updatedAt, 0, 9e15, 0);
+      s.resetAt = clampNum(raw.resetAt, 0, 9e15, 0);
+      return s;
+    }
+
+    function loadState() {
+      try {
+        const raw = lsGet(STORAGE_KEY);
+        return raw ? normalizeState(JSON.parse(raw)) : freshState();
+      } catch (e) { return freshState(); }
+    }
+
+    let state = loadState();
+    let activeVisualFilter = "all";
+    let pendingIds = (() => { try { return new Set(JSON.parse(lsGet(PENDING_KEY) || "[]")); } catch (e) { return new Set(); } })();
+
+    function writeLocal() { lsSet(STORAGE_KEY, JSON.stringify(state)); }
+    function savePending() { lsSet(PENDING_KEY, JSON.stringify([...pendingIds])); }
+
+    // Toute modification de réglages / profil / brouillon passe par ici
+    function saveState() {
+      state.updatedAt = Date.now();
+      writeLocal();
+      schedulePrefsPush();
+    }
+
+    function prefsPayload() {
+      return JSON.parse(JSON.stringify({
+        v: 2, updatedAt: state.updatedAt, resetAt: state.resetAt,
+        soundOn: state.soundOn, morningVariant: state.morningVariant, morningExpress: state.morningExpress,
+        profile: state.profile, testHistory: state.testHistory.slice(0, 30), testDraft: state.testDraft
+      }));
+    }
+
+    function applyRemotePrefs(r) {
+      const n = normalizeState({ ...r, completedSessions: [] });
+      state.soundOn = n.soundOn;
+      state.morningVariant = n.morningVariant;
+      state.morningExpress = n.morningExpress;
+      state.profile = n.profile;
+      state.testHistory = n.testHistory;
+      state.testDraft = n.testDraft;
+      state.updatedAt = n.updatedAt;
+      if (n.resetAt > state.resetAt) {
+        state.resetAt = n.resetAt;
+        state.completedSessions = state.completedSessions.filter(s => s.ts >= n.resetAt);
+        pendingIds = new Set([...pendingIds].filter(id => state.completedSessions.some(s => s.id === id)));
+        savePending();
+      }
+    }
+
+    // ---- Synchro cloud (données privées de la personne connectée) ----
+    const cloud = { db: null, uid: null, prefsRef: null, sessCol: null, prefsLive: false, sessLive: false,
+                    writing: false, dirty: false, timer: null, status: "connecting", inflight: new Set() };
+
+    const SYNC_LOOK = {
+      connecting: ["SYNC…", "border-slate-600 text-slate-300"],
+      synced: ["☁ SAUVÉ", "border-alpine-emerald/50 bg-alpine-emerald/10 text-alpine-emerald"],
+      saving: ["☁ ENVOI…", "border-alpine-cyan/50 bg-alpine-cyan/10 text-alpine-cyan"],
+      local: ["LOCAL", "border-amber-400/50 bg-amber-400/10 text-amber-300"],
+      error: ["HORS LIGNE", "border-rose-400/50 bg-rose-500/10 text-rose-300"]
+    };
+    const SYNC_TEXT = {
+      connecting: "Connexion à ton compte en cours… En attendant, tout est gardé sur cet appareil.",
+      synced: "Tes tests, réglages et séances sont enregistrés sur ton compte Claude : tu les retrouves en rouvrant l'app, sur ce téléphone comme sur un autre appareil.",
+      saving: "Enregistrement sur ton compte en cours…",
+      local: "Stockage du compte indisponible ici : tes données sont gardées uniquement dans ce navigateur. Copie une sauvegarde de temps en temps.",
+      error: "Connexion perdue : tes modifs restent sur cet appareil et partiront dès le retour du réseau."
+    };
+
+    function setSync(st) { cloud.status = st; renderSyncBadge(); }
+    function renderSyncBadge() {
+      const [label, cls] = SYNC_LOOK[cloud.status] || SYNC_LOOK.local;
+      const b = $("syncBadge");
+      b.textContent = label;
+      b.className = `text-[9px] font-extrabold px-1.5 py-0.5 rounded-md border whitespace-nowrap ${cls}`;
+      $("syncExplain").textContent = SYNC_TEXT[cloud.status] || "";
+      $("syncDetail").textContent = label;
+    }
+
+    async function connectCloud() {
+      if (!(window.claude && typeof window.claude.use === "function")) { setSync("local"); return; }
+      setSync("connecting");
+      const timer = setTimeout(() => { if (!cloud.prefsLive) setSync(cloud.db ? "error" : "local"); }, 10000);
+      try {
+        const db = await window.claude.use("db");
+        const user = await window.claude.use("user");
+        if (!db || !user) { clearTimeout(timer); setSync("local"); return; }
+        const uid = await user.id();
+        if (!uid) { clearTimeout(timer); setSync("local"); return; }
+        cloud.db = db;
+        cloud.uid = String(uid);
+        cloud.prefsRef = db.collection("data/users/" + cloud.uid).doc("prefs");
+        cloud.sessCol = db.collection("data/users/" + cloud.uid + "/lists/sessions");
+        cloud.prefsRef.onSnapshot(snap => { clearTimeout(timer); onPrefsSnap(snap); }, () => { clearTimeout(timer); setSync("error"); });
+        cloud.sessCol.onSnapshot(onSessSnap, () => setSync("error"));
+      } catch (e) {
+        clearTimeout(timer);
+        setSync(cloud.db ? "error" : "local");
+      }
+    }
+
+    function onPrefsSnap(snap) {
+      const fromCache = Boolean(snap.metadata && snap.metadata.fromCache);
+      const r = snap.exists ? snap.data() : null;
+      const rAt = r ? Number(r.updatedAt) || 0 : 0;
+      if (r && rAt > state.updatedAt) {
+        applyRemotePrefs(r);
+        writeLocal();
+        renderAll();
+      }
+      if (!fromCache) {
+        cloud.prefsLive = true;
+        if (rAt < state.updatedAt) pushPrefs();
+        else if (!cloud.writing) setSync("synced");
+      }
+    }
+
+    function schedulePrefsPush() {
+      clearTimeout(cloud.timer);
+      cloud.timer = setTimeout(pushPrefs, 700);
+    }
+
+    async function pushPrefs() {
+      if (!cloud.prefsRef || !cloud.prefsLive) return; // repartira au 1er instantané à jour
+      if (cloud.writing) { cloud.dirty = true; return; }
+      cloud.writing = true;
+      setSync("saving");
+      try {
+        await cloud.prefsRef.set(prefsPayload());
+        setSync("synced");
+      } catch (e) {
+        setSync("error");
+      }
+      cloud.writing = false;
+      if (cloud.dirty) { cloud.dirty = false; pushPrefs(); }
+    }
+
+    function onSessSnap(qs) {
+      const fromCache = Boolean(qs.metadata && qs.metadata.fromCache);
+      const remote = (qs.docs || []).map(d => sanitizeSession(d.data())).filter(s => s && s.ts >= state.resetAt);
+      const remoteIds = new Set(remote.map(s => s.id));
+      let list;
+      if (fromCache) {
+        const have = new Set(state.completedSessions.map(s => s.id));
+        list = state.completedSessions.concat(remote.filter(s => !have.has(s.id)));
+      } else {
+        cloud.sessLive = true;
+        const migrated = lsGet(MIGRATED_KEY) === cloud.uid;
+        // Séances encore jamais envoyées (ou anciennes données locales à migrer une fois)
+        const keepLocal = state.completedSessions.filter(s => !remoteIds.has(s.id) && (pendingIds.has(s.id) || !migrated));
+        keepLocal.forEach(s => pendingIds.add(s.id));
+        remote.forEach(s => pendingIds.delete(s.id));
+        list = remote.concat(keepLocal);
+        if (!migrated) lsSet(MIGRATED_KEY, cloud.uid);
+        savePending();
+      }
+      list.sort((a, b) => a.ts - b.ts);
+      const changed = JSON.stringify(list) !== JSON.stringify(state.completedSessions);
+      state.completedSessions = list;
+      if (changed) { writeLocal(); renderAll(); }
+      if (!fromCache) flushSessions();
+    }
+
+    function flushSessions() {
+      if (!cloud.sessCol || !cloud.sessLive) return;
+      [...pendingIds].forEach(id => {
+        if (cloud.inflight.has(id)) return;
+        const s = state.completedSessions.find(x => x.id === id);
+        if (!s) { pendingIds.delete(id); savePending(); return; }
+        cloud.inflight.add(id);
+        cloud.sessCol.doc(id).set({ ...s })
+          .then(() => { pendingIds.delete(id); savePending(); })
+          .catch(() => setSync("error"))
+          .finally(() => cloud.inflight.delete(id));
+      });
+    }
+
+    function addSession(entry) {
+      const s = sanitizeSession(entry);
+      state.completedSessions.push(s);
+      pendingIds.add(s.id);
+      savePending();
+      writeLocal();
+      flushSessions();
+      return s.id;
+    }
+
+    function deleteSession(id) {
+      state.completedSessions = state.completedSessions.filter(s => s.id !== id);
+      pendingIds.delete(id);
+      savePending();
+      writeLocal();
+      if (cloud.sessCol && cloud.sessLive) cloud.sessCol.doc(id).delete().catch(() => setSync("error"));
+      renderAll();
+    }
+
+    window.addEventListener("online", () => { pushPrefs(); flushSessions(); });
+
+    // ---- Reprise d'une séance interrompue (propre à l'appareil) ----
+    function loadResume() {
+      try {
+        const r = JSON.parse(lsGet(RESUME_KEY) || "null");
+        if (!r || typeof r.key !== "string" || Date.now() - (r.savedAt || 0) > 12 * 3600 * 1000) return null;
+        return r;
+      } catch (e) { return null; }
+    }
+    function clearResume() { lsDel(RESUME_KEY); }
+
+    // =======================================================================
+    // 4. WEB AUDIO API & WAKE LOCK
+    // =======================================================================
+    let audioCtx = null;
+    let wakeSentinel = null;
+
+    function getAudio() {
+      if (!state.soundOn) return null;
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function beep(freq = 700, durMs = 100, type = "sine", vol = 0.2, delayMs = 0) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      try {
+        const t0 = ctx.currentTime + delayMs / 1000;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + durMs / 1000);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + durMs / 1000 + 0.02);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      tick: () => beep(540, 80, "triangle", 0.16),
+      go: () => { beep(880, 150, "sine", 0.24, 0); beep(1174, 180, "sine", 0.22, 95); },
+      rest: () => beep(440, 200, "sine", 0.18),
+      half: () => { beep(740, 85, "triangle", 0.18, 0); beep(740, 85, "triangle", 0.18, 120); },
+      win: () => { beep(587, 120, "sine", 0.22, 0); beep(784, 120, "sine", 0.22, 130); beep(1046, 300, "sine", 0.25, 260); }
+    };
+
+    async function lockScreen() {
+      if (!("wakeLock" in navigator)) return;
+      try {
+        wakeSentinel = await navigator.wakeLock.request("screen");
+        $("wakeBadge").classList.remove("hidden");
+        $("wakeBadge").classList.add("inline-flex");
+      } catch (e) {}
+    }
+
+    async function unlockScreen() {
+      if (wakeSentinel) { try { await wakeSentinel.release(); wakeSentinel = null; } catch (e) {} }
+      $("wakeBadge").classList.add("hidden");
+      $("wakeBadge").classList.remove("inline-flex");
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      saveState();
+      renderSoundIcons();
+      if (state.soundOn) sfx.tick();
+      showToast(state.soundOn ? "Bips sonores activés" : "Mode silencieux activé", state.soundOn ? "🔊" : "🔇");
+    }
+
+    function renderSoundIcons() {
+      $("iconSoundOn").classList.toggle("hidden", !state.soundOn);
+      $("iconSoundOff").classList.toggle("hidden", state.soundOn);
+      $("playerSoundLabel").textContent = state.soundOn ? "🔊" : "🔇";
+    }
+
+    // =======================================================================
+    // 5. DATES & TOAST
+    // =======================================================================
+    function parseISODate(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); }
+    function toISODate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+    function diffDays(fromISO, toISO) { return Math.round((parseISODate(toISO) - parseISODate(fromISO)) / 86400000); }
+    function formatFrenchDate(iso) { return parseISODate(iso).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).toUpperCase(); }
+    function formatShortDayMonth(iso) { return parseISODate(iso).toLocaleDateString("fr-FR", { day: "2-digit", month: "short" }).replace(".", ""); }
+
+    function getPhaseForDate(iso) {
+      for (const p of PHASES_CONFIG) if (iso >= p.start && iso <= p.end) return p;
+      return PHASES_CONFIG[0];
+    }
+
+    function getAll39Days() {
+      const days = [];
+      const cur = parseISODate(PROGRAM_START);
+      const end = parseISODate(PEAK_2_DATE);
+      while (cur <= end) {
+        const iso = toISODate(cur);
+        days.push({ iso, phase: getPhaseForDate(iso) });
+        cur.setDate(cur.getDate() + 1);
+      }
+      return days;
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.ceil(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = "⚡") {
+      const wrap = $("toastWrap");
+      $("toastText").textContent = msg;
+      $("toastIcon").textContent = icon;
+      wrap.classList.remove("opacity-0", "-translate-y-3");
+      wrap.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        wrap.classList.add("opacity-0", "-translate-y-3");
+        wrap.classList.remove("opacity-100", "translate-y-0");
+      }, 2800);
+    }
+
+    // Bouton à double appui (remplace confirm())
+    function armConfirm(btn, label, fn) {
+      if (btn.dataset.armed === "1") { btn.dataset.armed = ""; fn(); return; }
+      const old = btn.textContent;
+      btn.dataset.armed = "1";
+      btn.textContent = label;
+      setTimeout(() => { if (btn.isConnected && btn.dataset.armed === "1") { btn.dataset.armed = ""; btn.textContent = old; } }, 3500);
+    }
+
+    // =======================================================================
+    // 6. GÉNÉRATION DES SÉANCES
+    // =======================================================================
+    function getCalibratedParams() {
+      if (!state.profile) return { workSec: 35, restSec: 15, kneeAlert: true, levelName: "Standard", focus: "Général" };
+      return state.profile;
+    }
+
+    function getLymphaticWakeupSteps() {
+      return [
+        { block: "Bloc 1 • Réveil Lymphatique (4')", visualId: "breath_shrug", name: "Amorçage respiratoire & haussement d'épaules", duration: 45, type: "flow" },
+        { block: "Bloc 1 • Réveil Lymphatique (4')", visualId: "calf_pump", name: "Pompe mollets & grands cercles de bras", duration: 75, type: "flow" },
+        { block: "Bloc 1 • Réveil Lymphatique (4')", visualId: "torso_twist", name: "Rotations souples du buste (bras relâchés)", duration: 60, type: "flow" },
+        { block: "Bloc 1 • Réveil Lymphatique (4')", visualId: "hip_open", name: "Ouverture / Rotation de hanche debout", duration: 60, type: "flow", bilateral: true }
+      ];
+    }
+
+    function buildMorningLymphatic(expressOnly = false) {
+      const warmup = getLymphaticWakeupSteps();
+      if (expressOnly) {
+        return { id: "morning_lymph_express", title: "Matin Express • Réveil Lymphatique seul (4 min)",
+          subtitle: "Drainage express mollets, épaules, buste et hanches avant de partir au chantier.", steps: warmup };
+      }
+      return {
+        id: "morning_lymph", title: "Matin • Lymphatique Ski+ (15 min)",
+        subtitle: "4' Réveil lymphatique + 6' Tonus appuis + 5' Pulse cardio léger sans fatigue.",
+        steps: [
+          ...warmup,
+          { block: "Bloc 2 • Tonus Appuis (Tour 1/2)", visualId: "lateral_lunge", name: "Fentes latérales (appui ski extérieur)", duration: 45, type: "work" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 1/2)", visualId: "squat_tempo", name: "Souffle & prépare les Squats Tempo", duration: 15, type: "rest" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 1/2)", visualId: "squat_tempo", name: "Squats tempo contrôlés (3s descente)", duration: 45, type: "work" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 1/2)", visualId: "plank_taps", name: "Passe au sol pour la Planche", duration: 15, type: "rest" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 1/2)", visualId: "plank_taps", name: "Planche touche-épaules (bassin fixe)", duration: 45, type: "work" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 1/2)", visualId: "lateral_lunge", name: "Relève-toi pour le 2e tour", duration: 15, type: "rest" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 2/2)", visualId: "lateral_lunge", name: "Fentes latérales alternées", duration: 45, type: "work" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 2/2)", visualId: "squat_tempo", name: "Transition respiratoire", duration: 15, type: "rest" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 2/2)", visualId: "squat_tempo", name: "Squats tempo contrôlés (3s descente)", duration: 45, type: "work" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 2/2)", visualId: "plank_taps", name: "Mise en place au sol", duration: 15, type: "rest" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 2/2)", visualId: "plank_taps", name: "Planche touche-épaules", duration: 45, type: "work" },
+          { block: "Bloc 2 • Tonus Appuis (Tour 2/2)", visualId: "skaters", name: "Debout : prépare les Pas de patineur", duration: 15, type: "rest" },
+          { block: "Bloc 3 • Pulse Cardio (1/3)", visualId: "skaters", name: "Pas de patineur (Skaters)", duration: 30, type: "pulse" },
+          { block: "Bloc 3 • Pulse Cardio (1/3)", visualId: "pop_squats", name: "Récup active", duration: 15, type: "rest" },
+          { block: "Bloc 3 • Pulse Cardio (1/3)", visualId: "pop_squats", name: "Pop Squats (petits sauts amortis)", duration: 30, type: "pulse" },
+          { block: "Bloc 3 • Pulse Cardio (1/3)", visualId: "skaters", name: "Récup active", duration: 15, type: "rest" },
+          { block: "Bloc 3 • Pulse Cardio (2/3)", visualId: "skaters", name: "Pas de patineur (Skaters)", duration: 30, type: "pulse" },
+          { block: "Bloc 3 • Pulse Cardio (2/3)", visualId: "pop_squats", name: "Récup active", duration: 15, type: "rest" },
+          { block: "Bloc 3 • Pulse Cardio (2/3)", visualId: "pop_squats", name: "Pop Squats amortis en schuss", duration: 30, type: "pulse" },
+          { block: "Bloc 3 • Pulse Cardio (2/3)", visualId: "skaters", name: "Récup active", duration: 15, type: "rest" },
+          { block: "Bloc 3 • Pulse Cardio (3/3)", visualId: "skaters", name: "Pas de patineur (Skaters)", duration: 30, type: "pulse" },
+          { block: "Bloc 3 • Pulse Cardio (3/3)", visualId: "pop_squats", name: "Récup active", duration: 15, type: "rest" },
+          { block: "Bloc 3 • Pulse Cardio (3/3)", visualId: "pop_squats", name: "Pop Squats silencieux", duration: 30, type: "pulse" },
+          { block: "Bloc 3 • Retour au calme", visualId: "breath_shrug", name: "Transition marche lente", duration: 15, type: "rest" },
+          { block: "Bloc 3 • Retour au calme", visualId: "breath_shrug", name: "Respiration calme avant chantier", duration: 30, type: "calm" }
+        ]
+      };
+    }
+
+    function buildMorningClassic(expressOnly = false) {
+      const warmup = [
+        { block: "Bloc 1 • Réveil Articulaire (4')", visualId: "ankle_flex", name: "Flexions chevilles & genoux (angle chaussure)", duration: 60, type: "flow", bilateral: true },
+        { block: "Bloc 1 • Réveil Articulaire (4')", visualId: "hip_open", name: "Ouverture / Rotation de hanche debout", duration: 60, type: "flow", bilateral: true },
+        { block: "Bloc 1 • Réveil Articulaire (4')", visualId: "torso_twist", name: "Rotations souples du buste", duration: 60, type: "flow" },
+        { block: "Bloc 1 • Réveil Articulaire (4')", visualId: "calf_pump", name: "Pompe mollets & cercles d'épaules", duration: 60, type: "flow" }
+      ];
+      if (expressOnly) {
+        return { id: "morning_classic_express", title: "Matin Express • Articulaire seul (4 min)",
+          subtitle: "Lubrification express chevilles, hanches, dos et épaules sans saut.", steps: warmup };
+      }
+      return {
+        id: "morning_classic", title: "Matin • Classique Articulaire & Gainage (15 min)",
+        subtitle: "Lubrification articulaire, gainage et cuisses contrôlées 100% sans sauts.",
+        steps: [
+          ...warmup,
+          { block: "Bloc 1 • Fin Réveil", visualId: "squat_tempo", name: "Squats souples d'amplitude", duration: 60, type: "flow" },
+          { block: "Bloc 2 • Gainage & Appuis", visualId: "plank_taps", name: "Planche touche-épaules contrôlée", duration: 45, type: "work" },
+          { block: "Bloc 2 • Gainage & Appuis", visualId: "step_down", name: "Relève-toi en douceur", duration: 15, type: "rest" },
+          { block: "Bloc 2 • Gainage & Appuis", visualId: "step_down", name: "Équilibre & Blindage Genou sur 1 pied (G/D)", duration: 60, type: "work", bilateral: true },
+          { block: "Bloc 2 • Gainage & Appuis", visualId: "plank_taps", name: "Transition au sol", duration: 15, type: "rest" },
+          { block: "Bloc 2 • Gainage & Appuis", visualId: "plank_taps", name: "Planche touche-épaules (2e série)", duration: 45, type: "work" },
+          { block: "Bloc 2 • Gainage & Appuis", visualId: "wall_sit", name: "Place-toi dos au mur", duration: 15, type: "rest" },
+          { block: "Bloc 2 • Gainage & Appuis", visualId: "wall_sit", name: "Chaise 90° tonique courte", duration: 45, type: "work" },
+          { block: "Bloc 2 • Gainage & Appuis", visualId: "lateral_lunge", name: "Secoue les cuisses", duration: 15, type: "rest" },
+          { block: "Bloc 3 • Mobilité Ski", visualId: "lateral_lunge", name: "Fentes latérales souples (Adducteurs)", duration: 60, type: "flow" },
+          { block: "Bloc 3 • Mobilité Ski", visualId: "reverse_lunge", name: "Fentes arrière lentes contrôlées", duration: 60, type: "flow" },
+          { block: "Bloc 3 • Mobilité Ski", visualId: "ankle_flex", name: "Souplesse chevilles angle ski (G/D)", duration: 60, type: "flow", bilateral: true },
+          { block: "Bloc 3 • Mobilité Ski", visualId: "hip_open", name: "Ouvertures de hanches amples", duration: 60, type: "flow" },
+          { block: "Bloc 3 • Retour au calme", visualId: "breath_shrug", name: "Respiration diaphragme & relâchement épaules", duration: 45, type: "calm" }
+        ]
+      };
+    }
+
+    function buildDailySkiBlock(isoDate) {
+      const phase = getPhaseForDate(isoDate);
+      const cal = getCalibratedParams();
+      const w = cal.workSec;
+      const r = cal.restSec;
+
+      if (phase.workoutType === "peak_day") return buildSlopesFlash();
+
+      if (phase.workoutType === "taper" || phase.workoutType === "regen") {
+        const isTaper = phase.workoutType === "taper";
+        return {
+          id: "ski_daily_taper",
+          title: isTaper ? "Affûtage Ski (-40%) • Fraîcheur & Tonicité" : "Régénération Post-Ski & Drainage",
+          subtitle: isTaper
+            ? "Séance légère exprès avant le ski : déverrouille les chevilles et garde le peps sans aucune courbature."
+            : "Relance la circulation dans les cuisses et détends le dos après la sortie du 19 décembre.",
+          steps: [
+            { block: "Mise en route", visualId: "calf_pump", name: "Pompe mollets & grands cercles de bras", duration: 60, type: "flow" },
+            { block: "Mise en route", visualId: "ankle_flex", name: "Flexions chevilles angle chaussure (G/D)", duration: 60, type: "flow", bilateral: true },
+            { block: "Mise en route", visualId: "hip_open", name: "Ouverture de hanche debout (G/D)", duration: 60, type: "flow", bilateral: true },
+            { block: "Rappel Nerveux", visualId: "step_down", name: "Blindage Genou sur 1 jambe (G/D)", duration: 50, type: "work", bilateral: true },
+            { block: "Rappel Nerveux", visualId: "skaters", name: "Récup complète", duration: 25, type: "rest" },
+            { block: "Rappel Nerveux", visualId: isTaper ? "skaters" : "lateral_lunge", name: isTaper ? "Pas de patineur vifs & courts" : "Fentes latérales fluides sans saut", duration: 25, type: "pulse" },
+            { block: "Rappel Nerveux", visualId: "wall_sit", name: "Récup complète", duration: 30, type: "rest" },
+            { block: "Rappel Nerveux", visualId: "wall_sit", name: "Chaise 90° courte d'activation", duration: 30, type: "work" },
+            { block: "Retour au calme", visualId: "breath_shrug", name: "Respiration calme & jambes légères", duration: 60, type: "calm" }
+          ]
+        };
+      }
+
+      const isHighPeak = phase.workoutType === "black_slope" || phase.workoutType === "shock1";
+      const rounds = phase.workoutType === "black_slope" ? 3 : 2;
+      const steps = [
+        { block: "Échauffement (3 min)", visualId: "calf_pump", name: "Pompe mollets & grands cercles de bras", duration: 60, type: "flow" },
+        { block: "Échauffement (3 min)", visualId: "hip_open", name: "Ouverture / Rotation de hanche debout", duration: 60, type: "flow", bilateral: true },
+        { block: "Échauffement (3 min)", visualId: "ankle_flex", name: "Flexions chevilles angle chaussure (G/D)", duration: 60, type: "flow", bilateral: true }
+      ];
+
+      const kneeSets = cal.kneeAlert ? 2 : 1;
+      for (let k = 1; k <= kneeSets; k++) {
+        steps.push(
+          { block: `Blindage Genoux (${k}/${kneeSets})`, visualId: "step_down", name: "Descente freinée 1 jambe • Pied GAUCHE", duration: w, type: "work" },
+          { block: "Blindage Genoux", visualId: "step_down", name: "Change de pied", duration: 12, type: "rest" },
+          { block: `Blindage Genoux (${k}/${kneeSets})`, visualId: "step_down", name: "Descente freinée 1 jambe • Pied DROIT", duration: w, type: "work" },
+          { block: "Blindage Genoux", visualId: "reverse_lunge", name: "Souffle avant le circuit Cuisses & Caisse", duration: r, type: "rest" }
+        );
+      }
+
+      for (let t = 1; t <= rounds; t++) {
+        const tag = `Circuit Cuisses & Caisse (${t}/${rounds})`;
+        steps.push(
+          { block: tag, visualId: isHighPeak ? "squat_tempo" : "reverse_lunge", name: isHighPeak ? "Squats tempo contrôlés (3s descente)" : "Fentes arrière freinées (Excentrique)", duration: w, type: "work" },
+          { block: tag, visualId: "wall_sit", name: "Place-toi vite dos au mur !", duration: 10, type: "rest" },
+          { block: tag, visualId: "wall_sit", name: "Chaise 90° contre le mur (Pré-fatigue)", duration: w + 10, type: "work" },
+          { block: tag, visualId: "skaters", name: "Décolle du mur -> Skaters tout de suite !", duration: 10, type: "rest" },
+          { block: tag, visualId: "skaters", name: "Pas de patineur (Skaters Caisse)", duration: w, type: "pulse" },
+          { block: tag, visualId: isHighPeak ? "pop_squats" : "lateral_lunge", name: "Récupération active", duration: r, type: "rest" },
+          { block: tag, visualId: isHighPeak ? "pop_squats" : "lateral_lunge", name: isHighPeak ? "Pop Squats (petits sauts amortis)" : "Fentes latérales (appui ski extérieur)", duration: w, type: "pulse" },
+          { block: tag, visualId: t < rounds ? "reverse_lunge" : "breath_shrug", name: "Récupération Télésiège (respiration nez)", duration: r + 15, type: "rest" }
+        );
+      }
+
+      steps.push({ block: "Retour au calme", visualId: "breath_shrug", name: "Retour au calme & relâchement épaules", duration: 60, type: "calm" });
+
+      return {
+        id: `ski_daily_${phase.id}`,
+        title: `${phase.shortName} • Caisse, Cuisses & Genoux`,
+        subtitle: `Calibré ${cal.levelName} (${w}s effort / ${r}s récup)${cal.kneeAlert ? " + Blindage Genoux x2" : ""}.`,
+        steps
+      };
+    }
+
+    function buildEveningDecompression() {
+      return {
+        id: "evening_decomp", title: "Soir • Décompression Chantier & Lombaires (12 min)",
+        subtitle: "4 postures douces expliquées visuellement pour décharger le dos et les jambes.",
+        steps: [
+          { block: "1 • Colonne souple", visualId: "cat_cow", name: "Chat-Vache (Dos rond / Dos creux à 4 pattes)", duration: 120, type: "calm" },
+          { block: "2 • Décharge du dos", visualId: "psoas_stretch", name: "Étirement du Psoas en fente basse (G puis D)", duration: 180, type: "calm", bilateral: true },
+          { block: "3 • Bas du dos", visualId: "supine_twist", name: "Torsion lombaire allongé sur le dos (G puis D)", duration: 180, type: "calm", bilateral: true },
+          { block: "4 • Jambes légères", visualId: "legs_up_wall", name: "Jambes relevées contre le mur / canapé", duration: 240, type: "calm" }
+        ]
+      };
+    }
+
+    function buildSlopesFlash() {
+      return {
+        id: "slopes_flash", title: "Flash Bas des Pistes (19 Déc & 14 Jan • 4 min)",
+        subtitle: "Activation express en chaussures de ski juste avant de prendre la première benne.",
+        steps: [
+          { block: "Bas des Pistes", visualId: "ankle_flex", name: "Appuis tibias sur languettes chaussures", duration: 45, type: "flow" },
+          { block: "Bas des Pistes", visualId: "hip_open", name: "Ouvertures de hanches (appui sur bâtons)", duration: 60, type: "flow", bilateral: true },
+          { block: "Bas des Pistes", visualId: "torso_twist", name: "Rotations souples du buste", duration: 45, type: "flow" },
+          { block: "Bas des Pistes", visualId: "squat_tempo", name: "Flexions Schuss & appuis gauche/droite", duration: 90, type: "work" }
+        ]
+      };
+    }
+
+    function totalWorkoutSeconds(w) { return w.steps.reduce((acc, s) => acc + s.duration, 0); }
+
+    function resolveWorkoutByKey(key) {
+      if (key === "morning") return state.morningVariant === "lymphatic" ? buildMorningLymphatic(state.morningExpress) : buildMorningClassic(state.morningExpress);
+      if (key === "morning_lymph") return buildMorningLymphatic(false);
+      if (key === "morning_classic") return buildMorningClassic(false);
+      if (key === "evening") return buildEveningDecompression();
+      if (key === "slopes_flash") return buildSlopesFlash();
+      return buildDailySkiBlock(state.selectedDate);
+    }
+
+    // =======================================================================
+    // 7. MODALES DÉMOS
+    // =======================================================================
+    function openSingleDemoModal(visualId) {
+      const meta = getVisualMeta(visualId);
+      $("demoModalZoneBadge").textContent = meta.zone;
+      $("demoModalTitle").textContent = meta.title;
+      $("demoModalSvgStage").innerHTML = meta.svg();
+      $("demoModalHow").textContent = meta.how;
+      $("demoModalWhy").textContent = meta.why;
+      $("demoModalAvoid").textContent = meta.avoid;
+      const modal = $("singleDemoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeSingleDemoModal() {
+      const modal = $("singleDemoModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function openWorkoutPreviewModal(workoutKey) {
+      const workout = resolveWorkoutByKey(workoutKey);
+      $("previewModalTitle").textContent = workout.title;
+      $("previewModalStepsList").innerHTML = workout.steps.map((st, i) => {
+        const isRest = st.type === "rest";
+        return `
+          <button type="button" onclick="openSingleDemoModal('${st.visualId}')" class="w-full text-left bg-alpine-bg hover:bg-alpine-cardLight border border-alpine-border rounded-2xl p-2.5 flex items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-14 h-14 rounded-xl bg-alpine-card border border-alpine-border/80 shrink-0 flex items-center justify-center p-0.5">${getVisualSvgHtml(st.visualId)}</div>
+              <div class="min-w-0">
+                <span class="block text-[9px] font-black uppercase tracking-wider ${isRest ? "text-amber-400" : "text-alpine-cyan"}">${i + 1}. ${st.block}</span>
+                <span class="block text-xs font-black text-white truncate">${st.name}</span>
+                <span class="block text-[10px] text-slate-400 truncate">${getVisualMeta(st.visualId).safetyShort}</span>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="block text-xs font-black text-white tabular-nums">${st.duration}s</span>
+              <span class="text-[10px] font-bold text-alpine-cyan">Démo →</span>
+            </div>
+          </button>`;
+      }).join("");
+
+      $("previewModalLaunchBtn").onclick = () => { closeWorkoutPreviewModal(); openWorkoutPlayer(workoutKey); };
+      const modal = $("workoutPreviewModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeWorkoutPreviewModal() {
+      const modal = $("workoutPreviewModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    // =======================================================================
+    // 8. PLAYER CHRONOMÈTRE (avec sauvegarde de progression)
+    // =======================================================================
+    let playerWorkout = null;
+    let playerKey = "";
+    let playerDate = "";
+    let pStepIdx = 0;
+    let pStepRem = 0;
+    let pRunning = false;
+    let pInterval = null;
+    let pLastTick = 0;
+    let pRenderedVisualKey = "";
+    let playerOpen = false;
+    let lastFinishedId = null;
+
+    function saveResume() {
+      if (!playerOpen || !playerWorkout) return;
+      lsSet(RESUME_KEY, JSON.stringify({
+        key: playerKey, date: playerDate, idx: pStepIdx, rem: Math.max(1, Math.ceil(pStepRem)),
+        title: playerWorkout.title, total: playerWorkout.steps.length, savedAt: Date.now()
+      }));
+    }
+
+    function openWorkoutPlayer(key, resume) {
+      stopAllTestTimers();
+      playerKey = key;
+      playerDate = state.selectedDate;
+      playerWorkout = resolveWorkoutByKey(key);
+      pStepIdx = 0;
+      pStepRem = playerWorkout.steps[0].duration;
+      if (resume) {
+        pStepIdx = Math.min(Math.max(0, clampNum(resume.idx, 0, 999, 0)), playerWorkout.steps.length - 1);
+        pStepRem = Math.min(playerWorkout.steps[pStepIdx].duration, clampNum(resume.rem, 1, 9999, playerWorkout.steps[pStepIdx].duration));
+      }
+      pRenderedVisualKey = "";
+      playerOpen = true;
+
+      const overlay = $("playerOverlay");
+      overlay.classList.remove("hidden");
+      overlay.classList.add("flex");
+
+      renderPlayerUI();
+      if (resume) { saveResume(); showToast("Séance reprise : appuie sur Reprendre quand tu es prêt", "▶"); }
+      else playerStart();
+    }
+
+    function hidePlayerOverlay() {
+      playerOpen = false;
+      const overlay = $("playerOverlay");
+      overlay.classList.add("hidden");
+      overlay.classList.remove("flex");
+    }
+
+    function closeWorkoutPlayer() {
+      playerPause();      // enregistre aussi la progression
+      hidePlayerOverlay();
+      renderTodayView();
+    }
+
+    function resumeWorkout() {
+      const r = loadResume();
+      if (!r) { renderTodayView(); return; }
+      if (ISO_RE.test(r.date) && r.date >= PROGRAM_START && r.date <= PEAK_2_DATE) state.selectedDate = r.date;
+      renderAll();
+      openWorkoutPlayer(r.key, r);
+    }
+
+    function discardResume(btn) {
+      armConfirm(btn, "Sûr ?", () => { clearResume(); renderTodayView(); showToast("Séance interrompue abandonnée", "🗑️"); });
+    }
+
+    function openCurrentPlayerDemo() {
+      if (!playerWorkout) return;
+      playerPause();
+      const step = playerWorkout.steps[pStepIdx];
+      const target = step.type === "rest" && playerWorkout.steps[pStepIdx + 1] ? playerWorkout.steps[pStepIdx + 1].visualId : step.visualId;
+      openSingleDemoModal(target);
+    }
+
+    function playerStart() {
+      if (!playerWorkout) return;
+      getAudio();
+      lockScreen();
+      pRunning = true;
+      pLastTick = Date.now();
+      sfx.go();
+
+      let prevWhole = Math.ceil(pStepRem);
+      clearInterval(pInterval);
+
+      pInterval = setInterval(() => {
+        const now = Date.now();
+        const dt = (now - pLastTick) / 1000;
+        pLastTick = now;
+        pStepRem -= dt;
+
+        const whole = Math.ceil(Math.max(0, pStepRem));
+        if (whole !== prevWhole) {
+          const st = playerWorkout.steps[pStepIdx];
+          const half = Math.floor(st.duration / 2);
+          if (st.bilateral && whole === half && whole > 3) sfx.half();
+          if (whole <= 3 && whole >= 1) sfx.tick();
+          if (whole % 5 === 0) saveResume();
+          prevWhole = whole;
+        }
+
+        if (pStepRem <= 0) {
+          if (pStepIdx < playerWorkout.steps.length - 1) {
+            pStepIdx++;
+            const nxt = playerWorkout.steps[pStepIdx];
+            pStepRem = nxt.duration;
+            prevWhole = nxt.duration;
+            pRenderedVisualKey = "";
+            saveResume();
+            if (nxt.type === "rest" || nxt.type === "calm") sfx.rest(); else sfx.go();
+          } else {
+            pStepRem = 0;
+            finishPlayerWorkout();
+            return;
+          }
+        }
+        renderPlayerUI();
+      }, 100);
+
+      renderPlayerUI();
+    }
+
+    function playerPause() {
+      pRunning = false;
+      clearInterval(pInterval);
+      pInterval = null;
+      unlockScreen();
+      saveResume();
+      if (playerOpen) renderPlayerUI();
+    }
+
+    function playerTogglePlay() { if (pRunning) playerPause(); else playerStart(); }
+
+    function playerPrevStep() {
+      if (!playerWorkout) return;
+      pStepIdx = Math.max(0, pStepIdx - 1);
+      pStepRem = playerWorkout.steps[pStepIdx].duration;
+      pLastTick = Date.now();
+      pRenderedVisualKey = "";
+      saveResume();
+      renderPlayerUI();
+    }
+
+    function playerNextStep() {
+      if (!playerWorkout) return;
+      if (pStepIdx < playerWorkout.steps.length - 1) {
+        pStepIdx++;
+        pStepRem = playerWorkout.steps[pStepIdx].duration;
+        pLastTick = Date.now();
+        pRenderedVisualKey = "";
+        saveResume();
+        renderPlayerUI();
+      } else {
+        finishPlayerWorkout();
+      }
+    }
+
+    function finishPlayerWorkout() {
+      pRunning = false;
+      clearInterval(pInterval);
+      pInterval = null;
+      unlockScreen();
+      hidePlayerOverlay();
+      clearResume();
+      sfx.win();
+
+      const ts = Date.now();
+      lastFinishedId = addSession({ id: String(ts), date: playerDate, type: playerKey, title: playerWorkout.title, ts });
+      renderAll();
+
+      $("finishModalDesc").textContent =
+        `« ${playerWorkout.title} » enregistrée pour le ${formatShortDayMonth(playerDate)}. Cap sur le 19 déc et le 14 jan !`;
+      const modal = $("finishModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeFinishModal() {
+      const modal = $("finishModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function undoLastFinished() {
+      if (lastFinishedId) deleteSession(lastFinishedId);
+      lastFinishedId = null;
+      closeFinishModal();
+      showToast("Séance retirée de ton suivi", "↩️");
+    }
+
+    function renderPlayerUI() {
+      if (!playerWorkout) return;
+      const step = playerWorkout.steps[pStepIdx];
+      const nextStep = playerWorkout.steps[pStepIdx + 1] || null;
+      const totalSec = totalWorkoutSeconds(playerWorkout);
+
+      let elapsedBefore = 0;
+      for (let i = 0; i < pStepIdx; i++) elapsedBefore += playerWorkout.steps[i].duration;
+      const curElapsed = Math.max(0, step.duration - pStepRem);
+      const totalRem = Math.max(0, totalSec - (elapsedBefore + curElapsed));
+      const totalPct = totalSec > 0 ? ((elapsedBefore + curElapsed) / totalSec) * 100 : 0;
+
+      $("playerWorkoutName").textContent = playerWorkout.title;
+      $("playerGlobalRemaining").textContent = `Reste ${formatMMSS(totalRem)}`;
+      $("playerTotalBar").style.width = `${totalPct.toFixed(1)}%`;
+      $("playerStepCounter").textContent = `${pStepIdx + 1} / ${playerWorkout.steps.length}`;
+      $("playerBlockLabel").textContent = step.block;
+      $("playerBigTime").textContent = formatMMSS(pStepRem);
+
+      const stepPct = step.duration > 0 ? Math.max(0, (pStepRem / step.duration) * 100) : 0;
+      const stepBar = $("playerStepBar");
+      stepBar.style.width = `${stepPct.toFixed(1)}%`;
+
+      const isRestWithNext = step.type === "rest" && nextStep;
+      const displayVisualId = isRestWithNext ? nextStep.visualId : step.visualId;
+      const meta = getVisualMeta(displayVisualId);
+
+      const restBanner = $("playerRestPreviewTag");
+      if (isRestWithNext) {
+        restBanner.classList.remove("hidden");
+        restBanner.textContent = `SOUFFLE ! À SUIVRE DANS ${Math.ceil(pStepRem)}S : ${nextStep.name.toUpperCase()}`;
+        $("playerExName").textContent = `À suivre : ${nextStep.name}`;
+      } else {
+        restBanner.classList.add("hidden");
+        $("playerExName").textContent = step.name;
+      }
+
+      $("playerExPlainHow").textContent = meta.how;
+      $("playerExSafety").textContent = meta.safetyShort;
+
+      const visualCacheKey = `${pStepIdx}_${displayVisualId}`;
+      if (pRenderedVisualKey !== visualCacheKey) {
+        pRenderedVisualKey = visualCacheKey;
+        $("playerVisualStage").innerHTML = getVisualSvgHtml(displayVisualId);
+        $("playerNextMiniSvg").innerHTML = nextStep ? getVisualSvgHtml(nextStep.visualId) : "🏁";
+      }
+
+      const pill = $("playerPhasePill");
+      const looks = {
+        rest: ["RÉCUPÉRATION", "bg-amber-500/20 text-amber-300 border-amber-400/40", "bg-amber-400"],
+        pulse: ["CAISSE & EXPLOSIVITÉ", "bg-alpine-orange/20 text-alpine-orange border-alpine-orange/50", "bg-alpine-orange"],
+        calm: ["DÉCOMPRESSION", "bg-indigo-500/20 text-indigo-300 border-indigo-400/40", "bg-indigo-400"],
+        flow: ["MOBILITÉ & DRAINAGE", "bg-alpine-emerald/20 text-alpine-emerald border-alpine-emerald/40", "bg-alpine-emerald"],
+        work: ["CUISSES & GENOUX", "bg-alpine-cyan/20 text-alpine-cyan border-alpine-cyan/40", "bg-alpine-cyan"]
+      };
+      const [lbl, pillCls, barCls] = looks[step.type] || looks.work;
+      pill.textContent = lbl;
+      pill.className = `text-[11px] font-black uppercase tracking-widest px-3 py-1 rounded-full border ${pillCls}`;
+      stepBar.className = `h-full ${barCls} transition-all duration-150`;
+
+      const half = step.duration / 2;
+      const showSwitch = step.bilateral && pStepRem <= half && pStepRem >= half - 5;
+      $("playerSwitchSideBanner").classList.toggle("hidden", !showSwitch);
+
+      $("playerNextName").textContent = nextStep ? nextStep.name : "Fin de la séance 🏔️";
+      $("playerNextDur").textContent = nextStep ? `${nextStep.duration}s` : "00s";
+
+      const ppBtn = $("playerPlayPauseBtn");
+      if (pRunning) {
+        ppBtn.textContent = "⏸ PAUSE";
+        ppBtn.className = "col-span-3 py-3.5 rounded-2xl bg-alpine-cardLight border border-alpine-cyan text-alpine-cyan font-black text-base tracking-wide active:scale-95";
+      } else {
+        ppBtn.textContent = "▶ REPRENDRE";
+        ppBtn.className = "col-span-3 py-3.5 rounded-2xl bg-alpine-cyan text-slate-950 font-black text-base tracking-wide shadow-lg shadow-alpine-cyan/25 active:scale-95";
+      }
+    }
+
+    // =======================================================================
+    // 9. TEST INITIAL (saisies mémorisées en brouillon)
+    // =======================================================================
+    let wallSitInterval = null;
+    let wallSitElapsed = 0;
+    let skaterTestInterval = null;
+    let skaterTestRem = 60;
+    let simpleTimers = { knee: null, recov: null };
+
+    function stopAllTestTimers() {
+      if (wallSitInterval) { clearInterval(wallSitInterval); wallSitInterval = null; onDraftInput(); }
+      if (skaterTestInterval) { clearInterval(skaterTestInterval); skaterTestInterval = null; }
+      if (simpleTimers.knee) { clearInterval(simpleTimers.knee); simpleTimers.knee = null; }
+      if (simpleTimers.recov) { clearInterval(simpleTimers.recov); simpleTimers.recov = null; }
+    }
+
+    function onDraftInput() {
+      const d = state.testDraft;
+      d.wallSit = digits($("wallSitInput").value);
+      d.skaters = digits($("skaterRepsInput").value);
+      d.hr = digits($("hrInput").value);
+      saveState();
+    }
+
+    function toggleWallSitTimer() {
+      const btn = $("wallSitToggleBtn");
+      if (wallSitInterval) {
+        clearInterval(wallSitInterval);
+        wallSitInterval = null;
+        sfx.rest();
+        $("wallSitInput").value = Math.max(5, Math.round(wallSitElapsed));
+        onDraftInput();
+        btn.textContent = "▶ REPRENDRE CHAISE";
+        btn.className = "flex-1 py-3 rounded-xl bg-alpine-cyan text-slate-950 font-black text-xs tracking-wide transition";
+        showToast(`Chaise enregistrée : ${Math.round(wallSitElapsed)}s`, "🦵");
+      } else {
+        sfx.go();
+        const tStart = Date.now() - wallSitElapsed * 1000;
+        btn.textContent = "⏹ STOP (ENREGISTRER)";
+        btn.className = "flex-1 py-3 rounded-xl bg-alpine-orange text-slate-950 font-black text-xs tracking-wide transition";
+        wallSitInterval = setInterval(() => {
+          wallSitElapsed = (Date.now() - tStart) / 1000;
+          $("wallSitTimerDisplay").textContent = formatMMSS(Math.floor(wallSitElapsed));
+          $("wallSitInput").value = Math.floor(wallSitElapsed);
+          state.testDraft.wallSit = String(Math.floor(wallSitElapsed));
+        }, 100);
+      }
+    }
+
+    function resetWallSitTimer() {
+      if (wallSitInterval) { clearInterval(wallSitInterval); wallSitInterval = null; }
+      wallSitElapsed = 0;
+      $("wallSitTimerDisplay").textContent = "00:00";
+      $("wallSitToggleBtn").textContent = "▶ DÉMARRER CHAISE";
+      $("wallSitToggleBtn").className = "flex-1 py-3 rounded-xl bg-alpine-cyan text-slate-950 font-black text-xs tracking-wide transition";
+    }
+
+    function toggleSimpleCountdown(key, totalSeconds) {
+      const displayId = key === "knee" ? "kneeTestTimerDisplay" : "recovTestTimerDisplay";
+      const btnId = key === "knee" ? "kneeTestBtn" : "recovTestBtn";
+      if (simpleTimers[key]) {
+        clearInterval(simpleTimers[key]);
+        simpleTimers[key] = null;
+        $(displayId).textContent = `${totalSeconds}s`;
+        $(btnId).textContent = `▶ ${totalSeconds}s`;
+        return;
+      }
+      sfx.go();
+      let rem = totalSeconds;
+      $(btnId).textContent = "⏹ Stop";
+      simpleTimers[key] = setInterval(() => {
+        rem--;
+        $(displayId).textContent = `${Math.max(0, rem)}s`;
+        if (rem <= 3 && rem >= 1) sfx.tick();
+        if (rem <= 0) {
+          clearInterval(simpleTimers[key]);
+          simpleTimers[key] = null;
+          sfx.win();
+          $(displayId).textContent = `${totalSeconds}s`;
+          $(btnId).textContent = `▶ ${totalSeconds}s`;
+        }
+      }, 1000);
+    }
+
+    function toggleSkaterTestTimer() {
+      const btn = $("skaterTimerBtn");
+      if (skaterTestInterval) {
+        clearInterval(skaterTestInterval);
+        skaterTestInterval = null;
+        skaterTestRem = 60;
+        $("skaterTimerDisplay").textContent = "01:00";
+        btn.textContent = "▶ LANCER 60S";
+        return;
+      }
+      sfx.go();
+      skaterTestRem = 60;
+      btn.textContent = "⏹ STOP";
+      skaterTestInterval = setInterval(() => {
+        skaterTestRem--;
+        $("skaterTimerDisplay").textContent = formatMMSS(skaterTestRem);
+        if (skaterTestRem <= 3 && skaterTestRem >= 1) sfx.tick();
+        if (skaterTestRem <= 0) {
+          clearInterval(skaterTestInterval);
+          skaterTestInterval = null;
+          sfx.win();
+          btn.textContent = "↺ RELANCER 60S";
+          showToast("60s terminées ! Passe au chrono récup 60s juste en dessous.", "🔥");
+        }
+      }, 1000);
+    }
+
+    function adjustSkaterReps(delta) {
+      const input = $("skaterRepsInput");
+      input.value = Math.max(0, (parseInt(input.value, 10) || 0) + delta);
+      onDraftInput();
+    }
+
+    function selectKneeScore(val, silent) {
+      state.testDraft.knee = val;
+      document.querySelectorAll(".knee-opt").forEach(el => {
+        const active = el.getAttribute("data-knee") === val;
+        el.className = `knee-opt w-full text-left p-3 rounded-2xl border transition ${active ? "border-alpine-cyan bg-alpine-cyan/15" : "border-alpine-border bg-alpine-bg"}`;
+      });
+      if (!silent) saveState();
+    }
+
+    function selectBreathScore(val, silent) {
+      state.testDraft.breath = val;
+      document.querySelectorAll(".breath-opt").forEach(el => {
+        const active = parseInt(el.getAttribute("data-breath"), 10) === val;
+        el.className = `breath-opt py-2.5 rounded-xl border text-xs font-black transition ${active ? "border-indigo-400 bg-indigo-500/25 text-white" : "border-alpine-border bg-alpine-bg text-slate-400"}`;
+      });
+      if (!silent) saveState();
+    }
+
+    function saveAndCalibrateTest() {
+      stopAllTestTimers();
+      const wallSitSec = parseInt($("wallSitInput").value, 10) || 0;
+      const skaterReps = parseInt($("skaterRepsInput").value, 10) || 0;
+      const hr = parseInt($("hrInput").value, 10) || null;
+      const knee = state.testDraft.knee;
+      const breath = state.testDraft.breath;
+
+      if (wallSitSec < 5 || skaterReps < 5) {
+        showToast("Entre ton score Chaise (≥5s) et Skaters (≥5 appuis) pour calibrer.", "⚠️");
+        return;
+      }
+
+      let pts = 0;
+      pts += wallSitSec >= 90 ? 3 : wallSitSec >= 50 ? 2 : 1;
+      pts += skaterReps >= 55 ? 3 : skaterReps >= 35 ? 2 : 1;
+      pts += (breath <= 2 && knee === "solid") ? 3 : (breath <= 3 && knee !== "valgus") ? 2 : 1;
+
+      let level = 1, levelName = "Socle (Niveau 1)", workSec = 30, restSec = 20;
+      if (pts >= 8 && knee !== "valgus") { level = 3; levelName = "Apex (Niveau 3)"; workSec = 45; restSec = 12; }
+      else if (pts >= 5) { level = 2; levelName = "Carving (Niveau 2)"; workSec = 40; restSec = 15; }
+
+      let focus = "Profil Équilibré";
+      const kneeAlert = knee === "valgus" || knee === "wobble";
+      if (knee === "valgus") focus = "Focus Blindage Genoux";
+      else if (wallSitSec < 55) focus = "Focus Endurance Cuisses";
+      else if (skaterReps < 38 || breath >= 4) focus = "Focus Caisse Cardio";
+      else if (knee === "wobble") focus = "Focus Stabilité Appuis";
+
+      const record = sanitizeProfile({
+        level, levelName, focus, workSec, restSec, kneeAlert,
+        kneeRaw: knee, wallSitSec, skaterReps, breathScore: breath, hr, date: toISODate(new Date())
+      });
+
+      state.profile = record;
+      state.testHistory.unshift(record);
+      state.testHistory = state.testHistory.slice(0, 30);
+      state.testDraft = freshDraft();
+      saveState();
+      resetWallSitTimer();
+      sfx.win();
+      renderAll();
+      switchTab("today");
+      showToast(`Calibré : ${levelName} • ${focus}`, "🎯");
+    }
+
+    // =======================================================================
+    // 10. SAUVEGARDE / IMPORT / RÉINITIALISATION
+    // =======================================================================
+    function backupText() {
+      return JSON.stringify({ app: "apex-ski-prep", exportedAt: new Date().toISOString(), ...prefsPayload(), completedSessions: state.completedSessions });
+    }
+
+    async function copyBackup() {
+      const txt = backupText();
+      const fb = $("exportFallback");
+      try {
+        await navigator.clipboard.writeText(txt);
+        fb.classList.add("hidden");
+        showToast("Sauvegarde copiée : colle-la dans tes notes", "📋");
+      } catch (e) {
+        fb.value = txt;
+        fb.classList.remove("hidden");
+        fb.focus();
+        fb.select();
+        showToast("Copie bloquée : sélectionne le texte affiché et copie-le", "📋");
+      }
+    }
+
+    function toggleImportBox() { $("importBox").classList.toggle("hidden"); }
+
+    function importBackup() {
+      let data;
+      try { data = JSON.parse($("importText").value); } catch (e) { showToast("Texte illisible : colle la sauvegarde complète", "⚠️"); return; }
+      if (!data || typeof data !== "object") { showToast("Sauvegarde invalide", "⚠️"); return; }
+      const n = normalizeState(data);
+      state.soundOn = n.soundOn;
+      state.morningVariant = n.morningVariant;
+      state.morningExpress = n.morningExpress;
+      if (n.profile) state.profile = n.profile;
+      const hist = [...n.testHistory, ...state.testHistory];
+      const seenH = new Set();
+      state.testHistory = hist.filter(h => { const k = h.date + h.wallSitSec + h.skaterReps; return !seenH.has(k) && seenH.add(k); }).slice(0, 30);
+      const have = new Set(state.completedSessions.map(s => s.id));
+      let added = 0;
+      n.completedSessions.forEach(s => {
+        if (!have.has(s.id)) { state.completedSessions.push(s); pendingIds.add(s.id); added++; }
+      });
+      state.completedSessions.sort((a, b) => a.ts - b.ts);
+      savePending();
+      saveState();
+      flushSessions();
+      $("importText").value = "";
+      $("importBox").classList.add("hidden");
+      renderAll();
+      showToast(`Sauvegarde importée : ${added} séance(s) ajoutée(s)`, "📥");
+    }
+
+    function resetAllData(btn) {
+      armConfirm(btn, "Appuie encore pour tout effacer", () => {
+        const ids = state.completedSessions.map(s => s.id);
+        const keepSound = state.soundOn;
+        const now = Date.now();
+        state = freshState();
+        state.soundOn = keepSound;
+        state.resetAt = now;
+        pendingIds = new Set();
+        savePending();
+        clearResume();
+        saveState();
+        if (cloud.sessCol && cloud.sessLive) ids.forEach(id => cloud.sessCol.doc(id).delete().catch(() => {}));
+        resetWallSitTimer();
+        renderAll();
+        showToast("Toutes tes données ont été réinitialisées", "🗑️");
+      });
+    }
+
+    function deleteSessionAsk(btn) {
+      const id = btn.dataset.del;
+      armConfirm(btn, "Supprimer ?", () => { deleteSession(id); showToast("Séance supprimée", "🗑️"); });
+    }
+
+    function openDataCard() {
+      switchTab("plan");
+      setTimeout(() => $("dataCard").scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    }
+
+    // =======================================================================
+    // 11. NAVIGATION & RENDU
+    // =======================================================================
+    function switchTab(tab) {
+      ["today", "test", "visuals", "plan", "sessions"].forEach(t => $(`view-${t}`).classList.toggle("hidden", t !== tab));
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === tab;
+        btn.className = `nav-tab py-2 rounded-2xl flex flex-col items-center justify-center gap-0.5 transition relative ${active ? "bg-alpine-cyan/15 text-alpine-cyan" : "text-slate-400 hover:text-slate-200"}`;
+      });
+      if (tab === "plan") setTimeout(scrollSelectedDayIntoChart, 60);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function selectMorningVariant(variant) { state.morningVariant = variant; saveState(); renderTodayView(); }
+
+    function toggleMorningExpress(checked) {
+      state.morningExpress = checked;
+      saveState();
+      renderTodayView();
+      showToast(checked ? "Mode Matin Pressé activé (4 min)" : "Séance Matin complète 15 min rétablie", "⏱️");
+    }
+
+    function jumpToPlanDate(iso) { state.selectedDate = iso; renderAll(); switchTab("plan"); }
+    function selectPlanDayAndPreview(iso) { state.selectedDate = iso; renderAll(); }
+    function resetToRealToday() { state.selectedDate = getSystemClampedDate(); renderAll(); showToast("Retour à la date du jour", "📅"); }
+    function setVisualFilter(f) { activeVisualFilter = f; renderVisualLibraryView(); }
+
+    function calculateStreak() {
+      const dates = new Set(state.completedSessions.map(s => s.date));
+      if (!dates.size) return 0;
+      let count = 0;
+      const cur = parseISODate(getSystemClampedDate());
+      if (!dates.has(toISODate(cur))) cur.setDate(cur.getDate() - 1);
+      while (dates.has(toISODate(cur))) { count++; cur.setDate(cur.getDate() - 1); }
+      return count;
+    }
+
+    function renderHeader() {
+      const realToday = getSystemClampedDate();
+      const d1 = diffDays(realToday, PEAK_1_DATE);
+      const d2 = diffDays(realToday, PEAK_2_DATE);
+      $("countdownPeak1").textContent = d1 > 0 ? `J-${d1}` : d1 === 0 ? "JOUR J !" : "FAIT ✓";
+      $("countdownPeak2").textContent = d2 > 0 ? `J-${d2}` : d2 === 0 ? "JOUR J !" : "FAIT ✓";
+
+      const phase = getPhaseForDate(state.selectedDate);
+      $("headerPhaseShort").textContent = phase.shortName;
+      $("headerLoadValue").textContent = `${phase.load}%`;
+      const bar = $("headerLoadBar");
+      bar.style.width = `${phase.load}%`;
+      bar.className = `h-full rounded-full transition-all duration-300 ${phase.isPeak ? "bg-alpine-orange" : phase.load <= 45 ? "bg-alpine-emerald" : "bg-alpine-cyan"}`;
+
+      const badge = $("headerProfileBadge");
+      const dot = $("navTestDot");
+      if (!state.profile) {
+        badge.className = "px-2.5 py-1.5 rounded-xl border border-alpine-orange bg-alpine-orange/15 text-alpine-orange text-[10px] font-black animate-pulse";
+        badge.textContent = "🎯 TEST À FAIRE";
+        dot.classList.remove("hidden");
+      } else {
+        badge.className = "px-2.5 py-1.5 rounded-xl border border-alpine-emerald/50 bg-alpine-emerald/10 text-alpine-emerald text-[10px] font-black";
+        badge.textContent = `✓ ${state.profile.levelName.split(" ")[0].toUpperCase()}`;
+        dot.classList.add("hidden");
+      }
+      renderSoundIcons();
+      renderSyncBadge();
+    }
+
+    function renderTodayView() {
+      const hasProfile = Boolean(state.profile);
+      $("testCalloutCard").classList.toggle("hidden", hasProfile);
+      $("athleteSummaryCard").classList.toggle("hidden", !hasProfile);
+      if (!$("calloutMiniSvg").firstChild) $("calloutMiniSvg").innerHTML = getVisualSvgHtml("skaters");
+
+      if (hasProfile) {
+        const p = state.profile;
+        $("summaryLevelTitle").textContent = p.levelName;
+        $("summaryFocusBadge").textContent = p.focus;
+        $("sumWallSit").textContent = `${p.wallSitSec}s`;
+        $("sumSkaters").textContent = `${p.skaterReps} reps`;
+        $("sumRatio").textContent = `${p.workSec}s / ${p.restSec}s`;
+      }
+
+      // Carte reprise
+      const r = playerOpen ? null : loadResume();
+      $("resumeCard").classList.toggle("hidden", !r);
+      if (r) {
+        $("resumeTitle").textContent = String(r.title || "Séance");
+        $("resumeDetail").textContent = `Étape ${clampNum(r.idx, 0, 999, 0) + 1} / ${clampNum(r.total, 1, 999, 1)} • il reste ${formatMMSS(r.rem)} sur l'étape en cours`;
+      }
+
+      const realToday = getSystemClampedDate();
+      const phase = getPhaseForDate(state.selectedDate);
+      $("activeDateLabel").textContent = formatFrenchDate(state.selectedDate);
+      $("resetTodayBtn").classList.toggle("hidden", state.selectedDate === realToday);
+      $("activePhaseTitle").textContent = phase.title;
+      $("activePhaseDesc").textContent = phase.desc;
+
+      const pill = $("activeLoadPill");
+      pill.textContent = phase.isPeak ? "JOUR DE SKI 100%" : `Charge ${phase.load}%`;
+      pill.className = `px-2.5 py-1 rounded-xl text-xs font-black shrink-0 border ${
+        phase.isPeak ? "bg-alpine-orange/20 text-alpine-orange border-alpine-orange/50"
+          : phase.load <= 45 ? "bg-alpine-emerald/20 text-alpine-emerald border-alpine-emerald/50"
+          : "bg-alpine-cyan/15 text-alpine-cyan border-alpine-cyan/40"}`;
+
+      $("focusCardioTxt").textContent = phase.cardio;
+      $("focusLegsTxt").textContent = phase.legs;
+      $("focusKneesTxt").textContent = phase.knees;
+
+      const dailyWorkout = buildDailySkiBlock(state.selectedDate);
+      $("dailySkiDurationBadge").textContent = `${Math.round(totalWorkoutSeconds(dailyWorkout) / 60)} min`;
+      $("dailySkiTitle").textContent = dailyWorkout.title;
+      $("dailySkiSubtitle").textContent = dailyWorkout.subtitle;
+      const dailyDone = state.completedSessions.some(s => s.date === state.selectedDate && s.type === "ski_daily");
+      $("dailyDoneBadge").classList.toggle("hidden", !dailyDone);
+
+      const isLymph = state.morningVariant === "lymphatic";
+      $("morningExpressToggle").checked = Boolean(state.morningExpress);
+      $("morningChoiceLymph").className = `p-3 rounded-2xl border text-left transition ${isLymph ? "border-2 border-alpine-cyan bg-alpine-cyan/15 text-white" : "border-alpine-border bg-alpine-bg/60 text-slate-400"}`;
+      $("morningChoiceClassic").className = `p-3 rounded-2xl border text-left transition ${!isLymph ? "border-2 border-alpine-cyan bg-alpine-cyan/15 text-white" : "border-alpine-border bg-alpine-bg/60 text-slate-400"}`;
+      const durTxt = state.morningExpress ? "04:00 Express" : "15:00";
+      $("launchMorningBtnTxt").textContent = isLymph ? `▶ Lancer Matin • Lymphatique Ski+ (${durTxt})` : `▶ Lancer Matin • Classique (${durTxt})`;
+
+      $("doneSessionsCount").textContent = state.completedSessions.length;
+      $("streakDaysCount").textContent = calculateStreak();
+
+      const recent = state.completedSessions.slice(-3).reverse();
+      $("recentSessionsList").innerHTML = recent.length
+        ? recent.map(s => `
+            <div class="flex items-center justify-between gap-2 bg-alpine-bg/70 border border-alpine-border/60 rounded-xl px-3 py-2">
+              <span class="text-[11px] font-bold text-slate-200 truncate">${esc(s.title)}</span>
+              <span class="text-[10px] font-black text-alpine-cyan shrink-0 whitespace-nowrap">${esc(formatShortDayMonth(s.date))}</span>
+            </div>`).join("")
+        : `<p class="text-[11px] text-slate-400">Aucune séance validée pour l'instant : termine une séance pour la voir ici.</p>`;
+    }
+
+    function setIfIdle(id, v) {
+      const el = $(id);
+      if (document.activeElement !== el) el.value = v;
+    }
+
+    function renderTestView() {
+      if (!$("testSvgStep1").firstChild) {
+        $("testSvgStep1").innerHTML = getVisualSvgHtml("wall_sit");
+        $("testSvgKneeGood").innerHTML = renderGoodVsBadKneeSvg(true);
+        $("testSvgKneeBad").innerHTML = renderGoodVsBadKneeSvg(false);
+        $("testSvgStep3").innerHTML = getVisualSvgHtml("skaters");
+        $("testSvgStep4").innerHTML = getVisualSvgHtml("breath_shrug");
+      }
+
+      const d = state.testDraft;
+      if (!wallSitInterval) setIfIdle("wallSitInput", d.wallSit);
+      setIfIdle("skaterRepsInput", d.skaters === "" ? "0" : d.skaters);
+      setIfIdle("hrInput", d.hr);
+      selectKneeScore(d.knee, true);
+      selectBreathScore(d.breath, true);
+
+      const histSec = $("testHistorySection");
+      if (!state.testHistory.length) { histSec.classList.add("hidden"); return; }
+      histSec.classList.remove("hidden");
+      $("testHistoryList").innerHTML = state.testHistory.slice(0, 5).map(h => `
+        <div class="bg-alpine-bg border border-alpine-border rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <span class="font-black text-white">${esc(h.levelName)}</span>
+            <span class="block text-[11px] text-slate-400">${esc(h.focus)} • Chaise ${h.wallSitSec}s • Skaters ${h.skaterReps}</span>
+          </div>
+          <span class="text-[11px] font-bold text-alpine-cyan shrink-0">${esc(formatShortDayMonth(h.date))}</span>
+        </div>`).join("");
+    }
+
+    function renderVisualLibraryView() {
+      document.querySelectorAll(".vfilter-btn").forEach(btn => {
+        const active = btn.getAttribute("data-vfilter") === activeVisualFilter;
+        btn.className = `vfilter-btn px-3 py-1.5 rounded-xl text-xs font-black shrink-0 transition ${active ? "bg-alpine-cyan text-slate-950" : "bg-alpine-bg border border-alpine-border text-slate-300"}`;
+      });
+      const items = Object.values(EXERCISE_VISUALS).filter(v => activeVisualFilter === "all" || v.category === activeVisualFilter);
+      $("visualLibraryGrid").innerHTML = items.map(v => `
+        <button type="button" onclick="openSingleDemoModal('${v.id}')" class="text-left bg-alpine-card hover:bg-alpine-cardLight border border-alpine-border rounded-3xl p-3.5 flex items-center gap-3.5 transition active:scale-[0.99]">
+          <div class="w-24 h-24 rounded-2xl bg-alpine-bg border border-alpine-border shrink-0 flex items-center justify-center p-1">${v.svg()}</div>
+          <div class="min-w-0 space-y-1">
+            <span class="inline-block text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-alpine-orange/15 text-alpine-orange">${v.zone}</span>
+            <h3 class="text-xs sm:text-sm font-black text-white leading-snug">${v.title}</h3>
+            <p class="text-[11px] text-slate-400 line-clamp-2 leading-snug">${v.how}</p>
+            <span class="inline-block text-[10px] font-extrabold text-alpine-cyan">Agrandir + conseils sécurité →</span>
+          </div>
+        </button>`).join("");
+    }
+
+    function renderPlanView() {
+      const days = getAll39Days();
+      const barsWrap = $("loadChartBars");
+      const doneDates = new Set(state.completedSessions.map(s => s.date));
+
+      barsWrap.innerHTML = "";
+      days.forEach(d => {
+        const isSelected = d.iso === state.selectedDate;
+        const isDone = doneDates.has(d.iso);
+        const hPct = Math.max(22, d.phase.load);
+        let barColor = "bg-alpine-cyan/75";
+        if (d.phase.isPeak) barColor = "bg-alpine-orange";
+        else if (d.phase.load <= 45) barColor = "bg-alpine-emerald";
+        else if (d.phase.load >= 85) barColor = "bg-cyan-300";
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("data-plan-iso", d.iso);
+        btn.className = `flex flex-col items-center justify-end h-full w-8 shrink-0 focus:outline-none ${isSelected ? "scale-105" : "opacity-80 hover:opacity-100"}`;
+        const badgeTop = d.iso === PEAK_1_DATE ? "🎿1" : d.iso === PEAK_2_DATE ? "🏔️2" : isDone ? "✓" : "";
+        btn.innerHTML = `
+          <span class="text-[9px] font-black h-3.5 ${d.phase.isPeak ? "text-alpine-orange" : "text-alpine-emerald"}">${badgeTop}</span>
+          <div class="w-5 rounded-t-lg transition-all ${barColor} ${isSelected ? "ring-2 ring-white" : ""}" style="height: ${Math.round(hPct * 0.85)}px"></div>
+          <span class="text-[9px] font-bold mt-1 tabular-nums ${isSelected ? "text-white font-black" : "text-slate-400"}">${d.iso.slice(8)}/${d.iso.slice(5, 7)}</span>`;
+        btn.addEventListener("click", () => selectPlanDayAndPreview(d.iso));
+        barsWrap.appendChild(btn);
+      });
+
+      const selPhase = getPhaseForDate(state.selectedDate);
+      const selWorkout = buildDailySkiBlock(state.selectedDate);
+      const selMin = Math.round(totalWorkoutSeconds(selWorkout) / 60);
+      const doneThatDay = state.completedSessions.filter(s => s.date === state.selectedDate);
+
+      $("planDayInspector").innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-black text-alpine-cyan">${formatFrenchDate(state.selectedDate)}</span>
+          <span class="text-[11px] font-black px-2 py-0.5 rounded-lg ${selPhase.isPeak ? "bg-alpine-orange text-slate-950" : selPhase.load <= 45 ? "bg-alpine-emerald/20 text-alpine-emerald" : "bg-alpine-cyan/20 text-alpine-cyan"}">Charge ${selPhase.load}%</span>
+        </div>
+        <h4 class="text-sm font-black text-white">${selPhase.title}</h4>
+        <p class="text-xs text-slate-300 leading-relaxed">${selPhase.desc}</p>
+        ${doneThatDay.length ? `<p class="text-[11px] font-bold text-alpine-emerald">✓ Fait ce jour-là : ${doneThatDay.map(s => esc(s.title)).join(" • ")}</p>` : ""}
+        <div class="pt-1 flex gap-2">
+          <button onclick="openWorkoutPreviewModal('ski_daily')" class="px-3 py-2.5 rounded-xl bg-alpine-card border border-alpine-cyan/40 text-xs font-extrabold text-alpine-cyan">👁️ Démos</button>
+          <button onclick="openWorkoutPlayer('ski_daily')" class="flex-1 py-2.5 rounded-xl bg-alpine-cyan text-slate-950 font-black text-xs">▶ Jouer séance (${selMin} min)</button>
+        </div>`;
+
+      $("phasesTimelineList").innerHTML = PHASES_CONFIG.map(p => {
+        const isCurrent = state.selectedDate >= p.start && state.selectedDate <= p.end;
+        return `
+          <button type="button" onclick="selectPlanDayAndPreview('${p.start}')" class="w-full text-left bg-alpine-card border ${isCurrent ? "border-alpine-cyan ring-1 ring-alpine-cyan/40" : p.isPeak ? "border-alpine-orange/50" : "border-alpine-border"} rounded-2xl p-3.5 transition block">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider ${p.isPeak ? "text-alpine-orange" : p.load <= 45 ? "text-alpine-emerald" : "text-alpine-cyan"}">${formatShortDayMonth(p.start)}${p.end !== p.start ? ` → ${formatShortDayMonth(p.end)}` : ""}</span>
+              <span class="text-[11px] font-black text-white">Charge ${p.load}%</span>
+            </div>
+            <div class="text-xs sm:text-sm font-black text-white">${p.title}</div>
+            <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${p.desc}</p>
+          </button>`;
+      }).join("");
+
+      const all = state.completedSessions.slice().reverse();
+      $("sessionHistoryList").innerHTML = all.length
+        ? all.map(s => `
+            <div class="flex items-center justify-between gap-2 bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2">
+              <div class="min-w-0">
+                <span class="block text-[11px] font-bold text-slate-200 truncate">${esc(s.title)}</span>
+                <span class="block text-[10px] text-slate-400">${esc(formatShortDayMonth(s.date))}${pendingIds.has(s.id) ? " • en attente d'envoi" : ""}</span>
+              </div>
+              <button data-del="${esc(s.id)}" onclick="deleteSessionAsk(this)" class="shrink-0 px-2.5 py-1.5 rounded-lg border border-alpine-border text-[10px] font-extrabold text-slate-400 hover:text-rose-300 hover:border-rose-400/50">Supprimer</button>
+            </div>`).join("")
+        : `<p class="text-[11px] text-slate-400">Aucune séance validée pour l'instant.</p>`;
+    }
+
+    function scrollSelectedDayIntoChart() {
+      const target = document.querySelector(`[data-plan-iso="${state.selectedDate}"]`);
+      if (target) target.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
+    function renderSessionsCatalogView() {
+      const cal = getCalibratedParams();
+      $("sessionsCalibrationHint").textContent =
+        `Calibrage actif : ${cal.levelName} (${cal.workSec}s / ${cal.restSec}s) • Touche n'importe quelle miniature pour voir comment faire.`;
+
+      const catalog = [
+        { key: "ski_daily", badge: "BLOC SKI DU JOUR", data: buildDailySkiBlock(state.selectedDate) },
+        { key: "morning_lymph", badge: "MATIN • LYMPHATIQUE SKI+", data: buildMorningLymphatic(false) },
+        { key: "morning_classic", badge: "MATIN • CLASSIQUE SANS SAUT", data: buildMorningClassic(false) },
+        { key: "evening", badge: "SOIR • DÉCOMPRESSION CHANTIER", data: buildEveningDecompression() },
+        { key: "slopes_flash", badge: "19 DÉC & 14 JAN • BAS DES PISTES", data: buildSlopesFlash() }
+      ];
+
+      $("sessionsCatalogList").innerHTML = catalog.map(item => {
+        const mins = Math.round(totalWorkoutSeconds(item.data) / 60);
+        const uniqueVisualIds = [...new Set(item.data.steps.filter(s => s.type !== "rest").map(s => s.visualId))];
+        const stripHtml = uniqueVisualIds.map(vid => `
+          <button type="button" onclick="openSingleDemoModal('${vid}')" class="w-20 shrink-0 bg-alpine-bg border border-alpine-border hover:border-alpine-cyan rounded-2xl p-1.5 text-center transition">
+            <div class="w-16 h-16 mx-auto flex items-center justify-center">${getVisualSvgHtml(vid)}</div>
+            <span class="block text-[9px] font-bold text-slate-300 truncate mt-0.5">${getVisualMeta(vid).title.split("(")[0]}</span>
+          </button>`).join("");
+        return `
+          <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">${item.badge}</span>
+              <span class="text-xs font-black text-white tabular-nums">${mins} min</span>
+            </div>
+            <div>
+              <h3 class="text-sm font-black text-white">${item.data.title}</h3>
+              <p class="text-xs text-slate-400 leading-relaxed mt-0.5">${item.data.subtitle}</p>
+            </div>
+            <div class="flex gap-2 overflow-x-auto no-scrollbar py-1">${stripHtml}</div>
+            <div class="flex gap-2">
+              <button onclick="openWorkoutPreviewModal('${item.key}')" class="px-3.5 py-3 rounded-2xl bg-alpine-bg border border-alpine-border text-xs font-extrabold text-slate-200">👁️ Liste complète</button>
+              <button onclick="openWorkoutPlayer('${item.key}')" class="flex-1 py-3 rounded-2xl bg-alpine-cyan text-slate-950 font-black text-xs">▶ Lancer (${mins}:00)</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderTodayView();
+      renderTestView();
+      renderVisualLibraryView();
+      renderPlanView();
+      renderSessionsCatalogView();
+    }
+
+    // Enregistre tout avant que le téléphone ne mette la page en veille
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        writeLocal();
+        saveResume();
+        if (cloud.timer) { clearTimeout(cloud.timer); pushPrefs(); }
+      }
+    });
+    window.addEventListener("pagehide", () => { writeLocal(); saveResume(); });
+
+    function boot() {
+      $("soundBtn").addEventListener("click", toggleSound);
+      renderAll();
+      switchTab("today");
+      connectCloud();
+    }
+    if (document.readyState === "loading") window.addEventListener("DOMContentLoaded", boot);
+    else boot();
+  </script>
+</body>
+</html>
