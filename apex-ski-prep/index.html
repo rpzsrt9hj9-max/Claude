@@ -184,52 +184,104 @@
         </div>
       </div>
 
-      <!-- Ta journée : programme horodaté selon tes horaires + adaptations -->
-      <div id="dayTimelineCard" class="bg-alpine-card border border-alpine-cyan/40 rounded-3xl p-4 space-y-3 shadow-lg">
-        <div class="flex items-start justify-between gap-2">
+      <!-- JAUGES : jour + semaine -->
+      <div id="gaugesCard" class="bg-alpine-card border border-alpine-cyan/40 rounded-3xl p-4 space-y-3 shadow-lg">
+        <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">TA JOURNÉE</span>
-            <h3 id="timelineTitle" class="text-sm font-black text-white mt-0.5">Programme du jour</h3>
+            <div class="flex items-center gap-2">
+              <span id="gDate" class="text-[11px] font-black uppercase tracking-wider text-alpine-cyan">Aujourd'hui</span>
+              <button id="gResetBtn" onclick="resetToRealToday()" class="hidden text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300">↩ Aujourd'hui</button>
+            </div>
+            <span id="gType" class="block text-xs font-bold text-slate-300 mt-0.5"></span>
           </div>
-          <button onclick="openScheduleCard()" class="text-[11px] font-bold text-slate-300 bg-alpine-bg border border-alpine-border px-2.5 py-1.5 rounded-xl shrink-0">🕒 Mes horaires</button>
+          <button id="legsChip" onclick="resetLegs()" class="hidden text-[10px] font-bold px-2 py-1 rounded-lg border border-alpine-border text-slate-300 shrink-0"></button>
         </div>
-        <div id="adaptBanner" class="hidden text-xs font-bold leading-relaxed rounded-xl px-3 py-2 border border-amber-400/50 bg-amber-400/10 text-amber-200"></div>
-        <div id="lateBanner" class="hidden rounded-xl px-3 py-2.5 border border-rose-400/50 bg-rose-500/10 space-y-2">
-          <p id="lateText" class="text-xs font-bold text-rose-200 leading-relaxed"></p>
-          <div class="flex gap-2">
-            <button onclick="openWorkoutPlayer('ski_daily', null, { cap: 600 })" class="flex-1 py-2.5 rounded-xl bg-rose-400 text-slate-950 font-black text-[11px]">▶ Version courte 10 min</button>
-            <button onclick="shiftToTomorrow(this)" class="flex-1 py-2.5 rounded-xl border border-rose-300/60 text-rose-200 font-black text-[11px]">Décaler à demain</button>
+        <button type="button" onclick="document.getElementById('gDetails').classList.toggle('hidden')" class="w-full text-left space-y-1.5">
+          <div class="flex items-end justify-between gap-2">
+            <span id="gDayNum" class="text-2xl font-black text-white tabular-nums">0 / 0 min</span>
+            <span id="gDayLeft" class="text-[11px] font-bold text-slate-300 text-right"></span>
+          </div>
+          <div class="h-3 rounded-full bg-alpine-bg overflow-hidden"><div id="gDayBar" class="h-full rounded-full bg-alpine-orange transition-all" style="width:0%"></div></div>
+          <span class="block text-[10px] text-slate-500">Touche pour le détail cardio / force</span>
+        </button>
+        <div id="gDetails" class="hidden grid grid-cols-2 gap-2">
+          <div class="bg-alpine-bg rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">🫀 Cardio</span><span id="gCardio" class="text-sm font-black text-white tabular-nums"></span><div class="h-1.5 mt-1 rounded-full bg-slate-800 overflow-hidden"><div id="gCardioBar" class="h-full bg-rose-400 rounded-full" style="width:0%"></div></div></div>
+          <div class="bg-alpine-bg rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">🦵 Force</span><span id="gForce" class="text-sm font-black text-white tabular-nums"></span><div class="h-1.5 mt-1 rounded-full bg-slate-800 overflow-hidden"><div id="gForceBar" class="h-full bg-alpine-cyan rounded-full" style="width:0%"></div></div></div>
+        </div>
+        <p id="gNotes" class="hidden text-[11px] font-bold leading-relaxed rounded-xl px-3 py-2 border border-amber-400/50 bg-amber-400/10 text-amber-200"></p>
+        <div id="checkinBox" class="hidden rounded-xl border border-alpine-cyan/40 bg-alpine-cyan/5 p-2.5 space-y-2">
+          <span class="block text-xs font-black text-white">Comment sont tes cuisses aujourd'hui ?</span>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="setLegs('fresh')" class="py-2 rounded-xl border border-alpine-border bg-alpine-bg text-[11px] font-black text-alpine-emerald">Fraîches</button>
+            <button onclick="setLegs('normal')" class="py-2 rounded-xl border border-alpine-border bg-alpine-bg text-[11px] font-black text-slate-200">Normales</button>
+            <button onclick="setLegs('heavy')" class="py-2 rounded-xl border border-alpine-border bg-alpine-bg text-[11px] font-black text-amber-300">Lourdes</button>
+            <button onclick="setLegs('pain')" class="py-2 rounded-xl border border-alpine-border bg-alpine-bg text-[11px] font-black text-rose-300">Douleur</button>
           </div>
         </div>
-        <div id="timelineList" class="space-y-2"></div>
-
-        <!-- Snacks : petites séances à envoyer dans la journée -->
-        <div id="snackPanel" class="rounded-2xl border border-alpine-orange/40 bg-alpine-orange/5 p-3 space-y-2.5">
+        <div class="pt-1 border-t border-alpine-border/60 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-black text-alpine-orange">⚡ J'ai un creux, j'envoie un snack</span>
-            <span id="doseLabel" class="text-[10px] font-bold text-slate-300 tabular-nums"></span>
+            <span class="text-[10px] font-black uppercase tracking-widest text-slate-400">Semaine (lun → dim)</span>
+            <span id="gWeekNum" class="text-xs font-black text-white tabular-nums"></span>
           </div>
-          <div class="h-1.5 rounded-full bg-alpine-bg overflow-hidden"><div id="doseBar" class="h-full bg-alpine-orange rounded-full transition-all" style="width:0%"></div></div>
-          <div id="snackLocChips" class="grid grid-cols-2 gap-1.5"></div>
-          <div class="flex gap-1.5">
-            <div id="snackMinChips" class="grid grid-cols-3 gap-1.5 flex-1"></div>
-            <button id="snackDbBtn" onclick="toggleSnackDb()" class="px-2.5 rounded-xl border text-[11px] font-black"></button>
-          </div>
-          <p id="snackHint" class="text-[11px] text-slate-300 leading-relaxed"></p>
-          <div class="flex gap-2">
-            <button onclick="openWorkoutPreviewModal('snack')" class="px-3 py-2.5 rounded-xl bg-alpine-bg border border-alpine-border text-xs font-extrabold text-slate-200">👁️</button>
-            <button id="snackGoBtn" onclick="launchSnack()" class="flex-1 py-2.5 rounded-xl bg-alpine-orange text-slate-950 font-black text-xs"></button>
-          </div>
-          <button id="claudeSnackBtn" onclick="claudeSnack(this)" class="hidden w-full py-2.5 rounded-xl border border-violet-400/60 bg-violet-500/10 text-violet-200 font-black text-xs">🤖 Snack sur mesure par Claude</button>
-          <div id="claudeSnackOut" class="hidden rounded-xl border border-violet-400/40 bg-violet-500/10 p-2.5 space-y-2">
-            <p id="claudeSnackTxt" class="text-[11px] text-violet-100 leading-relaxed whitespace-pre-wrap"></p>
-            <button onclick="launchClaudeSnack()" class="w-full py-2 rounded-xl bg-violet-400 text-slate-950 font-black text-xs">▶ Lancer le snack de Claude</button>
-          </div>
+          <div class="h-1.5 rounded-full bg-alpine-bg overflow-hidden"><div id="gWeekBar" class="h-full rounded-full bg-alpine-cyan transition-all" style="width:0%"></div></div>
+          <div id="gWeekDays" class="flex justify-between pt-1"></div>
+          <p id="gStats" class="text-[10px] text-slate-400"></p>
         </div>
-        <div class="flex flex-wrap gap-2">
-          <button id="workTodayBtn" onclick="toggleWorkToday()" class="px-3 py-2 rounded-xl border text-[11px] font-extrabold"></button>
-          <button id="gymTodayBtn" onclick="toggleGymDay()" class="px-3 py-2 rounded-xl border text-[11px] font-extrabold"></button>
-          <button id="shiftBtn" onclick="shiftOrUndo()" class="px-3 py-2 rounded-xl border border-alpine-border bg-alpine-bg text-[11px] font-extrabold text-slate-200"></button>
+      </div>
+
+      <!-- TA JOURNÉE : dans l'ordre -->
+      <div id="dayCard" class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">TA JOURNÉE</span>
+          <button onclick="openScheduleCard()" class="text-[11px] font-bold text-slate-300 bg-alpine-bg border border-alpine-border px-2.5 py-1 rounded-xl">🕒 Mes horaires</button>
+        </div>
+        <div id="dayRows" class="space-y-2"></div>
+        <div id="cardioDecision" class="hidden rounded-xl border border-rose-400/50 bg-rose-500/10 p-3 space-y-2">
+          <p id="cardioDecisionTxt" class="text-xs font-bold text-rose-100 leading-relaxed"></p>
+          <label class="flex items-center gap-2 text-xs text-slate-200"><input id="cdNow" type="checkbox" class="w-4 h-4"> Le faire maintenant en cardio modéré (sans sprint)</label>
+          <label class="flex items-center gap-2 text-xs text-slate-200"><input id="cdForce" type="checkbox" class="w-4 h-4"> Le convertir en force ce soir</label>
+          <label class="flex items-center gap-2 text-xs text-slate-200"><input id="cdCarry" type="checkbox" class="w-4 h-4"> Reporter le cardio à demain (10 min max)</label>
+          <button onclick="cardioDecide()" class="w-full py-2.5 rounded-xl bg-rose-300 text-slate-950 font-black text-xs">Valider (rien coché = on laisse tomber)</button>
+        </div>
+        <button id="cardioUndo" onclick="cardioUndo()" class="hidden text-[11px] font-bold text-slate-400 underline">↩ Revenir sur mon choix pour le cardio du soir</button>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <button id="workTodayBtn" onclick="toggleWorkToday()" class="px-2.5 py-1.5 rounded-xl border border-alpine-border bg-alpine-bg text-[11px] font-bold text-slate-300"></button>
+          <button id="gymTodayBtn" onclick="toggleGymDay()" class="px-2.5 py-1.5 rounded-xl border border-violet-400/50 bg-violet-500/10 text-[11px] font-bold text-violet-200"></button>
+          <button id="shiftBtn" onclick="shiftOrUndo()" class="px-2.5 py-1.5 rounded-xl border border-alpine-border bg-alpine-bg text-[11px] font-bold text-slate-300"></button>
+          <button id="skiOffBtn" onclick="setSkiOff(false)" class="hidden px-2.5 py-1.5 rounded-xl border border-alpine-orange/50 text-[11px] font-bold text-alpine-orange">🎿 Finalement j'ai skié</button>
+        </div>
+      </div>
+
+      <!-- + AJOUTER UN STACK -->
+      <div id="stackCard" class="bg-alpine-card border border-alpine-orange/50 rounded-3xl p-4 space-y-2.5">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest text-alpine-orange">+ AJOUTER UN STACK</span>
+          <p class="text-[11px] text-slate-400 mt-0.5">Un creux ? Le contenu est choisi tout seul selon ce qui manque et l'heure, puis déduit de ta journée.</p>
+        </div>
+        <div id="stackOpts" class="flex flex-wrap gap-1.5"></div>
+        <div id="stackMins" class="grid grid-cols-4 gap-1.5"></div>
+        <p id="stackHint" class="text-[11px] text-slate-300 leading-relaxed"></p>
+        <div class="flex gap-2">
+          <button onclick="openWorkoutPreviewModal('stack')" class="px-3 py-3 rounded-xl bg-alpine-bg border border-alpine-border text-xs font-extrabold text-slate-200">👁️</button>
+          <button id="stackGoBtn" onclick="launchFreeStack()" class="flex-1 py-3 rounded-xl bg-alpine-orange text-slate-950 font-black text-sm"></button>
+        </div>
+        <button id="claudeSnackBtn" onclick="claudeSnack(this)" class="hidden w-full py-2.5 rounded-xl border border-violet-400/60 bg-violet-500/10 text-violet-200 font-black text-xs">🤖 Stack sur mesure par Claude</button>
+        <div id="claudeSnackOut" class="hidden rounded-xl border border-violet-400/40 bg-violet-500/10 p-2.5 space-y-2">
+          <p id="claudeSnackTxt" class="text-[11px] text-violet-100 leading-relaxed whitespace-pre-wrap"></p>
+          <button onclick="launchClaudeSnack()" class="w-full py-2 rounded-xl bg-violet-400 text-slate-950 font-black text-xs">▶ Lancer le stack de Claude</button>
+        </div>
+        <div class="pt-2 border-t border-alpine-border/60 space-y-2">
+          <span class="block text-[11px] font-black text-slate-200">✍️ J'ai fait autre chose</span>
+          <textarea id="manualInput" rows="2" maxlength="400" placeholder="Ex : 10 min d'escalier avec des sacs + 3 séries de 15 squats" class="w-full bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2 text-sm text-white outline-none focus:border-alpine-orange"></textarea>
+          <div id="manualFallback" class="hidden grid grid-cols-2 gap-2">
+            <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-1.5"><span class="block text-[10px] text-slate-400">Cardio (min)</span><input id="manualCardio" type="number" min="0" max="180" class="w-full bg-transparent text-white font-black outline-none"></label>
+            <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-1.5"><span class="block text-[10px] text-slate-400">Force (min)</span><input id="manualForce" type="number" min="0" max="180" class="w-full bg-transparent text-white font-black outline-none"></label>
+          </div>
+          <button id="manualClaudeBtn" onclick="submitManual(this)" class="w-full py-2.5 rounded-xl border border-alpine-border bg-alpine-bg text-xs font-black text-slate-200">Ajouter</button>
+          <div id="manualOut" class="hidden rounded-xl border border-violet-400/40 bg-violet-500/10 p-2.5 space-y-2">
+            <p id="manualOutTxt" class="text-[11px] text-violet-100 whitespace-pre-wrap"></p>
+            <button id="manualOkBtn" onclick="confirmManual()" class="w-full py-2 rounded-xl bg-violet-400 text-slate-950 font-black text-xs">✓ Compter dans ma journée</button>
+          </div>
         </div>
       </div>
 
@@ -256,35 +308,7 @@
         <button onclick="switchTab('test')" class="w-full py-3 rounded-2xl bg-indigo-400 text-slate-950 font-black text-xs">🎯 REFAIRE LE TEST (5 MIN)</button>
       </div>
 
-      <div id="testCalloutCard" class="bg-gradient-to-br from-alpine-orange/25 via-alpine-card to-alpine-card border-2 border-alpine-orange rounded-3xl p-4 shadow-xl">
-        <div class="flex items-center gap-3">
-          <div id="calloutMiniSvg" class="w-20 h-20 rounded-2xl bg-alpine-bg border border-alpine-orange/40 shrink-0 overflow-hidden flex items-center justify-center"></div>
-          <div class="space-y-1">
-            <span class="inline-block text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md bg-alpine-orange text-slate-950">ÉTAPE 1 PRIORITAIRE</span>
-            <h2 class="text-sm sm:text-base font-black text-white">Lancer ton Test Initial (5 min)</h2>
-            <p class="text-[11px] text-slate-300 leading-snug">Avec démos visuelles animées : Chaise 90°, test genou anti-valgus, Skaters 60s et récup.</p>
-          </div>
-        </div>
-        <button onclick="switchTab('test')" class="mt-3 w-full py-3 rounded-2xl bg-alpine-orange hover:brightness-110 active:scale-[0.99] text-slate-950 font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-alpine-orange/25 transition">
-          ⏱️ LANCER LE TEST INITIAL GUIDÉ
-        </button>
-      </div>
-
-      <div id="athleteSummaryCard" class="hidden bg-alpine-card border border-alpine-border rounded-3xl p-4 shadow-lg">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="text-xs font-black uppercase tracking-wider text-alpine-cyan" id="summaryLevelTitle">Niveau Carving</span>
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-alpine-cyan/15 text-alpine-cyan border border-alpine-cyan/30 truncate" id="summaryFocusBadge">Focus Genoux</span>
-          </div>
-          <button onclick="switchTab('test')" class="text-[11px] font-bold text-slate-400 hover:text-white underline shrink-0">Refaire le test</button>
-        </div>
-        <div class="grid grid-cols-3 gap-2 text-center bg-alpine-bg/70 rounded-2xl p-2.5 border border-alpine-border/60">
-          <div><span id="sumWallSit" class="block text-sm font-black text-white tabular-nums">--s</span><span class="text-[10px] text-slate-400 font-semibold">Chaise 90°</span></div>
-          <div><span id="sumSkaters" class="block text-sm font-black text-white tabular-nums">-- reps</span><span class="text-[10px] text-slate-400 font-semibold">Skaters 60s</span></div>
-          <div><span id="sumRatio" class="block text-sm font-black text-alpine-emerald tabular-nums">40s / 15s</span><span class="text-[10px] text-slate-400 font-semibold">Calibrage HIIT</span></div>
-        </div>
-      </div>
-
+      <div id="legacyToday" class="hidden">
       <button onclick="switchTab('visuals')" class="w-full bg-alpine-card hover:bg-alpine-cardLight border border-alpine-cyan/30 rounded-2xl px-4 py-3 flex items-center justify-between gap-3 transition">
         <div class="flex items-center gap-3 text-left">
           <span class="w-9 h-9 rounded-xl bg-alpine-cyan/15 border border-alpine-cyan/40 flex items-center justify-center text-base shrink-0">👁️</span>
@@ -395,17 +419,8 @@
         </div>
       </div>
 
-      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">SUIVI ENREGISTRÉ</span>
-            <p class="text-sm font-black text-white mt-0.5"><span id="doneSessionsCount" class="text-alpine-emerald">0</span> séances validées • Série <span id="streakDaysCount" class="text-alpine-orange">0</span> j</p>
-          </div>
-          <button onclick="switchTab('plan')" class="px-3 py-2 rounded-xl bg-alpine-bg border border-alpine-border text-xs font-bold text-alpine-cyan hover:border-alpine-cyan transition shrink-0">Courbe 39j →</button>
-        </div>
-        <p id="adherenceLine" class="text-[11px] font-bold text-slate-300"></p>
-        <div id="recentSessionsList" class="space-y-1.5"></div>
       </div>
+
     </section>
 
     <!-- VUE 2 : TEST INITIAL -->
@@ -565,6 +580,48 @@
 
     <!-- VUE 3 : PLAN 39 JOURS -->
     <section id="view-plan" class="hidden space-y-4">
+      <!-- RÉCAP -->
+      <span class="block text-[10px] font-black uppercase tracking-widest text-slate-400 px-1">RÉCAP</span>
+      <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">SUIVI ENREGISTRÉ</span>
+            <p class="text-sm font-black text-white mt-0.5"><span id="doneSessionsCount" class="text-alpine-emerald">0</span> séances validées • Série <span id="streakDaysCount" class="text-alpine-orange">0</span> j</p>
+          </div>
+          <button onclick="switchTab('plan')" class="px-3 py-2 rounded-xl bg-alpine-bg border border-alpine-border text-xs font-bold text-alpine-cyan hover:border-alpine-cyan transition shrink-0">Courbe 39j →</button>
+        </div>
+        <p id="adherenceLine" class="text-[11px] font-bold text-slate-300"></p>
+        <div id="recentSessionsList" class="space-y-1.5"></div>
+      </div>
+      <div id="testCalloutCard" class="bg-gradient-to-br from-alpine-orange/25 via-alpine-card to-alpine-card border-2 border-alpine-orange rounded-3xl p-4 shadow-xl">
+        <div class="flex items-center gap-3">
+          <div id="calloutMiniSvg" class="w-20 h-20 rounded-2xl bg-alpine-bg border border-alpine-orange/40 shrink-0 overflow-hidden flex items-center justify-center"></div>
+          <div class="space-y-1">
+            <span class="inline-block text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-md bg-alpine-orange text-slate-950">ÉTAPE 1 PRIORITAIRE</span>
+            <h2 class="text-sm sm:text-base font-black text-white">Lancer ton Test Initial (5 min)</h2>
+            <p class="text-[11px] text-slate-300 leading-snug">Avec démos visuelles animées : Chaise 90°, test genou anti-valgus, Skaters 60s et récup.</p>
+          </div>
+        </div>
+        <button onclick="switchTab('test')" class="mt-3 w-full py-3 rounded-2xl bg-alpine-orange hover:brightness-110 active:scale-[0.99] text-slate-950 font-black text-xs sm:text-sm tracking-wide shadow-lg shadow-alpine-orange/25 transition">
+          ⏱️ LANCER LE TEST INITIAL GUIDÉ
+        </button>
+      </div>
+
+      <div id="athleteSummaryCard" class="hidden bg-alpine-card border border-alpine-border rounded-3xl p-4 shadow-lg">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xs font-black uppercase tracking-wider text-alpine-cyan" id="summaryLevelTitle">Niveau Carving</span>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-alpine-cyan/15 text-alpine-cyan border border-alpine-cyan/30 truncate" id="summaryFocusBadge">Focus Genoux</span>
+          </div>
+          <button onclick="switchTab('test')" class="text-[11px] font-bold text-slate-400 hover:text-white underline shrink-0">Refaire le test</button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center bg-alpine-bg/70 rounded-2xl p-2.5 border border-alpine-border/60">
+          <div><span id="sumWallSit" class="block text-sm font-black text-white tabular-nums">--s</span><span class="text-[10px] text-slate-400 font-semibold">Chaise 90°</span></div>
+          <div><span id="sumSkaters" class="block text-sm font-black text-white tabular-nums">-- reps</span><span class="text-[10px] text-slate-400 font-semibold">Skaters 60s</span></div>
+          <div><span id="sumRatio" class="block text-sm font-black text-alpine-emerald tabular-nums">40s / 15s</span><span class="text-[10px] text-slate-400 font-semibold">Calibrage HIIT</span></div>
+        </div>
+      </div>
+
       <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 shadow-lg space-y-3">
         <div class="flex items-center justify-between">
           <div>
@@ -1347,13 +1404,13 @@
         title: "7 → 11 Déc — Réveil Neuromusculaire & Blindage Genoux",
         desc: "Mise en route caisse, alignement genou dans l'axe du pied et premières chaises sans courbatures bloquantes pour le chantier.",
         cardio: "Modérée (Aérobie)", legs: "Isométrie & Tempo", knees: "Blindage Axe Vert ++", workoutType: "activation" },
-      { id: "p2", start: "2026-12-12", end: "2026-12-15", load: 85, shortName: "Bloc Choc 1B • Caisse",
-        title: "12 → 15 Déc — Dernier gros bloc avant le séjour",
-        desc: "Squats tempo + chaise 90° + Skaters + Pop Squats en 3 tours : on construit l'endurance des cuisses qui doit tenir 7 jours de ski d'affilée. Un jour de récup au milieu.",
+      { id: "p2", start: "2026-12-12", end: "2026-12-16", load: 85, shortName: "Bloc Choc 1B • Caisse",
+        title: "12 → 16 Déc — Dernier gros bloc avant le séjour",
+        desc: "Un jour intense sur deux (salle lundi et mercredi), stacks modérés entre les deux : on construit l'endurance des cuisses qui doit tenir 7 jours de ski. Dernière grosse séance le mercredi 16, avec des exercices connus (pas de courbatures surprises).",
         cardio: "Haute (HIIT Skaters)", legs: "Chaise + Fentes", knees: "Amorti contrôlé", workoutType: "shock1" },
-      { id: "p3", start: "2026-12-16", end: "2026-12-19", load: 40, shortName: "Affûtage séjour (-40%)",
-        title: "16 → 19 Déc — Affûtage : jambes neuves pour le séjour",
-        desc: "Volume réduit pendant 3 jours, puis mobilité seule le 19 (veille du départ). Tu dois arriver le 20 sans aucune courbature, avec l'envie d'en découdre.",
+      { id: "p3", start: "2026-12-17", end: "2026-12-19", load: 30, shortName: "Fraîcheur & trajet",
+        title: "17 → 19 Déc — Activation légère puis trajet",
+        desc: "Jeudi 17 : 20 min d'activation vive, rien de fatigant. Vendredi 18 et samedi 19 (trajet) : mobilité aux pauses et décompression. Tu arrives le 20 sans courbature.",
         cardio: "Rappels brefs", legs: "Fraîcheur maximale", knees: "Souplesse chaussure", workoutType: "taper" },
       { id: "trip", start: "2026-12-20", end: "2026-12-26", load: 100, isPeak: true, shortName: "SÉJOUR SKI • 7 JOURS",
         title: "🎿 20 → 26 Déc — SÉJOUR AU SKI (7 jours)",
@@ -1384,15 +1441,15 @@
     // Plan jour par jour : alternance dur / modéré / récup + repos (Noël, 1er janvier) + re-test le 2 janvier.
     // Deux jours durs d'affilée au maximum, jamais deux veilles de ski chargées.
     const DAY_PLAN = {
-      "2026-12-07": ["medium", 60], "2026-12-08": ["hard", 70], "2026-12-09": ["recovery", 35], "2026-12-10": ["hard", 75], "2026-12-11": ["medium", 65],
-      "2026-12-12": ["hard", 85], "2026-12-13": ["hard", 90], "2026-12-14": ["recovery", 40], "2026-12-15": ["hard", 90],
-      "2026-12-16": ["taper", 50], "2026-12-17": ["taper", 40], "2026-12-18": ["taper", 30], "2026-12-19": ["mobility", 20],
+      "2026-12-07": ["medium", 60], "2026-12-08": ["hard", 70], "2026-12-09": ["recovery", 35], "2026-12-10": ["hard", 80], "2026-12-11": ["medium", 60],
+      "2026-12-12": ["hard", 85], "2026-12-13": ["medium", 65], "2026-12-14": ["hard", 90], "2026-12-15": ["medium", 65], "2026-12-16": ["hard", 85],
+      "2026-12-17": ["taper", 40], "2026-12-18": ["mobility", 20], "2026-12-19": ["mobility", 20],
       "2026-12-20": ["peak", 100], "2026-12-21": ["peak", 100], "2026-12-22": ["peak", 100], "2026-12-23": ["peak", 100],
       "2026-12-24": ["peak", 100], "2026-12-25": ["peak", 100], "2026-12-26": ["peak", 100],
       "2026-12-27": ["rest", 0], "2026-12-28": ["recovery", 30], "2026-12-29": ["medium", 55],
-      "2026-12-30": ["hard", 75], "2026-12-31": ["recovery", 30], "2027-01-01": ["rest", 0], "2027-01-02": ["test", 50],
-      "2027-01-03": ["hard", 85], "2027-01-04": ["hard", 90], "2027-01-05": ["recovery", 40],
-      "2027-01-06": ["hard", 95], "2027-01-07": ["hard", 100], "2027-01-08": ["recovery", 40], "2027-01-09": ["hard", 100], "2027-01-10": ["medium", 75],
+      "2026-12-30": ["hard", 80], "2026-12-31": ["recovery", 35], "2027-01-01": ["rest", 0], "2027-01-02": ["test", 50],
+      "2027-01-03": ["medium", 65], "2027-01-04": ["hard", 90], "2027-01-05": ["medium", 65],
+      "2027-01-06": ["hard", 95], "2027-01-07": ["medium", 70], "2027-01-08": ["hard", 100], "2027-01-09": ["medium", 65], "2027-01-10": ["recovery", 40],
       "2027-01-11": ["taper", 55], "2027-01-12": ["taper", 40], "2027-01-13": ["mobility", 20],
       "2027-01-14": ["peak", 100]
     };
@@ -1413,7 +1470,7 @@
       recovery: { label: "Récup active",   bar: "bg-alpine-emerald",      note: "Récup active : on fait circuler le sang, zéro saut, zéro brûlure. C'est ce qui te permet d'encaisser les jours durs." },
       rest:     { label: "Repos complet",  bar: "bg-slate-600",           note: "Repos complet : tes muscles se renforcent pendant la récupération. Au plus 5 min de mobilité, et la décompression du soir si le dos tire." },
       taper:    { label: "Affûtage",       bar: "bg-alpine-emerald",      note: "Affûtage : volume réduit, quelques rappels vifs. Tu dois finir la séance avec l'envie d'en faire plus." },
-      mobility: { label: "Veille de ski",  bar: "bg-alpine-emerald/60",   note: "Veille de ski : mobilité seulement, prépare ton sac (et vérifie le serrage de tes chaussures) et couche-toi tôt." },
+      mobility: { label: "Trajet / veille", bar: "bg-alpine-emerald/60",   note: "Trajet ou veille de ski : mobilité aux pauses (chevilles, hanches, dos) et décompression le soir. Couche-toi tôt." },
       test:     { label: "Re-test",        bar: "bg-indigo-400",          note: "Re-test : refais le test initial pour mesurer tes progrès et recalibrer les séances du pic « Piste Noire »." },
       peak:     { label: "Jour de ski",    bar: "bg-alpine-orange",       note: "Jour de ski : Flash Bas des Pistes avant la première benne, décompression le soir." }
     };
@@ -1453,15 +1510,16 @@
     const CAP_CHOICES = [10, 15, 20, 25, 30, 40, 45, 60];
     const SLOT_KEYS = ["auto", "morning", "arrival", "noon", "evening"];
     function freshSchedule() {
-      return { v: 2, workDays: [1, 2, 3, 4, 5], wake: "07:30", leave: "08:15", workStart: "09:15", workEnd: "17:45", eveningFree: "20:30", bed: "22:30", skiSlot: "auto", maxWork: 30, maxOff: 40, maxGym: 45 };
+      return { v: 3, workDays: [1, 2, 3, 4, 5], wake: "07:30", leave: "08:15", workStart: "09:15", workEnd: "17:45", eveningFree: "20:30", bed: "22:00", skiSlot: "auto", maxWork: 30, maxOff: 40, maxGym: 45 };
     }
     function sanitizeSchedule(x) {
       const d = freshSchedule();
-      if (!x || typeof x !== "object" || x.v !== 2) return d; // anciens horaires génériques : remplacés par les tiens
+      if (!x || typeof x !== "object" || (x.v !== 2 && x.v !== 3)) return d; // anciens horaires génériques : remplacés par les tiens
+      if (x.v === 2 && x.bed === "22:30") x = { ...x, bed: "22:00" };
       const t = k => (TIME_RE.test(x[k]) ? x[k] : d[k]);
       return {
         workDays: Array.isArray(x.workDays) ? [...new Set(x.workDays.map(Number).filter(n => Number.isInteger(n) && n >= 0 && n <= 6))].sort() : d.workDays,
-        v: 2,
+        v: 3,
         wake: t("wake"), leave: t("leave"), workStart: t("workStart"), workEnd: t("workEnd"), eveningFree: t("eveningFree"), bed: t("bed"),
         skiSlot: oneOf(x.skiSlot, SLOT_KEYS, d.skiSlot),
         maxWork: CAP_CHOICES.includes(Number(x.maxWork)) ? Number(x.maxWork) : d.maxWork,
@@ -1475,7 +1533,7 @@
       return {
         soundOn: true, morningVariant: "lymphatic", morningExpress: false,
         selectedDate: getSystemClampedDate(), profile: null, testHistory: [], completedSessions: [],
-        testDraft: freshDraft(), readiness: {}, overrides: {}, workOverride: {}, gymDays: {}, schedule: freshSchedule(), snackPrefs: { loc: "chantier", min: 10, db: false },
+        testDraft: freshDraft(), readiness: {}, overrides: {}, workOverride: {}, gymDays: {}, schedule: freshSchedule(), snackPrefs: { loc: "chantier", min: 20, db: false, locDay: "" }, checkin: {}, dayAdj: {},
         updatedAt: 0, resetAt: 0
       };
     }
@@ -1502,7 +1560,7 @@
       const type = str(s.type, 40);
       const dayType = oneOf(s.dayType, ["hard", "medium", "recovery", "rest", "taper", "mobility", "test", "peak"], "")
         || (type === "ski_daily" && DAY_PLAN[date] ? DAY_PLAN[date][0] : "");
-      return { id, date, type, title: str(s.title, 160), ts, dayType, workSec: clampNum(s.workSec, 0, 7200, 0) };
+      return { id, date, type, title: str(s.title, 160), ts, dayType, workSec: clampNum(s.workSec, 0, 7200, 0), cardioSec: clampNum(s.cardioSec, 0, 14400, 0), forceSec: clampNum(s.forceSec, 0, 14400, 0) };
     }
     function sanitizeDraft(d) {
       const x = d && typeof d === "object" ? d : {};
@@ -1539,10 +1597,31 @@
         });
       }
       const sp = raw.snackPrefs && typeof raw.snackPrefs === "object" ? raw.snackPrefs : {};
-      s.snackPrefs = { loc: oneOf(sp.loc, ["chantier", "maison"], "chantier"), min: oneOf(Number(sp.min), [5, 10, 15], 10), db: sp.db === true };
+      s.snackPrefs = { loc: oneOf(sp.loc, ["chantier", "maison"], "chantier"), min: oneOf(Number(sp.min), [10, 15, 20, 30], 20), db: sp.db === true, locDay: ISO_RE.test(sp.locDay) ? sp.locDay : "" };
+      s.checkin = {};
+      if (raw.checkin && typeof raw.checkin === "object") Object.keys(raw.checkin).forEach(k => {
+        const c = raw.checkin[k];
+        if (!DAY_PLAN[k] || !c || typeof c !== "object") return;
+        const o = {};
+        if (["fresh", "normal", "heavy", "pain"].includes(c.legs)) o.legs = c.legs;
+        if (typeof c.stairs === "boolean") o.stairs = c.stairs;
+        s.checkin[k] = o;
+      });
+      s.dayAdj = {};
+      if (raw.dayAdj && typeof raw.dayAdj === "object") Object.keys(raw.dayAdj).forEach(k => {
+        const a = raw.dayAdj[k];
+        if (!DAY_PLAN[k] || !a || typeof a !== "object") return;
+        const o = {};
+        if (a.cardioOut) o.cardioOut = clampNum(a.cardioOut, 0, 7200, 0);
+        if (a.carry) o.carry = clampNum(a.carry, 0, 600, 0);
+        if (a.toForce === true) o.toForce = true;
+        if (a.cardioNow === true) o.cardioNow = true;
+        if (a.off === true) o.off = true;
+        s.dayAdj[k] = o;
+      });
       s.gymDays = {};
       if (raw.gymDays && typeof raw.gymDays === "object") {
-        Object.keys(raw.gymDays).forEach(k => { if (DAY_PLAN[k] && raw.gymDays[k] === true) s.gymDays[k] = true; });
+        Object.keys(raw.gymDays).forEach(k => { if (DAY_PLAN[k] && typeof raw.gymDays[k] === "boolean") s.gymDays[k] = raw.gymDays[k]; });
       }
       s.workOverride = {};
       if (raw.workOverride && typeof raw.workOverride === "object") {
@@ -1580,7 +1659,7 @@
         v: 2, updatedAt: state.updatedAt, resetAt: state.resetAt,
         soundOn: state.soundOn, morningVariant: state.morningVariant, morningExpress: state.morningExpress,
         profile: state.profile, testHistory: state.testHistory.slice(0, 30), testDraft: state.testDraft, readiness: state.readiness,
-        overrides: state.overrides, workOverride: state.workOverride, gymDays: state.gymDays, schedule: state.schedule, snackPrefs: state.snackPrefs
+        overrides: state.overrides, workOverride: state.workOverride, gymDays: state.gymDays, schedule: state.schedule, snackPrefs: state.snackPrefs, checkin: state.checkin, dayAdj: state.dayAdj
       }));
     }
 
@@ -1597,6 +1676,8 @@
       state.workOverride = n.workOverride;
       state.gymDays = n.gymDays;
       state.snackPrefs = n.snackPrefs;
+      state.checkin = n.checkin;
+      state.dayAdj = n.dayAdj;
       state.schedule = n.schedule;
       state.updatedAt = n.updatedAt;
       if (n.resetAt > state.resetAt) {
@@ -1878,23 +1959,330 @@
     }
 
     function sessionsOn(iso) { return state.completedSessions.filter(s => s.date === iso); }
-    // Dose du jour = secondes d'effort réel (snacks + bloc + salle), comparée à l'effort du bloc complet prévu
-    const DOSE_TYPES = ["ski_daily", "snack", "slopes_flash"];
+    // =======================================================================
+    // MINUTES D'EXERCICE : objectif du jour, ce qui est fait, ce qui reste
+    // (durée totale récups comprises ; mobilité et décompression ne comptent pas)
+    // =======================================================================
+    const TARGET_MIN = { hard: [55, 60], medium: [40, 45], recovery: [20, 20], taper: [20, 20], test: [20, 20], mobility: [0, 0], rest: [0, 0], peak: [60, 60] };
+    const CARDIO_SHARE = { hard: 0.45, medium: 0.5, recovery: 0.5, taper: 0.4, test: 0.5, peak: 0.5, mobility: 0, rest: 0 };
+    const GYM_DEFAULTS = ["2026-12-10", "2026-12-14", "2026-12-16", "2026-12-30", "2027-01-04", "2027-01-06", "2027-01-08"];
+    const CARDIO_CUTOFF = 20 * 60;
+    const EX_TYPES = ["ski_daily", "stack", "snack", "manual", "ski_day", "morning"];
+    const LEGS = { fresh: "fraîches", normal: "normales", heavy: "lourdes", pain: "douleur" };
+
     function workSecOf(w) { return w.steps.filter(x => x.type === "work" || x.type === "pulse").reduce((a, x) => a + x.duration, 0); }
-    function dayTarget(iso) { return workSecOf(buildDailySkiBlock(iso, 99999, true)); }
-    function doseOn(iso) {
-      let target = null;
-      return state.completedSessions.filter(s => s.date === iso && DOSE_TYPES.includes(s.type))
-        .reduce((a, s) => a + (s.workSec || (s.type === "snack" ? 0 : (target ??= dayTarget(iso)))), 0);
+
+    // Répartition cardio / force d'une séance (durée totale, au prorata des efforts)
+    function splitWorkout(w) {
+      const id = String(w.id || "");
+      const T = totalWorkoutSeconds(w);
+      if (id.startsWith("morning_classic")) return { cardio: T, force: 0 };
+      if (id.startsWith("morning_lymph") || id.startsWith("evening") || id.includes("mobility") || id === "slopes_flash") return { cardio: 0, force: 0 };
+      const P = w.steps.filter(x => x.type === "pulse").reduce((a, x) => a + x.duration, 0);
+      const W = w.steps.filter(x => x.type === "work").reduce((a, x) => a + x.duration, 0);
+      if (!P && !W) return { cardio: 0, force: 0 };
+      return { cardio: Math.round(T * P / (P + W)), force: Math.round(T * W / (P + W)) };
     }
+
+    function sessionSplit(s) {
+      if (s.cardioSec || s.forceSec) return { cardio: s.cardioSec, force: s.forceSec };
+      if (s.type === "ski_daily") { // anciennes séances
+        const t = s.workSec ? s.workSec * 1.8 : 900;
+        const sh = CARDIO_SHARE[s.dayType] ?? 0.5;
+        return { cardio: Math.round(t * sh), force: Math.round(t * (1 - sh)) };
+      }
+      if (s.type === "snack" && s.workSec) return { cardio: Math.round(s.workSec * 0.9), force: Math.round(s.workSec * 0.9) };
+      return { cardio: 0, force: 0 };
+    }
+
+    function doneOn(iso) {
+      return state.completedSessions.filter(s => s.date === iso).reduce((a, s) => {
+        const x = sessionSplit(s);
+        return { cardio: a.cardio + x.cardio, force: a.force + x.force };
+      }, { cardio: 0, force: 0 });
+    }
+    const doneTotal = iso => { const d = doneOn(iso); return d.cardio + d.force; };
+
+    function weekStart(iso) { const d = parseISODate(iso); const k = (d.getDay() + 6) % 7; return addDaysISO(iso, -k); }
+
+    function baseTargets(iso) {
+      const d = getDayPlan(iso);
+      const adj = state.dayAdj[iso] || {};
+      let type = d.type;
+      if (type === "peak" && adj.off) type = "recovery";
+      const [wk, off] = TARGET_MIN[type] || [0, 0];
+      let total = (isWorkDay(iso) ? wk : off) * 60;
+      if (d.deload) total = Math.round(total * 0.7);
+      const legs = (state.checkin[iso] || {}).legs;
+      if (legs === "heavy" && type !== "peak") total = Math.round(total * 0.8);
+      if (legs === "pain" && type !== "peak") total = 0;
+      const share = CARDIO_SHARE[type] ?? 0.5;
+      const cardio = Math.round(total * share);
+      return { d, type, total, cardio, force: total - cardio };
+    }
+
+    function dayTargets(iso) {
+      const b = baseTargets(iso);
+      let { cardio, force } = b;
+      const notes = [];
+      const adj = state.dayAdj[iso] || {};
+      const legs = (state.checkin[iso] || {}).legs;
+      if (legs === "heavy" && b.total) notes.push("Cuisses lourdes : objectif -20 % et intensité réduite.");
+      if (legs === "pain") notes.push("Douleur signalée : seulement du contrôle genou et de la mobilité aujourd'hui. Si ça persiste, demande au coach et consulte.");
+      const prev = state.dayAdj[addDaysISO(iso, -1)];
+      if (prev && prev.carry && ["hard", "medium", "recovery"].includes(b.type)) {
+        const c = Math.min(prev.carry, 600);
+        cardio += c;
+        notes.push(`+${Math.round(c / 60)} min de cardio reportées d'hier.`);
+      }
+      if (adj.cardioOut) {
+        const x = Math.min(adj.cardioOut, cardio);
+        cardio -= x;
+        if (adj.toForce) force += x;
+      }
+      // Rattrapage de la semaine : seulement aujourd'hui, +30 % max, jamais avant le ski ou l'affûtage
+      const first = firstActivityISO();
+      if (iso === realTodayISO() && first && ["hard", "medium", "recovery"].includes(b.type) && !legs?.match(/heavy|pain/)) {
+        const n = addDaysISO(iso, 1);
+        const nextType = DAY_PLAN[n] ? getBasePlan(n).type : "rest";
+        if (!["peak", "mobility", "taper"].includes(nextType)) {
+          let balance = 0;
+          for (let x = weekStart(iso); x < iso; x = addDaysISO(x, 1)) {
+            if (!DAY_PLAN[x] || x < first) continue;
+            balance += dayTargets(x).total - doneTotal(x);
+          }
+          const add = Math.min(Math.max(0, balance), Math.max(0, Math.round(b.total * 0.3) - (cardio + force - b.total)));
+          if (add >= 120) {
+            const ac = Math.round(add * (CARDIO_SHARE[b.type] ?? 0.5));
+            cardio += ac; force += add - ac;
+            notes.push(`+${Math.round(add / 60)} min pour rattraper le retard de la semaine (max +30 %).`);
+          }
+        }
+      }
+      return { ...b, cardio, force, total: cardio + force, notes };
+    }
+
+    // Journée réussie = au moins 60 % des minutes prévues (jour de ski : ski noté)
     function skiDoneOn(iso) {
-      const b = DAY_PLAN[iso] ? getBasePlan(iso) : null;
-      if (b && b.type === "peak") return state.completedSessions.some(s => s.date === iso && SKI_TYPES.includes(s.type));
-      const ss = state.completedSessions.filter(s => s.date === iso && DOSE_TYPES.includes(s.type));
-      if (!ss.length) return false;
-      if (ss.some(s => s.type === "ski_daily" && !s.workSec)) return true; // anciennes séances
-      const t = dayTarget(iso);
-      return t > 0 && doseOn(iso) >= 0.6 * t;
+      if (!DAY_PLAN[iso]) return false;
+      const t = dayTargets(iso);
+      if (getBasePlan(iso).type === "peak" && !(state.dayAdj[iso] || {}).off) return state.completedSessions.some(s => s.date === iso && s.type === "ski_day");
+      if (!t.total) return true;
+      return doneTotal(iso) >= 0.6 * t.total;
+    }
+
+    function isGymDay(iso) {
+      const on = iso in state.gymDays ? state.gymDays[iso] : GYM_DEFAULTS.includes(iso);
+      return Boolean(on) && GYM_TYPES.includes(getDayPlan(iso).type);
+    }
+
+    // Créneaux de la journée (le cardio de préférence le matin, la force plutôt le soir)
+    function dayBlocks(iso, total) {
+      const sc = state.schedule;
+      const type = getBasePlan(iso).type;
+      const off = (state.dayAdj[iso] || {}).off;
+      const work = isWorkDay(iso), gym = isGymDay(iso);
+      const wake = toMin(sc.wake), bed = toMin(sc.bed), free = toMin(sc.eveningFree), ws = toMin(sc.workStart), we = toMin(sc.workEnd);
+      const B = [];
+      if (type === "peak" && !off) {
+        B.push({ id: "flash", kind: "flash", t: Math.max(wake + 20, 8 * 60), end: 12 * 60, label: "Flash bas des pistes (4 min)" });
+        B.push({ id: "ski", kind: "ski", t: 9 * 60, end: 24 * 60, label: "Journée de ski" });
+        B.push({ id: "decomp", kind: "decomp", t: bed - 30, end: 24 * 60, label: "Décompression" });
+        return B;
+      }
+      if (!gym) B.push({ id: "wake", kind: "wake", t: work ? ws : wake + 10, end: work ? ws + 150 : wake + 180, label: work ? "Réveil sur le chantier" : "Réveil" });
+      if (total > 0) {
+        if (gym) B.push({ id: "gym", kind: "gym", t: work ? toMin(sc.leave) + 30 : Math.max(wake + 90, 9 * 60), end: 13 * 60, cap: sc.maxGym * 60, label: "Salle de sport" });
+        else B.push({ id: "am", kind: "stack", t: work ? ws + 10 : 10 * 60, end: work ? 12 * 60 : 12 * 60 + 30, cap: work ? 1200 : 1500, label: "Stack du matin" });
+        if (work) B.push({ id: "noon", kind: "stack", t: 12 * 60 + 15, end: 14 * 60, cap: 1200, label: "Stack de midi" });
+        B.push({ id: "pm", kind: "stack", t: work ? 15 * 60 : 15 * 60 + 30, end: work ? we : 19 * 60, cap: 1200, label: "Stack de l'après-midi" });
+        B.push({ id: "eve", kind: "stack", t: free, end: bed - 45, cap: 1500, label: "Stack du soir", evening: true });
+      }
+      B.push({ id: "decomp", kind: "decomp", t: bed - 30, end: 24 * 60, label: "Décompression" });
+      return B;
+    }
+
+    // Répartit ce qui reste à faire sur les créneaux encore ouverts
+    function planDay(iso) {
+      const t = dayTargets(iso);
+      const dn = doneOn(iso);
+      const rem = { cardio: Math.max(0, t.cardio - dn.cardio), force: Math.max(0, t.force - dn.force) };
+      const today = realTodayISO();
+      const now = iso === today ? nowMin() : iso < today ? 24 * 60 : -1;
+      const adj = state.dayAdj[iso] || {};
+      const blocks = dayBlocks(iso, t.total);
+      blocks.forEach(b => { b.open = now < b.end; b.alloc = { cardio: 0, force: 0 }; });
+      const slots = blocks.filter(b => (b.kind === "stack" || b.kind === "gym") && b.open);
+      const room = b => b.cap - b.alloc.cardio - b.alloc.force;
+      let rc = rem.cardio, rf = rem.force;
+      slots.filter(b => b.kind === "gym").forEach(b => {
+        const f = Math.min(rf, Math.round(b.cap * 0.6)); rf -= f;
+        const c = Math.min(rc, b.cap - f); rc -= c;
+        b.alloc = { cardio: c, force: f };
+      });
+      const stacks = slots.filter(b => b.kind === "stack");
+      stacks.filter(b => Math.max(b.t, now) < CARDIO_CUTOFF || (b.evening && adj.cardioNow)).forEach(b => {
+        const c = Math.min(rc, room(b)); b.alloc.cardio += c; rc -= c;
+      });
+      [...stacks].sort((a, b) => (b.evening ? 1 : 0) - (a.evening ? 1 : 0) || b.t - a.t).forEach(b => {
+        const f = Math.min(rf, room(b)); b.alloc.force += f; rf -= f;
+      });
+      const last = stacks[stacks.length - 1];
+      if (last && rf > 0) { last.alloc.force += rf; rf = 0; }
+      // Pas de mini-créneaux : moins de 8 min, on regroupe avec un créneau voisin
+      const filled = () => stacks.filter(b => b.alloc.cardio + b.alloc.force > 0);
+      for (const b of [...stacks]) {
+        const tot = b.alloc.cardio + b.alloc.force;
+        if (!tot || tot >= 480 || filled().length < 2) continue;
+        const others = filled().filter(x => x !== b);
+        const cardioOk = x => Math.max(x.t, now) < CARDIO_CUTOFF || (x.evening && adj.cardioNow);
+        const target = others.filter(x => !b.alloc.cardio || cardioOk(x)).sort((x, y) => Math.abs(x.t - b.t) - Math.abs(y.t - b.t))[0];
+        if (!target) continue;
+        target.alloc.cardio += b.alloc.cardio; target.alloc.force += b.alloc.force;
+        b.alloc = { cardio: 0, force: 0 };
+      }
+      return { t, dn, rem, blocks, now, leftCardio: rc };
+    }
+
+    function launchCtx(iso, evening) {
+      const sp = state.snackPrefs;
+      const ci = state.checkin[iso] || {};
+      return { iso, loc: currentLoc(iso), db: sp.db, stairs: ci.stairs !== false, legs: ci.legs || "normal", evening: Boolean(evening) };
+    }
+
+    function currentLoc(iso) {
+      const sp = state.snackPrefs;
+      if (sp.locDay === iso) return sp.loc;
+      const n = nowMin();
+      return isWorkDay(iso) && n >= toMin(state.schedule.workStart) - 30 && n < toMin(state.schedule.workEnd) ? "chantier" : "maison";
+    }
+
+    // Stack libre (« + Ajouter un stack ») : prend ce qui manque le plus et ce qui convient à l'heure
+    function freeStackAlloc(iso, minutes) {
+      const p = planDay(iso);
+      const D = minutes * 60;
+      const adj = state.dayAdj[iso] || {};
+      const cardioOk = p.now < CARDIO_CUTOFF || adj.cardioNow;
+      let c = 0, f = 0, bonus = false;
+      const remTot = p.rem.cardio + p.rem.force;
+      if (remTot >= 120) {
+        const rc = cardioOk ? p.rem.cardio : 0;
+        const share = p.now < 12 * 60 ? 0.7 : (rc + p.rem.force ? rc / (rc + p.rem.force) : 0);
+        c = Math.min(rc, Math.round(D * share));
+        f = Math.min(p.rem.force, D - c);
+        c = Math.min(rc, D - f);
+      } else {
+        const room = Math.round(p.t.total * 1.3) - (p.dn.cardio + p.dn.force);
+        if (room >= 120) {
+          bonus = true;
+          const DD = Math.min(D, room);
+          c = cardioOk ? Math.round(DD * (CARDIO_SHARE[p.t.type] ?? 0.5)) : 0;
+          f = DD - c;
+        }
+      }
+      return { cardio: c, force: f, bonus, mobility: c + f < 60 };
+    }
+
+    // ---------- Générateur de stack : 5-30 min, chantier (escalier) ou maison (chaise, canapé), haltères en option
+    function buildStack(alloc, ctx) {
+      const iso = ctx.iso;
+      const d = getDayPlan(iso);
+      const cal = getCalibratedParams();
+      const site = ctx.loc === "chantier";
+      const legs = ctx.legs || "normal";
+      const nth = state.completedSessions.filter(s => s.date === iso && (s.type === "stack" || s.type === "snack")).length;
+      const firstToday = !state.completedSessions.some(s => s.date === iso && EX_TYPES.includes(s.type) && s.type !== "morning");
+      const steps = [];
+      const push = (block, visualId, name, duration, type, bilateral) => steps.push({ block, visualId, name, duration: Math.round(duration), type, ...(bilateral ? { bilateral: true } : {}) });
+      const warmT = firstToday ? 90 : 45;
+      push("Mise en route", "calf_pump", "Pompe mollets & cercles de bras", 45, "flow");
+      if (firstToday) push("Mise en route", "ankle_flex", "Flexions chevilles & hanches (G/D)", 45, "flow", true);
+
+      const mobilityOnly = legs === "pain" || (alloc.cardio + alloc.force < 60);
+      if (mobilityOnly) {
+        const target = Math.max(300, (ctx.minutes || 10) * 60);
+        const pool = legs === "pain"
+          ? [["step_down", site ? "Contrôle genou sur une marche, très lent, sans douleur (G/D)" : "Contrôle genou sur une marche, très lent, sans douleur (G/D)", "work", 50, true], ["hip_open", "Ouverture de hanche debout (G/D)", "flow", 60, true], ["glute_bridge", "Pont fessier lent", "work", 40], ["torso_twist", "Rotations souples du buste", "flow", 45], ["ankle_flex", "Chevilles angle chaussure de ski (G/D)", "flow", 50, true]]
+          : [["hip_open", "Ouverture de hanche debout (G/D)", "flow", 60, true], ["torso_twist", "Rotations souples du buste", "flow", 45], ["lateral_lunge", "Fentes latérales souples", "flow", 50], ["ankle_flex", "Chevilles angle chaussure de ski (G/D)", "flow", 50, true], ["psoas_stretch", "Étirement psoas debout (G/D)", "flow", 60, true]];
+        let i = nth;
+        while (totalWorkoutSeconds({ steps }) + 60 <= target && i < nth + 14) { const x = pool[i % pool.length]; push(legs === "pain" ? "Genou & mobilité" : "Mobilité", x[0], x[1], x[3], x[2], x[4]); i++; }
+        push("Fin", "breath_shrug", "Respiration lente, épaules relâchées", 30, "calm");
+        return { id: legs === "pain" ? "stack_care" : "stack_mobility", title: legs === "pain" ? "Stack genou & mobilité (douleur)" : "Stack mobilité (journée déjà faite)",
+          subtitle: legs === "pain" ? "Rien qui fait mal : contrôle lent et mobilité. Ça ne compte pas comme exercice." : "Ta dose du jour est faite (bonus compris) : on entretient sans fatiguer. Ne compte pas comme exercice.", steps };
+      }
+
+      const light = ["recovery", "taper", "test"].includes(d.type) || d.deload;
+      const fresh = legs === "fresh", heavy = legs === "heavy";
+      const jumps = !light && !heavy && !ctx.evening && d.type === "hard";
+      const prog = d.type === "hard" ? Math.min(d.hardIndex, 3) * 5 : 0;
+      const w = Math.max(20, Math.min(50, cal.workSec + prog + (fresh ? 5 : 0) - (heavy ? 5 : 0) - (light ? 5 : 0)));
+      const r = cal.restSec;
+      let cTime = alloc.cardio, fTime = alloc.force;
+      // l'échauffement est pris sur la partie la plus longue
+      if (cTime >= fTime) cTime -= warmT; else fTime -= warmT;
+
+      const parts = [];
+      // Cardio : surtout du dynamique jambes ; version qui épargne les cuisses si elles sont lourdes ou jour léger
+      if (cTime >= 50) {
+        const on = light ? 30 : jumps ? 40 : 35, off = light ? 30 : jumps ? 20 : 25;
+        const spare = heavy || light;
+        const legsDyn = [
+          site && ctx.stairs ? ["stairs", jumps ? "Montées d'escalier rapides, redescends en marchant" : "Montées d'escalier soutenues, 1 marche à la fois"] : null,
+          ["hip_open", jumps ? "Montées de genoux rapides sur place" : "Montées de genoux dynamiques, sans impact"],
+          jumps ? ["skaters", "Pas de patineur (virages)"] : ["lateral_lunge", "Pas chassés bas, en position de ski"],
+          jumps ? ["pop_squats", "Squats sautés amortis (bosses)"] : ["squat_tempo", "Squats rapides sans saut"]
+        ].filter(Boolean);
+        const sparing = [["calf_pump", "Jumping jacks (ou pas de côté + bras si sol glissant)"], ["torso_twist", "Boxe dans le vide sur petits sautillements"], ["plank_taps", "Mountain climbers contrôlés"],
+          site && ctx.stairs ? ["stairs", "Montées d'escalier tranquilles, 1 marche à la fois"] : ["hip_open", "Montées de genoux légères"]];
+        const pool = spare ? sparing : legsDyn;
+        let k = nth, used = 0;
+        const block = spare ? "Cardio doux pour les cuisses" : "Cardio jambes";
+        while (used + on + off <= cTime + 15 && k < nth + 40) {
+          const [vid, name] = pool[k % pool.length];
+          push(block, vid, name, on, "pulse");
+          push(block, vid, "Récup : marche sur place, souffle", off, "rest");
+          used += on + off; k++;
+        }
+        if (!used) { const [vid, name] = pool[nth % pool.length]; push(block, vid, name, Math.max(30, cTime), "pulse"); }
+        parts.push(spare ? "cardio doux" : "cardio jambes");
+      }
+      // Force : genou d'abord (1 fois par jour), puis circuit cuisses / fessiers / dos
+      if (fTime >= 50) {
+        const kneeDone = state.completedSessions.some(s => s.date === iso && (s.type === "stack" || s.type === "ski_daily") && s.forceSec);
+        const ecc = heavy ? "amplitude confortable" : "3s à la descente";
+        const pool = site
+          ? [["wall_sit", "Chaise contre un mur (position de ski)", 10], ["reverse_lunge", ctx.db ? `Fentes arrière haltères, ${ecc}` : `Fentes arrière, ${ecc}`, 0], ["squat_tempo", ctx.db ? `Squat goblet haltère, ${ecc}` : `Squat tempo, ${ecc}`, 0],
+             ["plank_taps", "Gainage planche (dos neutre)", 0], ["lateral_lunge", "Fentes latérales lentes (appui ski extérieur)", 0]]
+          : [["squat_tempo", ctx.db ? `Squat goblet touche-chaise, ${ecc}` : `Squat touche-chaise, ${ecc}`, 0], ["reverse_lunge", "Fentes bulgares pied arrière sur le canapé (G/D)", 0], ["wall_sit", "Chaise contre un mur", 10],
+             ["glute_bridge", "Pont fessier pieds sur le canapé", 0], ["plank_taps", "Gainage planche (dos neutre)", 0]];
+        let used = 0;
+        if (!kneeDone && fTime >= 150) {
+          push("Blindage genoux", "step_down", site ? "Descente freinée sur une marche • G puis D" : "Descente freinée depuis une marche ou un gros livre • G puis D", w * 2, "work", true);
+          push("Blindage genoux", "step_down", "Souffle", 15, "rest");
+          used += w * 2 + 15;
+        }
+        let k = nth, round = 1, inRound = 0;
+        while (used < fTime - 20 && k < nth + 40) {
+          const [vid, name, extra] = pool[k % pool.length];
+          const bil = name.includes("(G/D)");
+          const dur = bil ? w * 2 : w + extra;
+          if (used + dur > fTime + 20 && used > 0) break;
+          push(`Force ${round}`, vid, name, dur, "work", bil);
+          used += dur; inRound++; k++;
+          const restT = inRound >= 3 ? r + 15 : 10;
+          if (used + restT < fTime) { push(`Force ${round}`, vid, inRound >= 3 ? "Récup : souffle, secoue les jambes" : "Transition rapide", restT, "rest"); used += restT; }
+          if (inRound >= 3) { round++; inRound = 0; }
+        }
+        parts.push("force");
+      }
+      push("Fin", "breath_shrug", "Respiration lente, épaules relâchées", 30, "calm");
+      const total = Math.round(totalWorkoutSeconds({ steps }) / 60);
+      return {
+        id: `stack_${parts.join("_").replace(/\s/g, "")}`,
+        title: `Stack ${total} min • ${parts.join(" + ")}${site ? " • chantier" : " • maison"}${ctx.db ? " + haltères" : ""}`,
+        subtitle: `${w}s d'effort${jumps ? ", avec sauts" : ", sans saut"}${heavy ? " • cuisses lourdes : intensité réduite" : fresh ? " • cuisses fraîches : on pousse un peu plus" : ""}${ctx.evening ? " • soir : pas de cardio intense" : ""}${alloc.bonus ? " • bonus (max +30 %)" : ""}.`,
+        steps
+      };
     }
 
     // Premier jour où tu as utilisé l'app (on ne compte pas comme « manqués » les jours d'avant)
@@ -1923,16 +2311,8 @@
         return { ...base, type: base.type === "hard" ? "medium" : base.type, load: Math.min(base.load, 55), deload: true,
           adaptNote: `${missed} séances manquées d'affilée : reprise en douceur aujourd'hui (version modérée, efforts un peu plus courts). Le plan normal reprend demain.` };
       }
-      const missedLabel = missed === 1 ? "La séance précédente a été manquée" : `${missed} séances manquées`;
-      if (firstMissed.type === "hard" && (base.type === "recovery" || base.type === "medium")) {
-        const next = getBasePlan(addDaysISO(base.iso, 1));
-        if (next.type === "hard" || NO_CATCHUP.includes(next.type)) {
-          return { ...base, adaptNote: `${missedLabel} (séance intense). Pas de rattrapage : ${next.type === "hard" ? "demain est déjà intense" : "le ski ou l'affûtage arrive"} et on ne double jamais. Fais la séance prévue.` };
-        }
-        return { ...base, type: "hard", load: firstMissed.load, catchup: true,
-          adaptNote: `${missedLabel} (séance intense) : elle est rattrapée aujourd'hui à la place de la ${DAY_TYPES[base.type].label.toLowerCase()}. Demain reste léger, donc pas de surcharge.` };
-      }
-      return { ...base, adaptNote: `${missedLabel}. Pas de panique : une séance légère manquée ne se rattrape pas. Fais juste celle du jour.` };
+      const missedLabel = missed === 1 ? "La journée précédente n'a pas été faite" : `${missed} journées non faites`;
+      return { ...base, adaptNote: `${missedLabel} : pas de double séance, une partie du retard est ajoutée à aujourd'hui si c'est raisonnable (max +30 %).` };
     }
 
     // Programme effectif d'un jour : plan + décalages + adaptation (aujourd'hui) + « jambes lourdes »
@@ -1941,7 +2321,7 @@
       if (iso === realTodayISO()) day = adaptToday(day);
       const tired = state.readiness[iso] === "tired" && (day.type === "hard" || day.type === "medium");
       // Progression : séances intenses réellement faites dans la phase
-      const hardIndex = state.completedSessions.filter(s => s.date >= day.phase.start && s.date < iso && s.type === "ski_daily" && s.dayType === "hard").length;
+      const hardIndex = new Set(state.completedSessions.filter(s => s.date >= day.phase.start && s.date < iso && s.dayType === "hard" && ["ski_daily", "stack", "snack"].includes(s.type)).map(s => s.date)).size;
       return {
         ...day, hardIndex, adjusted: tired,
         plannedType: day.type, plannedLoad: day.load,
@@ -1970,7 +2350,6 @@
       return { slot, ...at };
     }
     const GYM_TYPES = ["hard", "medium", "recovery"];
-    function isGymDay(iso) { return Boolean(state.gymDays[iso]) && GYM_TYPES.includes(getDayPlan(iso).type); }
     function getSkiCap(iso) { return resolveSkiSlot(iso, getDayPlan(iso).type).cap * 60; }
 
     function phaseAvgLoad(p) {
@@ -2196,90 +2575,6 @@
       };
     }
 
-    // Snacks : 5-15 min n'importe où (escalier du chantier, chaise/canapé à la maison, haltères en option)
-    function snackMode(iso) {
-      const d = getDayPlan(iso);
-      const target = dayTarget(iso), dose = doseOn(iso);
-      if (d.type === "hard" || d.type === "medium") return dose >= target ? "mobility" : d.type;
-      if (d.type === "recovery" || d.type === "taper") return dose >= target ? "mobility" : "light";
-      return "mobility";
-    }
-
-    function buildSnack(p, iso) {
-      iso = iso || state.selectedDate;
-      const prefs = { loc: "chantier", min: 10, db: false, ...(p || {}) };
-      const day = getDayPlan(iso);
-      const cal = getCalibratedParams();
-      const mode = snackMode(iso);
-      const T = prefs.min * 60;
-      const site = prefs.loc === "chantier";
-      const dbs = prefs.db;
-      const prog = day.type === "hard" ? Math.min(day.hardIndex, 3) * 5 : 0;
-      const w = Math.max(20, Math.min(50, cal.workSec + prog - (day.deload ? 5 : 0)));
-      const r = cal.restSec;
-      const nth = state.completedSessions.filter(s => s.date === iso && s.type === "snack").length;
-
-      const warm = prefs.min <= 5
-        ? [{ block: "Mise en route", visualId: "calf_pump", name: "Pompe mollets & cercles de bras", duration: 40, type: "flow" }]
-        : [{ block: "Mise en route", visualId: "calf_pump", name: "Pompe mollets & cercles de bras", duration: 45, type: "flow" },
-           { block: "Mise en route", visualId: "ankle_flex", name: "Flexions chevilles & hanches (G/D)", duration: 45, type: "flow", bilateral: true }];
-      const cool = { block: "Fin", visualId: "breath_shrug", name: "Respiration lente, épaules relâchées", duration: 30, type: "calm" };
-
-      if (mode === "mobility" || mode === "light") {
-        const pool = mode === "light"
-          ? [["hip_open", "Ouverture de hanche debout (G/D)", "flow", 60], ["step_down", site ? "Descente freinée sur une marche (G/D), lent" : "Descente freinée depuis une marche ou un gros livre (G/D)", "work", 50],
-             ["lateral_lunge", "Fentes latérales souples", "flow", 50], [site ? "wall_sit" : "glute_bridge", site ? "Chaise contre un mur, courte et facile" : "Pont fessier pieds sur le canapé", "work", 35], ["torso_twist", "Rotations souples du buste", "flow", 45]]
-          : [["hip_open", "Ouverture de hanche debout (G/D)", "flow", 60], ["torso_twist", "Rotations souples du buste", "flow", 45], ["lateral_lunge", "Fentes latérales souples", "flow", 50],
-             ["ankle_flex", "Chevilles angle chaussure de ski (G/D)", "flow", 50], [site ? "psoas_stretch" : "cat_cow", site ? "Étirement psoas debout (G/D)" : "Chat-vache à 4 pattes", "flow", 60]];
-        const steps = [...warm];
-        let i = nth;
-        while (totalWorkoutSeconds({ steps }) + pool[i % pool.length][3] + 30 <= T && i < nth + 12) {
-          const [vid, name, type, dur] = pool[i % pool.length];
-          steps.push({ block: mode === "light" ? "Circulation & contrôle" : "Mobilité", visualId: vid, name, duration: dur, type });
-          i++;
-        }
-        steps.push(cool);
-        return { id: `snack_${mode}`, title: mode === "light" ? `Snack léger ${prefs.min} min` : `Snack mobilité ${prefs.min} min`,
-          subtitle: mode === "mobility" && (day.type === "hard" || day.type === "medium") ? "Ta dose du jour est faite : on entretient sans fatiguer." : "Zéro fatigue : circulation, chevilles, hanches, genoux.", steps };
-      }
-
-      const hard = mode === "hard";
-      const knee = ["step_down", site ? "Descente freinée sur une marche • G puis D" : "Descente freinée depuis une marche ou un gros livre • G puis D", "work", w * 2, true];
-      const pools = {
-        chantier: hard
-          ? [["stairs", "Montées d'escalier rapides, redescends en marchant", "pulse", w], ["wall_sit", "Chaise contre un mur (position de vitesse)", "work", w + 10],
-             dbs ? ["squat_tempo", "Squat goblet haltère, 3s à la descente", "work", w] : ["skaters", "Pas de patineur (virages)", "pulse", w], ["reverse_lunge", dbs ? "Fentes arrière haltères freinées" : "Fentes arrière freinées (3s descente)", "work", w]]
-          : [["stairs", "Montées d'escalier contrôlées, 1 marche à la fois", "pulse", w], ["wall_sit", "Chaise contre un mur", "work", w],
-             ["reverse_lunge", dbs ? "Fentes arrière haltères freinées" : "Fentes arrière freinées (3s descente)", "work", w], ["lateral_lunge", "Fentes latérales (appui ski extérieur)", "pulse", w]],
-        maison: hard
-          ? [["squat_tempo", dbs ? "Squat goblet haltère touche-chaise" : "Squat touche-chaise, 3s descente, remonte vite", "work", w], ["reverse_lunge", "Fentes bulgares, pied arrière sur le canapé (G/D)", "work", w * 2, true],
-             ["skaters", "Pas de patineur (virages)", "pulse", w], ["wall_sit", "Chaise contre un mur", "work", w + 10], ["pop_squats", "Pop squats amortis (bosses)", "pulse", w]]
-          : [["squat_tempo", dbs ? "Squat goblet haltère touche-chaise" : "Squat touche-chaise, 3s descente", "work", w], ["glute_bridge", "Pont fessier pieds sur le canapé", "work", w],
-             ["wall_sit", "Chaise contre un mur", "work", w], ["lateral_lunge", "Fentes latérales (appui ski extérieur)", "pulse", w]]
-      };
-      const pool = pools[site ? "chantier" : "maison"];
-      const pick = [0, 1, 2].map(k => pool[(nth + k) % pool.length]);
-      const kneeDone = state.completedSessions.some(s => s.date === iso && s.type === "snack" && s.workSec);
-      const steps = [...warm];
-      const add = ([vid, name, type, dur, bilateral], block) => steps.push({ block, visualId: vid, name, duration: dur, type, ...(bilateral ? { bilateral: true } : {}) });
-      if (!kneeDone || prefs.min >= 15) { add(knee, "Blindage genoux"); steps.push({ block: "Blindage genoux", visualId: pick[0][0], name: "Souffle, on enchaîne", duration: 15, type: "rest" }); }
-      let round = 0;
-      const roundSec = pick.reduce((a, x) => a + x[3] + 10, 0) + r + 15;
-      while (totalWorkoutSeconds({ steps }) + roundSec + cool.duration <= T + 20 && round < 6) {
-        round++;
-        pick.forEach((ex, i) => { if (i) steps.push({ block: `Tour ${round}`, visualId: ex[0], name: "Transition rapide", duration: 10, type: "rest" }); add(ex, `Tour ${round}`); });
-        steps.push({ block: `Tour ${round}`, visualId: "breath_shrug", name: "Récup télésiège (respiration nez)", duration: r + 15, type: "rest" });
-      }
-      if (!round) { pick.slice(0, 2).forEach(ex => add(ex, "Express")); }
-      steps.push(cool);
-      return {
-        id: `snack_${mode}_${prefs.loc}`,
-        title: `Snack ${hard ? "intense" : "modéré"} ${prefs.min} min • ${site ? "chantier" : "maison"}${dbs ? " + haltères" : ""}`,
-        subtitle: `${w}s d'effort • ${round || 1} tour${round > 1 ? "s" : ""}${hard ? "" : " • sans saut"}. Compte dans ta dose du jour.`,
-        steps
-      };
-    }
-
     // Séance en salle : charges + vélo/rameur, plus de stimulus qu'au poids du corps
     function buildGymSession(day, cal, cap) {
       const wt = day.phase.workoutType;
@@ -2499,7 +2794,12 @@
     function totalWorkoutSeconds(w) { return w.steps.reduce((acc, s) => acc + s.duration, 0); }
 
     function resolveWorkoutByKey(key, opts) {
-      if (key === "snack") return opts && opts.custom ? opts.custom : buildSnack(opts && opts.snack ? opts.snack : state.snackPrefs);
+      if (key === "stack" || key === "snack") {
+        if (opts && opts.custom) return opts.custom;
+        if (opts && opts.alloc) return buildStack(opts.alloc, { ...(opts.ctx || {}), iso: state.selectedDate });
+        return currentFreeStack().w;
+      }
+      if (key === "morning" && opts && opts.variant) return opts.variant === "classic" ? buildMorningClassic(Boolean(opts.express)) : buildMorningLymphatic(Boolean(opts.express));
       if (key === "morning_short") return state.morningVariant === "lymphatic" ? buildMorningLymphatic(true) : buildMorningClassic(true);
       if (key === "morning") return state.morningVariant === "lymphatic" ? buildMorningLymphatic(state.morningExpress) : buildMorningClassic(state.morningExpress);
       if (key === "morning_lymph") return buildMorningLymphatic(false);
@@ -2532,7 +2832,7 @@
     }
 
     function openWorkoutPreviewModal(workoutKey) {
-      const workout = resolveWorkoutByKey(workoutKey, workoutKey === "snack" ? { snack: { ...state.snackPrefs } } : undefined);
+      const workout = resolveWorkoutByKey(workoutKey);
       $("previewModalTitle").textContent = workout.title;
       $("previewModalStepsList").innerHTML = workout.steps.map((st, i) => {
         const isRest = st.type === "rest";
@@ -2592,7 +2892,12 @@
     function restoreOpts(r) {
       const o = r.opts && typeof r.opts === "object" ? r.opts : {};
       if (o.custom) { const c = sanitizeCustomWorkout(o.custom); if (c) return { custom: c }; }
-      if (o.snack) return { snack: { loc: oneOf(o.snack.loc, ["chantier", "maison"], "chantier"), min: oneOf(Number(o.snack.min), [5, 10, 15], 10), db: o.snack.db === true } };
+      if (o.alloc && typeof o.alloc === "object") {
+        const c = o.ctx && typeof o.ctx === "object" ? o.ctx : {};
+        return { alloc: { cardio: clampNum(o.alloc.cardio, 0, 3600, 0), force: clampNum(o.alloc.force, 0, 3600, 0), bonus: o.alloc.bonus === true },
+          ctx: { loc: oneOf(c.loc, ["chantier", "maison"], "maison"), db: c.db === true, stairs: c.stairs !== false, legs: oneOf(c.legs, ["fresh", "normal", "heavy", "pain"], "normal"), evening: c.evening === true, minutes: clampNum(c.minutes, 5, 60, 10) } };
+      }
+      if (o.variant) return { variant: oneOf(o.variant, ["classic", "lymphatic"], "lymphatic"), express: o.express === true };
       return r.cap ? { cap: clampNum(r.cap, 300, 3600, 0) } : null;
     }
 
@@ -2746,10 +3051,9 @@
       sfx.win();
 
       const ts = Date.now();
-      const doneType = playerKey === "ski_daily" || playerKey === "snack" ? getDayPlan(playerDate).type : playerKey === "slopes_flash" ? "peak" : "";
-      let workSec = DOSE_TYPES.includes(playerKey) ? workSecOf(playerWorkout) : 0;
-      if (playerKey === "slopes_flash" || String(playerWorkout.id).startsWith("gym_")) workSec = Math.max(workSec, dayTarget(playerDate));
-      lastFinishedId = addSession({ id: String(ts), date: playerDate, type: playerKey, title: playerWorkout.title, ts, dayType: doneType, workSec });
+      const doneType = playerKey === "slopes_flash" ? "peak" : getDayPlan(playerDate).type;
+      const sp = splitWorkout(playerWorkout);
+      lastFinishedId = addSession({ id: String(ts), date: playerDate, type: playerKey, title: playerWorkout.title, ts, dayType: doneType, workSec: workSecOf(playerWorkout), cardioSec: sp.cardio, forceSec: sp.force });
       renderAll();
 
       $("finishModalDesc").textContent =
@@ -3160,7 +3464,8 @@
     // Blocs ski faits sur les jours prévus (hors repos) jusqu'à aujourd'hui
     function calculateAdherence() {
       const today = getSystemClampedDate();
-      const planned = Object.keys(DAY_PLAN).filter(d => d <= today && getBasePlan(d).type !== "rest");
+      const from = firstActivityISO() || today;
+      const planned = Object.keys(DAY_PLAN).filter(d => d <= today && d >= from && getBasePlan(d).type !== "rest");
       return { done: planned.filter(d => skiDoneOn(d)).length, total: planned.length };
     }
 
@@ -3181,12 +3486,12 @@
       $("countdownPeak1").textContent = d1 > 0 ? `J-${d1}` : tripDay <= 7 ? `JOUR ${tripDay}/7` : "FAIT ✓";
       $("countdownPeak2").textContent = d2 > 0 ? `J-${d2}` : d2 === 0 ? "JOUR J !" : "FAIT ✓";
 
-      const hday = getDayPlan(state.selectedDate);
-      $("headerPhaseShort").textContent = DAY_TYPES[hday.type].label;
-      $("headerLoadValue").textContent = `${hday.load}%`;
+      const hT = dayTargets(state.selectedDate), hD = doneTotal(state.selectedDate);
+      $("headerPhaseShort").textContent = DAY_TYPES[hT.type].label;
+      $("headerLoadValue").textContent = hT.total ? `${Math.round(hD / 60)}/${Math.round(hT.total / 60)}′` : "—";
       const bar = $("headerLoadBar");
-      bar.style.width = `${hday.load}%`;
-      bar.className = `h-full rounded-full transition-all duration-300 ${hday.type === "peak" ? "bg-alpine-orange" : hday.load <= 55 ? "bg-alpine-emerald" : "bg-alpine-cyan"}`;
+      bar.style.width = `${hT.total ? Math.min(100, hD / hT.total * 100) : 100}%`;
+      bar.className = `h-full rounded-full transition-all duration-300 ${hT.type === "peak" ? "bg-alpine-orange" : hD >= hT.total ? "bg-alpine-emerald" : "bg-alpine-cyan"}`;
 
       const badge = $("headerProfileBadge");
       const dot = $("navTestDot");
@@ -3488,133 +3793,6 @@
     const MORNING_KEYS = ["morning", "morning_short", "morning_lymph", "morning_classic"];
     const DAY_LETTERS = ["D", "L", "M", "M", "J", "V", "S"];
 
-    // Temps restant pour finir la dose du jour (séance du soir)
-    function remainingCap(iso) {
-      const t = dayTarget(iso);
-      if (!t) return 0;
-      const frac = Math.max(0, 1 - doseOn(iso) / t);
-      const full = totalWorkoutSeconds(buildDailySkiBlock(iso, 99999, true));
-      return Math.round(Math.min(Math.max(state.schedule.maxWork, 15) * 60, Math.max(600, full * frac)));
-    }
-
-    function buildTimeline(iso) {
-      const sc = state.schedule;
-      const day = getDayPlan(iso);
-      const work = isWorkDay(iso);
-      const wake = toMin(sc.wake), bed = toMin(sc.bed), free = toMin(sc.eveningFree);
-      const done = sessionsOn(iso);
-      const morningDone = done.some(s => MORNING_KEYS.includes(s.type));
-      const eveningDone = done.some(s => s.type === "evening");
-      const items = [];
-      if (day.type === "peak") {
-        items.push({ t: Math.max(wake + 20, 8 * 60), key: "slopes_flash", label: "Flash bas des pistes (avant la 1re descente)", done: done.some(s => s.type === "slopes_flash"), main: true, until: 12 * 60 });
-        items.push({ t: bed - 45, key: "evening", label: "Décompression du soir (prioritaire en séjour)", done: eveningDone });
-        return { day, work, items };
-      }
-      const slot = resolveSkiSlot(iso, day.type);
-      const gym = slot.slot === "gym";
-      const lightDay = ["rest", "taper", "mobility", "test"].includes(day.type);
-      const skiDone = skiDoneOn(iso);
-      const target = dayTarget(iso), dose = doseOn(iso);
-      const doseTxt = `${Math.round(dose / 60)}/${Math.round(target / 60)} min d'effort`;
-
-      // Réveil : sur le chantier les jours de chantier, à la maison sinon (la salle sert de réveil)
-      if (!gym) {
-        if (work) items.push({ t: toMin(sc.workStart), key: "morning_short", label: "Réveil sur le chantier (4 min)", done: morningDone });
-        else items.push({ t: wake + 10, key: lightDay ? "morning_short" : "morning", label: lightDay ? "Réveil express (4 min)" : "Séance du matin", done: morningDone });
-      }
-
-      const hardish = day.type === "hard" || day.type === "medium";
-      if (day.type !== "rest") {
-        const mins = Math.round(totalWorkoutSeconds(buildDailySkiBlock(iso)) / 60);
-        if (gym) {
-          items.push({ t: slot.t, key: "ski_daily", label: `🏋️ Salle : ${DAY_TYPES[day.type].label.toLowerCase()} (${mins} min)`, done: skiDone, main: true, until: free });
-        } else {
-          const dayT = work ? Math.max(slot.t, toMin(sc.workStart) + 5) : slot.t;
-          items.push({ t: dayT, key: "ski_daily", main: true, done: skiDone, until: hardish ? free : bed - 60,
-            label: hardish ? `Dose du jour : ${doseTxt}` : `Bloc ${DAY_TYPES[day.type].label.toLowerCase()} (${mins} min)`,
-            hint: hardish && !skiDone ? `En snacks de 5-15 min quand tu as un creux (⚡ ci-dessous), ou d'un bloc de ${mins} min.` : "" });
-        }
-      }
-
-      // Soir : séance restante si l'intense/modéré n'est pas fait, sinon juste décompression + mobilité
-      if (hardish && !skiDone && !(iso < realTodayISO())) {
-        const cap = remainingCap(iso);
-        const m = Math.round(cap / 60);
-        items.push({ t: free, key: "ski_daily", cap, main: true, done: false, until: bed - 60,
-          label: dose > 0 ? `Ce soir : le reste de ta dose (≈${m} min)` : `Plan B ce soir si pas fait en journée (≈${m} min)`,
-          hint: dose > 0 ? `Déjà ${Math.round(dose / 60)} min d'effort faites dans la journée : il ne reste que la fin.` : "Se met à jour tout seul avec les snacks que tu fais dans la journée." });
-        items.push({ t: Math.max(free + m + 10, bed - 45), key: "evening", label: "Décompression (si tu as l'énergie)", done: eveningDone });
-      } else {
-        items.push({ t: free, key: "evening", label: skiDone && hardish ? "Décompression + mobilité (journée faite 💪)" : "Décompression + mobilité", done: eveningDone });
-      }
-      items.sort((a, b) => a.t - b.t);
-      return { day, work, items };
-    }
-
-    function renderTimeline() {
-      const iso = state.selectedDate;
-      const today = realTodayISO();
-      const { day, work, items } = buildTimeline(iso);
-      const now = nowMin();
-      const isToday = iso === today;
-      $("timelineTitle").textContent = `${isToday ? "Aujourd'hui" : formatShortDayMonth(iso)} • ${day.type === "peak" ? "jour de ski" : work ? `chantier ${state.schedule.workStart}→${state.schedule.workEnd}` : "jour sans chantier"}`;
-
-      const banner = $("adaptBanner");
-      const shiftedTxt = day.shifted ? (day.partner ? `Séance décalée (échange avec le ${formatShortDayMonth(day.partner)}).` : "Séance intense décalée à demain : aujourd'hui, récup.") : "";
-      const bTxt = [day.adaptNote, shiftedTxt].filter(Boolean).join(" ");
-      banner.textContent = bTxt;
-      banner.classList.toggle("hidden", !bTxt);
-
-      // Prochain élément à faire : le bloc ski reste prioritaire tant que la soirée le permet
-      const bedLimit = toMin(state.schedule.bed) - 60;
-      const pending = it => !it.done && (it.main ? (it.until ? now < it.until : now < bedLimit) || it.t >= now : it.t + 60 >= now);
-      const nextIdx = isToday ? items.findIndex(pending) : -1;
-      $("timelineList").innerHTML = items.map((it, i) => {
-        let status, cls;
-        if (it.done) { status = "✓ Fait"; cls = "text-alpine-emerald border-alpine-emerald/40 bg-alpine-emerald/10"; }
-        else if (iso < today) { status = it.main ? "Manqué" : "Passé"; cls = it.main ? "text-rose-300 border-rose-400/40 bg-rose-500/10" : "text-slate-500 border-alpine-border bg-alpine-bg/60"; }
-        else if (isToday && it.main && it.until && now >= it.until && it.cap === undefined) { status = "→ basculé ce soir"; cls = "text-slate-400 border-alpine-border bg-alpine-bg/60"; }
-        else if (isToday && it.main && it.t <= now) { const lateNow = now >= bedLimit; status = lateNow ? "En retard" : "Maintenant"; cls = lateNow ? "text-rose-300 border-rose-400/40 bg-rose-500/10" : "text-alpine-cyan border-alpine-cyan/60 bg-alpine-cyan/10"; }
-        else if (isToday && !it.main && it.t + 60 < now) { status = "Passé"; cls = "text-slate-500 border-alpine-border bg-alpine-bg/60"; }
-        else if (i === nextIdx) { status = "À suivre"; cls = "text-alpine-cyan border-alpine-cyan/60 bg-alpine-cyan/10"; }
-        else { status = "Prévu"; cls = "text-slate-400 border-alpine-border bg-alpine-bg/60"; }
-        return `
-          <div class="flex items-center gap-2.5 rounded-2xl border px-3 py-2 ${i === nextIdx ? "border-alpine-cyan/60" : "border-alpine-border"} bg-alpine-bg/50">
-            <span class="text-xs font-black tabular-nums text-white w-11 shrink-0">${fmtMin(it.t)}</span>
-            <div class="min-w-0 flex-1">
-              <span class="block text-xs font-bold ${it.main ? "text-white" : "text-slate-300"} leading-snug">${esc(it.label)}</span>
-              ${it.hint && !it.done ? `<span class="block text-[10px] text-slate-400 leading-snug mt-0.5">${esc(it.hint)}</span>` : ""}
-              <span class="inline-block mt-0.5 text-[9px] font-black uppercase px-1.5 py-0.5 rounded border ${cls}">${status}</span>
-            </div>
-            ${it.done || iso > today ? "" : `<button onclick="openWorkoutPlayer('${it.key}', null, ${it.cap ? `{ cap: ${it.cap} }` : "null"})" class="shrink-0 px-2.5 py-1.5 rounded-xl ${i === nextIdx ? "bg-alpine-cyan text-slate-950" : "bg-alpine-card border border-alpine-border text-slate-200"} text-[11px] font-black">▶</button>`}
-          </div>`;
-      }).join("");
-
-      // Soirée bien entamée et bloc pas fait : proposer version courte ou décalage
-      const ski = items.find(it => it.key === "ski_daily");
-      const late = isToday && ski && !skiDoneOn(iso) && (day.type === "hard" || day.type === "medium") && now >= toMin(state.schedule.bed) - 60;
-      $("lateBanner").classList.toggle("hidden", !late);
-      if (late) $("lateText").textContent = `Il est ${fmtMin(now)} et le bloc ski n'est pas fait. Mieux vaut 10 min bien faites que rien, ou décale-le à demain (le plan s'ajuste tout seul).`;
-
-      const wb = $("workTodayBtn");
-      wb.classList.toggle("hidden", day.type === "peak" || iso < today);
-      wb.textContent = work ? "🏗️ Chantier ce jour • changer" : "🏠 Pas de chantier ce jour • changer";
-      wb.className = `px-3 py-2 rounded-xl border text-[11px] font-extrabold ${work ? "border-amber-400/50 text-amber-200 bg-amber-400/10" : "border-alpine-emerald/50 text-alpine-emerald bg-alpine-emerald/10"}${day.type === "peak" || iso < today ? " hidden" : ""}`;
-
-      const gb = $("gymTodayBtn");
-      const canGym = iso >= today && GYM_TYPES.includes(day.type) && !skiDoneOn(iso);
-      const gym = isGymDay(iso);
-      gb.className = `px-3 py-2 rounded-xl border text-[11px] font-extrabold ${gym ? "border-violet-400/60 text-violet-200 bg-violet-500/15" : "border-alpine-border text-slate-200 bg-alpine-bg"}${canGym ? "" : " hidden"}`;
-      gb.textContent = gym ? "🏋️ Salle ce jour • annuler" : `🏋️ Je vais à la salle${day.type === "hard" ? " (idéal aujourd'hui)" : ""}`;
-
-      const sb = $("shiftBtn");
-      const canShift = iso >= today && (day.plannedType === "hard" || day.plannedType === "medium") && !skiDoneOn(iso) && !day.shifted;
-      const canUndo = day.shifted && !skiDoneOn(iso);
-      sb.classList.toggle("hidden", !(canShift || canUndo));
-      sb.textContent = canUndo ? "↩ Annuler le décalage" : "⇄ Pas possible ce jour : décaler à demain";
-    }
-
     function shiftToTomorrow() {
       const T = state.selectedDate < realTodayISO() ? realTodayISO() : state.selectedDate;
       const base = getBasePlan(T);
@@ -3668,7 +3846,7 @@
 
     function toggleGymDay() {
       const iso = state.selectedDate;
-      if (state.gymDays[iso]) delete state.gymDays[iso]; else state.gymDays[iso] = true;
+      state.gymDays[iso] = !isGymDay(iso);
       saveState();
       renderAll();
       showToast(state.gymDays[iso] ? `Séance salle prévue à ${fmtMin(resolveSkiSlot(iso, getDayPlan(iso).type).t)} (après la dépose des enfants)` : "Retour au bloc sans matériel", state.gymDays[iso] ? "🏋️" : "🏠");
@@ -3733,45 +3911,334 @@
       if (playerOpen) return;
       const d = realTodayISO();
       if (d !== lastTickDay) { lastTickDay = d; if (state.selectedDate < d) state.selectedDate = getSystemClampedDate(); renderAll(); }
-      else renderTimeline();
+      else { renderGauges(); renderDay(); }
     }, 60000);
 
     // =======================================================================
     // 13. SNACKS & COACH CLAUDE
     // =======================================================================
-    function setSnackPref(k, v) { state.snackPrefs = { ...state.snackPrefs, [k]: v }; saveState(); renderSnackPanel(); }
-    function toggleSnackDb() { setSnackPref("db", !state.snackPrefs.db); }
-    function launchSnack() { openWorkoutPlayer("snack", null, { snack: { ...state.snackPrefs } }); }
+    // =======================================================================
+    // 13. ÉCRAN AUJOURD'HUI : jauges, journée chronologique, stacks
+    // =======================================================================
+    const fmtM = sec => `${Math.round(sec / 60)}`;
+    const fmtHM = sec => { const m = Math.round(sec / 60); return m >= 60 ? `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")}` : `${m} min`; };
 
-    function renderSnackPanel() {
+    function renderGauges() {
       const iso = state.selectedDate;
+      const p = planDay(iso);
+      const done = p.dn.cardio + p.dn.force;
+      const tot = p.t.total;
       const day = getDayPlan(iso);
-      const show = iso === realTodayISO() && day.type !== "peak";
-      $("snackPanel").classList.toggle("hidden", !show);
+      const peak = p.t.type === "peak";
+      $("gDate").textContent = `${iso === realTodayISO() ? "Aujourd'hui" : formatFrenchDate(iso)}`;
+      $("gResetBtn").classList.toggle("hidden", iso === realTodayISO());
+      $("gType").textContent = peak ? "🎿 Jour de ski" : p.t.type === "rest" ? "Repos" : `${DAY_TYPES[p.t.type].label}${isWorkDay(iso) ? " • chantier" : ""}${isGymDay(iso) ? " • salle" : ""}`;
+      const pct = tot ? Math.min(100, Math.round(done / tot * 100)) : 100;
+      if (peak) {
+        const skied = skiDoneOn(iso);
+        $("gDayNum").textContent = skied ? "✓ Ski" : "Ski";
+        $("gDayLeft").textContent = skied ? "Journée validée" : "Note ta journée en bas";
+      } else if (!tot) {
+        $("gDayNum").textContent = "Repos";
+        $("gDayLeft").textContent = (state.checkin[iso] || {}).legs === "pain" ? "Douleur : genou + mobilité, rien à compter" : p.t.type === "mobility" ? "Trajet / veille : mobilité et décompression seulement" : "Récupération : rien à faire";
+      } else {
+        $("gDayNum").textContent = `${fmtM(done)} / ${fmtM(tot)} min`;
+        const left = Math.max(0, tot - done);
+        $("gDayLeft").textContent = left >= 60 ? `Reste ${fmtM(left)} min d'exercice` : done > tot * 1.05 ? `Objectif dépassé (+${fmtM(done - tot)} min)` : "Objectif du jour atteint 💪";
+      }
+      $("gDayBar").style.width = `${pct}%`;
+      $("gDayBar").className = `h-full rounded-full transition-all ${pct >= 100 ? "bg-alpine-emerald" : "bg-alpine-orange"}`;
+      $("gCardio").textContent = `${fmtM(p.dn.cardio)} / ${fmtM(p.t.cardio)} min`;
+      $("gForce").textContent = `${fmtM(p.dn.force)} / ${fmtM(p.t.force)} min`;
+      $("gCardioBar").style.width = `${p.t.cardio ? Math.min(100, p.dn.cardio / p.t.cardio * 100) : 0}%`;
+      $("gForceBar").style.width = `${p.t.force ? Math.min(100, p.dn.force / p.t.force * 100) : 0}%`;
+      const notes = [...p.t.notes];
+      if (day.adaptNote && !day.adaptNote.includes("rattrapée")) notes.unshift(day.adaptNote);
+      if (day.shifted) notes.push(day.partner ? `Séance échangée avec le ${formatShortDayMonth(day.partner)}.` : "Séance intense décalée à demain : aujourd'hui, récup.");
+      if (p.t.d.phase.id === "trip") notes.push(tripNote(iso));
+      $("gNotes").textContent = notes.join(" ");
+      $("gNotes").classList.toggle("hidden", !notes.length);
+
+      // Semaine du lundi au dimanche
+      const ws = weekStart(iso);
+      const today = realTodayISO();
+      let wt = 0, wd = 0;
+      const dots = [];
+      for (let i = 0; i < 7; i++) {
+        const x = addDaysISO(ws, i);
+        if (!DAY_PLAN[x]) { dots.push({ x, r: null }); continue; }
+        const tt = x <= today ? dayTargets(x).total : baseTargets(x).total;
+        const isPeak = getBasePlan(x).type === "peak" && !(state.dayAdj[x] || {}).off;
+        const dd = isPeak ? (skiDoneOn(x) ? tt : 0) : Math.min(doneTotal(x), Math.round(tt * 1.3));
+        wt += tt; wd += dd;
+        dots.push({ x, r: tt ? dd / tt : (x <= today ? 1 : null), rest: !tt });
+      }
+      $("gWeekNum").textContent = `${fmtHM(wd)} / ${fmtHM(wt)}`;
+      $("gWeekBar").style.width = `${wt ? Math.min(100, wd / wt * 100) : 0}%`;
+      $("gWeekDays").innerHTML = dots.map((o, i) => {
+        const h = o.r === null ? 0 : Math.max(8, Math.min(100, Math.round(o.r * 100)));
+        const col = o.rest ? "bg-slate-600" : o.r >= 0.95 ? "bg-alpine-emerald" : o.r >= 0.6 ? "bg-alpine-cyan" : o.x < today ? "bg-rose-400" : "bg-alpine-orange";
+        return `<button type="button" onclick="selectPlanDayAndPreview('${o.x}')" class="flex flex-col items-center gap-1">
+          <div class="w-6 h-8 rounded-md bg-alpine-bg border ${o.x === iso ? "border-white" : "border-alpine-border"} flex items-end overflow-hidden"><div class="w-full ${col}" style="height:${h}%"></div></div>
+          <span class="text-[9px] font-black ${o.x === today ? "text-alpine-cyan" : "text-slate-400"}">${"LMMJVSD"[i]}</span></button>`;
+      }).join("");
+      const adh = calculateAdherence();
+      $("gStats").textContent = `Série : ${calculateStreak()} j • Jours réussis (≥ 60 % de l'objectif) : ${adh.done}/${adh.total}`;
+
+      // Ressenti du matin
+      const ci = state.checkin[iso] || {};
+      const askLegs = iso === today && baseTargets(iso).total > 0 && !ci.legs;
+      $("checkinBox").classList.toggle("hidden", !askLegs);
+      $("legsChip").classList.toggle("hidden", !ci.legs || iso !== today);
+      if (ci.legs) $("legsChip").textContent = `Cuisses : ${LEGS[ci.legs]} • changer`;
+    }
+
+    function setLegs(v) {
+      const iso = state.selectedDate;
+      state.checkin[iso] = { ...(state.checkin[iso] || {}), legs: v };
+      saveState(); renderAll();
+      const msg = { fresh: "On pousse un peu plus aujourd'hui 🔥", normal: "Programme normal", heavy: "Cuisses lourdes : objectif -20 % et intensité réduite", pain: "Douleur : genou + mobilité seulement aujourd'hui" };
+      showToast(msg[v], v === "pain" ? "🩹" : "🦵");
+    }
+    function resetLegs() { const ci = state.checkin[state.selectedDate]; if (ci) delete ci.legs; saveState(); renderAll(); }
+
+    function blockAllocTxt(a) {
+      const parts = [];
+      if (a.cardio >= 60) parts.push(`cardio ${fmtM(a.cardio)}`);
+      if (a.force >= 60) parts.push(`force ${fmtM(a.force)}`);
+      return parts.join(" + ");
+    }
+
+    function renderDay() {
+      const iso = state.selectedDate;
+      const today = realTodayISO();
+      const p = planDay(iso);
+      const isToday = iso === today;
+      const rows = [];
+      // Ce qui a été fait (à l'heure où c'est fait)
+      sessionsOn(iso).forEach(s => {
+        const x = sessionSplit(s);
+        const dt = new Date(s.ts);
+        const t = s.ts > 1e12 && toISODate(dt) === iso ? dt.getHours() * 60 + dt.getMinutes() : null;
+        rows.push({ t: t ?? 0, html: `
+          <div class="flex items-center gap-2.5 rounded-2xl border border-alpine-emerald/40 bg-alpine-emerald/5 px-3 py-2">
+            <span class="text-xs font-black tabular-nums text-alpine-emerald w-11 shrink-0">${t === null ? "✓" : fmtMin(t)}</span>
+            <div class="min-w-0 flex-1">
+              <span class="block text-xs font-bold text-slate-200 leading-snug">✓ ${esc(s.title)}</span>
+              <span class="block text-[10px] text-slate-400">${x.cardio + x.force >= 60 ? `${fmtM(x.cardio + x.force)} min d'exercice${blockAllocTxt(x) ? ` (${blockAllocTxt(x)})` : ""}` : "détente / mobilité (hors exercice)"}</span>
+            </div>
+          </div>` });
+      });
+      const wakeDone = sessionsOn(iso).some(s => MORNING_KEYS.includes(s.type));
+      const decompDone = sessionsOn(iso).some(s => s.type === "evening");
+      let nextMarked = false;
+      p.blocks.forEach(b => {
+        if (!b.open && isToday) return;            // créneau passé : son contenu est reporté sur les suivants
+        if (iso < today) return;
+        const a = b.alloc;
+        let body = "", btns = "", show = true;
+        if (b.kind === "wake") {
+          if (wakeDone) return;
+          const ex = isWorkDay(iso);
+          body = `Lymphatique = réveil doux (hors exercice) • Classique = cardio (${ex ? "4" : "15"} min, compte dans la jauge)`;
+          btns = `<button onclick="openWorkoutPlayer('morning', null, { variant: 'lymphatic', express: ${ex} })" class="px-2.5 py-1.5 rounded-xl bg-alpine-card border border-alpine-border text-[11px] font-black text-slate-200">Lymph.</button>
+                  <button onclick="openWorkoutPlayer('morning', null, { variant: 'classic', express: ${ex} })" class="px-2.5 py-1.5 rounded-xl bg-alpine-card border border-alpine-cyan/50 text-[11px] font-black text-alpine-cyan">Classique</button>`;
+        } else if (b.kind === "stack" || b.kind === "gym") {
+          if (a.cardio + a.force < 60) return;
+          const tot = a.cardio + a.force;
+          body = b.kind === "gym" ? `≈ ${fmtM(Math.max(tot, state.schedule.maxGym * 60))} min : charges + vélo/rameur` : `≈ ${fmtM(tot)} min : ${blockAllocTxt(a)}${b.evening ? " • sans cardio intense" : ""}`;
+          btns = b.kind === "gym"
+            ? `<button onclick="openWorkoutPlayer('ski_daily')" class="px-3 py-1.5 rounded-xl bg-alpine-cyan text-slate-950 text-[11px] font-black">▶</button>`
+            : `<button onclick="launchBlock('${b.id}')" class="px-3 py-1.5 rounded-xl bg-alpine-cyan text-slate-950 text-[11px] font-black">▶</button>`;
+        } else if (b.kind === "decomp") {
+          if (decompDone) return;
+          body = "Détente avant de dormir : ne compte pas comme exercice";
+          btns = `<button onclick="openWorkoutPlayer('evening')" class="px-3 py-1.5 rounded-xl bg-alpine-card border border-indigo-400/50 text-indigo-200 text-[11px] font-black">▶</button>`;
+        } else if (b.kind === "flash") {
+          if (sessionsOn(iso).some(s => s.type === "slopes_flash")) return;
+          body = "Avant la 1re benne";
+          btns = `<button onclick="openWorkoutPlayer('slopes_flash')" class="px-3 py-1.5 rounded-xl bg-alpine-orange text-slate-950 text-[11px] font-black">▶</button>`;
+        } else if (b.kind === "ski") {
+          if (skiDoneOn(iso)) return;
+          body = "Le ski remplit la jauge du jour. Pas skié ? Passe en jour off (récup légère).";
+          btns = `<button onclick="logSkiDay()" class="px-2.5 py-1.5 rounded-xl bg-alpine-orange text-slate-950 text-[11px] font-black">✓ J'ai skié</button>
+                  <button onclick="setSkiOff(true)" class="px-2.5 py-1.5 rounded-xl border border-alpine-border text-[11px] font-black text-slate-300">Jour off</button>`;
+        }
+        if (!show) return;
+        const now = isToday && !nextMarked && b.kind !== "decomp";
+        if (now) nextMarked = true;
+        const timeTxt = isToday && b.t < p.now ? "maint." : fmtMin(b.t);
+        if (!isToday || iso > today) btns = "";
+        rows.push({ t: isToday ? Math.max(b.t, p.now) : b.t, html: `
+          <div class="flex items-center gap-2.5 rounded-2xl border ${now ? "border-alpine-cyan/70 bg-alpine-cyan/5" : "border-alpine-border bg-alpine-bg/50"} px-3 py-2">
+            <span class="text-xs font-black tabular-nums ${now ? "text-alpine-cyan" : "text-white"} w-11 shrink-0">${timeTxt}</span>
+            <div class="min-w-0 flex-1">
+              <span class="block text-xs font-black text-white leading-snug">${esc(b.label)}</span>
+              <span class="block text-[10px] text-slate-400 leading-snug">${esc(body)}</span>
+            </div>
+            <div class="flex gap-1.5 shrink-0">${btns}</div>
+          </div>` });
+      });
+      if (iso < today && !rows.length) rows.push({ t: 0, html: `<p class="text-[11px] text-slate-400">Rien d'enregistré ce jour-là.</p>` });
+      rows.sort((a, b) => a.t - b.t);
+      $("dayRows").innerHTML = rows.map(r => r.html).join("");
+
+      // Cardio restant le soir : à toi de choisir
+      const adj = state.dayAdj[iso] || {};
+      const ask = isToday && p.now >= CARDIO_CUTOFF && p.leftCardio >= 60 && !adj.cardioOut && !adj.cardioNow;
+      $("cardioDecision").classList.toggle("hidden", !ask);
+      if (ask) $("cardioDecisionTxt").textContent = `Il reste ${fmtM(p.leftCardio)} min de cardio et il est ${fmtMin(p.now)}. Pas de cardio intense avant de dormir : qu'est-ce qu'on en fait ?`;
+      $("cardioUndo").classList.toggle("hidden", !(isToday && (adj.cardioOut || adj.cardioNow)));
+
+      // Options du jour
+      const day = getDayPlan(iso);
+      const canEdit = iso >= today && p.t.type !== "peak";
+      const wb = $("workTodayBtn");
+      wb.classList.toggle("hidden", !canEdit);
+      wb.textContent = isWorkDay(iso) ? "🏗️ Chantier ce jour" : "🏠 Pas de chantier";
+      const gb = $("gymTodayBtn");
+      const canGym = canEdit && GYM_TYPES.includes(day.type);
+      gb.classList.toggle("hidden", !canGym);
+      gb.textContent = isGymDay(iso) ? "🏋️ Salle ce jour • annuler" : `🏋️ Je vais à la salle${day.type === "hard" ? " (idéal)" : ""}`;
+      const sb = $("shiftBtn");
+      const canShift = iso >= today && (day.plannedType === "hard" || day.plannedType === "medium") && !skiDoneOn(iso) && !day.shifted && doneTotal(iso) < 60;
+      const canUndo = day.shifted && !skiDoneOn(iso);
+      sb.classList.toggle("hidden", !(canShift || canUndo));
+      sb.textContent = canUndo ? "↩ Annuler le décalage" : "⇄ Décaler à demain";
+      const ob = $("skiOffBtn");
+      ob.classList.toggle("hidden", !(getBasePlan(iso).type === "peak" && adj.off && iso >= today));
+    }
+
+    function launchBlock(id) {
+      const iso = state.selectedDate;
+      const b = planDay(iso).blocks.find(x => x.id === id);
+      if (!b || b.alloc.cardio + b.alloc.force < 60) return launchFreeStack();
+      openWorkoutPlayer("stack", null, { alloc: { cardio: b.alloc.cardio, force: b.alloc.force }, ctx: launchCtx(iso, b.evening || nowMin() >= CARDIO_CUTOFF) });
+    }
+
+    function cardioDecide() {
+      const iso = state.selectedDate;
+      const p = planDay(iso);
+      const now = $("cdNow").checked, toForce = $("cdForce").checked, carry = $("cdCarry").checked;
+      const adj = state.dayAdj[iso] = { ...(state.dayAdj[iso] || {}) };
+      if (now) { adj.cardioNow = true; showToast("OK : cardio modéré ce soir, sans sprint", "🫀"); }
+      else {
+        adj.cardioOut = p.leftCardio;
+        adj.toForce = toForce;
+        const n = addDaysISO(iso, 1);
+        const okCarry = carry && DAY_PLAN[n] && ["hard", "medium", "recovery"].includes(getBasePlan(n).type);
+        if (okCarry) adj.carry = Math.min(p.leftCardio, 600); else delete adj.carry;
+        showToast([toForce ? "converti en force ce soir" : "", okCarry ? "reporté à demain (10 min max)" : carry ? "pas de report : demain c'est trajet, ski ou repos" : "", !toForce && !carry ? "laissé tomber pour aujourd'hui" : ""].filter(Boolean).join(" • "), "✓");
+      }
+      saveState(); renderAll();
+    }
+    function cardioUndo() {
+      const adj = state.dayAdj[state.selectedDate];
+      if (adj) { delete adj.cardioOut; delete adj.toForce; delete adj.carry; delete adj.cardioNow; }
+      saveState(); renderAll();
+    }
+
+    function logSkiDay() {
+      const iso = state.selectedDate;
+      const t = baseTargets(iso);
+      addSession({ id: String(Date.now()), date: iso, type: "ski_day", title: "Journée de ski 🎿", ts: Date.now(), dayType: "peak", cardioSec: t.cardio, forceSec: t.force });
+      renderAll();
+      showToast("Journée de ski validée. Ce soir : décompression !", "🎿");
+    }
+    function setSkiOff(v) {
+      const iso = state.selectedDate;
+      state.dayAdj[iso] = { ...(state.dayAdj[iso] || {}), off: v };
+      if (!v) delete state.dayAdj[iso].off;
+      saveState(); renderAll();
+      showToast(v ? "Jour off : récup légère (20 min) + décompression" : "Retour au jour de ski", v ? "🛋️" : "🎿");
+    }
+
+    // ---------- Carte « + Ajouter un stack »
+    function setStackPref(k, v) {
+      const iso = realTodayISO();
+      if (k === "loc") state.snackPrefs = { ...state.snackPrefs, loc: v, locDay: iso };
+      else if (k === "stairs") state.checkin[iso] = { ...(state.checkin[iso] || {}), stairs: v };
+      else state.snackPrefs = { ...state.snackPrefs, [k]: v };
+      saveState(); renderStackCard();
+    }
+
+    function currentFreeStack() {
+      const iso = state.selectedDate;
+      const alloc = freeStackAlloc(iso, state.snackPrefs.min);
+      const ctx = { ...launchCtx(iso, nowMin() >= CARDIO_CUTOFF), minutes: state.snackPrefs.min };
+      return { alloc, ctx, w: buildStack(alloc, ctx) };
+    }
+
+    function renderStackCard() {
+      const iso = state.selectedDate;
+      const show = iso === realTodayISO() && !(getBasePlan(iso).type === "peak" && !(state.dayAdj[iso] || {}).off);
+      $("stackCard").classList.toggle("hidden", !show);
       if (!show) return;
       const sp = state.snackPrefs;
-      const target = dayTarget(iso), dose = doseOn(iso);
-      const pct = target ? Math.min(100, Math.round(dose / target * 100)) : 0;
-      $("doseLabel").textContent = `Dose du jour ${Math.round(dose / 60)}/${Math.round(target / 60)} min${pct >= 100 ? " ✓" : ""}`;
-      $("doseBar").style.width = `${pct}%`;
+      const loc = currentLoc(iso);
+      const ci = state.checkin[iso] || {};
       const on = "bg-alpine-orange/20 border-alpine-orange text-alpine-orange", off = "bg-alpine-bg border-alpine-border text-slate-400";
-      $("snackLocChips").innerHTML = [["chantier", "🏗️ Chantier (escalier)"], ["maison", "🏠 Maison (chaise, canapé)"]]
-        .map(([k, l]) => `<button type="button" onclick="setSnackPref('loc','${k}')" class="py-2 rounded-xl border text-xs font-black ${sp.loc === k ? on : off}">${l}</button>`).join("");
-      $("snackMinChips").innerHTML = [5, 10, 15]
-        .map(m => `<button type="button" onclick="setSnackPref('min',${m})" class="py-2 rounded-xl border text-xs font-black ${sp.min === m ? on : off}">${m} min</button>`).join("");
-      const db = $("snackDbBtn");
-      db.textContent = sp.db ? "🏋️ Haltères ✓" : "🏋️ Haltères";
-      db.className = `px-2.5 rounded-xl border text-[11px] font-black ${sp.db ? on : off}`;
-      const w = buildSnack(sp, iso);
-      const mode = snackMode(iso);
-      const left = Math.max(0, target - dose);
-      $("snackHint").textContent = mode === "hard" || mode === "medium"
-        ? `${w.title} : +${Math.round(workSecOf(w) / 60)} min d'effort. Il te reste ${Math.round(left / 60)} min d'effort aujourd'hui${left <= workSecOf(w) ? " (ce snack boucle ta journée)" : ""}. Ce qui n'est pas fait en journée sera proposé ce soir.`
-        : mode === "mobility" && (day.type === "hard" || day.type === "medium")
-          ? "Dose du jour atteinte 💪 : les snacks passent en mobilité pour ne pas te cramer avant demain."
-          : `${DAY_TYPES[day.type].label} aujourd'hui : snack léger seulement, rien qui fatigue.`;
-      $("snackGoBtn").textContent = `▶ Lancer le snack (${Math.round(totalWorkoutSeconds(w) / 60)} min)`;
+      const chip = (act, label, cls) => `<button type="button" onclick="${act}" class="px-2.5 py-2 rounded-xl border text-[11px] font-black ${cls}">${label}</button>`;
+      $("stackOpts").innerHTML = [
+        chip("setStackPref('loc','chantier')", "🏗️ Chantier", loc === "chantier" ? on : off),
+        chip("setStackPref('loc','maison')", "🏠 Maison", loc === "maison" ? on : off),
+        loc === "chantier" ? chip(`setStackPref('stairs',${ci.stairs === false})`, ci.stairs === false ? "Escalier ✗" : "Escalier ✓", ci.stairs === false ? off : on) : "",
+        chip(`setStackPref('db',${!sp.db})`, sp.db ? "Haltères ✓" : "Haltères ✗", sp.db ? on : off)
+      ].join("");
+      $("stackMins").innerHTML = [10, 15, 20, 30].map(m => chip(`setStackPref('min',${m})`, `${m} min`, sp.min === m ? on : off)).join("");
+      const { alloc, w } = currentFreeStack();
+      const tot = Math.round(totalWorkoutSeconds(w) / 60);
+      $("stackHint").textContent = alloc.mobility
+        ? (ci.legs === "pain" ? "Douleur signalée : stack genou + mobilité seulement." : "Objectif du jour atteint, bonus compris : le stack passe en mobilité (hors exercice). Garde tes jambes pour demain.")
+        : `${alloc.bonus ? "Bonus (objectif déjà atteint, max +30 %) : " : "Contenu : "}${blockAllocTxt(alloc) || "mobilité"}${nowMin() >= CARDIO_CUTOFF && !(state.dayAdj[iso] || {}).cardioNow ? " • soir : pas de cardio intense" : ""}. ${w.subtitle}`;
+      $("stackGoBtn").textContent = `+ Lancer ce stack (${tot} min)`;
       $("claudeSnackBtn").classList.toggle("hidden", !sampleApi);
+      $("manualClaudeBtn").textContent = sampleApi ? "🤖 Claude interprète" : "Ajouter";
+      $("manualFallback").classList.toggle("hidden", Boolean(sampleApi));
+    }
+
+    function launchFreeStack() {
+      const { alloc, ctx } = currentFreeStack();
+      openWorkoutPlayer("stack", null, { alloc, ctx });
+    }
+
+    // ---------- « J'ai fait autre chose » : texte libre interprété par Claude (ou saisie en minutes)
+    let pendingManual = null;
+    async function submitManual(btn) {
+      const txt = $("manualInput").value.trim().slice(0, 400);
+      if (!sampleApi) {
+        const c = clampNum($("manualCardio").value, 0, 180, 0), f = clampNum($("manualForce").value, 0, 180, 0);
+        if (!c && !f) return showToast("Indique des minutes de cardio ou de force", "✍️");
+        return addManual({ summary: txt || "Activité libre", cardioMin: c, forceMin: f });
+      }
+      if (!txt) return showToast("Décris ce que tu as fait", "✍️");
+      const out = $("manualOut");
+      out.classList.remove("hidden");
+      $("manualOutTxt").textContent = "Claude interprète…";
+      $("manualOkBtn").classList.add("hidden");
+      btn.disabled = true;
+      const prompt = `Je prépare une semaine de ski. Convertis ce que j'ai fait en minutes d'exercice. Cardio = ce qui fait monter le cœur (escalier, course, vélo, sauts, montées de genoux...). Force = renforcement (squats, fentes, chaise, pompes, gainage, charges...). Durée totale récups comprises. Marche tranquille, étirements, mobilité, travail normal du chantier = 0. Si la durée n'est pas dite, estime-la de façon prudente.
+Ce que j'ai fait : « ${txt} »
+Réponds UNIQUEMENT en JSON : {"summary": "résumé court (max 60 caractères)", "cardioMin": nombre, "forceMin": nombre}`;
+      try {
+        let v;
+        if (typeof sampleApi.json === "function") v = await sampleApi.json(prompt, { modelTier: "quick", cache: false });
+        else { const r = await sampleApi(prompt, { cache: false }); const m = (r.text || "").match(/\{[\s\S]*\}/); v = m ? JSON.parse(m[0]) : null; }
+        if (!v || typeof v !== "object") throw { code: "bad" };
+        pendingManual = { summary: cleanTxt(v.summary, 60) || cleanTxt(txt, 60), cardioMin: clampNum(v.cardioMin, 0, 180, 0), forceMin: clampNum(v.forceMin, 0, 180, 0) };
+        $("manualOutTxt").textContent = `Claude a compris : ${pendingManual.summary}\nCardio ${pendingManual.cardioMin} min • Force ${pendingManual.forceMin} min`;
+        $("manualOkBtn").classList.remove("hidden");
+      } catch (e) {
+        $("manualOutTxt").textContent = e && e.code === "rate_limited" ? "Trop de demandes : réessaie dans un moment." : "Claude n'a pas compris. Reformule (ex : « 15 min d'escalier + 3 séries de 20 squats »).";
+      } finally { btn.disabled = false; }
+    }
+    function confirmManual() { if (pendingManual) addManual(pendingManual); pendingManual = null; $("manualOut").classList.add("hidden"); }
+    function addManual(m) {
+      const iso = realTodayISO();
+      addSession({ id: String(Date.now()), date: iso, type: "manual", title: `${m.summary} (ajout manuel)`, ts: Date.now(), dayType: getDayPlan(iso).type, cardioSec: m.cardioMin * 60, forceSec: m.forceMin * 60 });
+      $("manualInput").value = "";
+      renderAll();
+      showToast(`+${m.cardioMin + m.forceMin} min comptées dans ta journée`, "✓");
     }
 
     // ---------- Coach Claude (via ton compte Claude, avec ton accord au 1er appel)
@@ -3783,7 +4250,7 @@
         sampleApi = await window.claude.use("sample");
       } catch (e) { sampleApi = null; }
       $("coachCard").classList.toggle("hidden", !sampleApi);
-      renderSnackPanel();
+      renderStackCard();
     }
 
     function coachContext() {
@@ -3795,14 +4262,14 @@
       const past = [...Array(7)].map((_, i) => addDaysISO(iso, -(i + 1))).filter(x => DAY_PLAN[x]).reverse().map(x => {
         const b = getBasePlan(x);
         const titles = sessionsOn(x).map(s => s.title).join(" | ") || "aucune séance";
-        return `${x} : prévu ${DAY_TYPES[b.type].label}, effort ${Math.round(doseOn(x) / 60)}/${Math.round(dayTarget(x) / 60)} min${state.readiness[x] === "tired" ? ", jambes lourdes signalées" : ""} — ${titles}`;
+        return `${x} : prévu ${DAY_TYPES[b.type].label}, exercice fait ${Math.round(doneTotal(x) / 60)}/${Math.round(dayTargets(x).total / 60)} min${state.readiness[x] === "tired" ? ", jambes lourdes signalées" : ""} — ${titles}`;
       });
       const next = [...Array(6)].map((_, i) => addDaysISO(iso, i + 1)).filter(x => DAY_PLAN[x]).map(line);
       return [
         `Objectif : semaine de ski du 20 au 26 décembre 2026 (être au top), puis journée de ski le 14 janvier 2027. Programme du 7 déc 2026 au 14 jan 2027.`,
         `Athlète : travaille sur chantier (rénovation, pas d'échelle), 2 enfants. Réveil ${sc.wake}, part ${sc.leave}, chantier ${sc.workStart}-${sc.workEnd}, dispo le soir à ${sc.eveningFree}, coucher ${sc.bed}. Matériel : escalier sur le chantier ; chaise et canapé à la maison ; petites haltères possibles ; accès à une salle de sport (45 min max).`,
         `Test physique : ${state.profile ? `${cal.levelName}, chaise ${state.profile.wallSitSec}s, ${state.profile.skaterReps} skaters, effort ${cal.workSec}s / récup ${cal.restSec}s${cal.kneeAlert ? ", genou qui rentre ou tremble : priorité contrôle genou" : ""}` : "pas encore fait"}.`,
-        `Aujourd'hui ${iso} (${formatShortDayMonth(iso)}), il est ${fmtMin(nowMin())} : phase « ${d.phase.title} », ${DAY_TYPES[d.type].label} ${d.load}%${d.adaptNote ? ` (adaptation : ${d.adaptNote})` : ""}${state.readiness[iso] === "tired" ? ", jambes lourdes signalées" : ""}. Dose d'effort faite ${Math.round(doseOn(iso) / 60)}/${Math.round(dayTarget(iso) / 60)} min. Séances du jour : ${sessionsOn(iso).map(s => s.title).join(" | ") || "aucune"}.`,
+        `Aujourd'hui ${iso} (${formatShortDayMonth(iso)}), il est ${fmtMin(nowMin())} : phase « ${d.phase.title} », ${DAY_TYPES[d.type].label} ${d.load}%${d.adaptNote ? ` (adaptation : ${d.adaptNote})` : ""}${state.readiness[iso] === "tired" ? ", jambes lourdes signalées" : ""}. Objectif du jour ${Math.round(dayTargets(iso).total / 60)} min d'exercice (cardio ${Math.round(dayTargets(iso).cardio / 60)}, force ${Math.round(dayTargets(iso).force / 60)}), fait : cardio ${Math.round(doneOn(iso).cardio / 60)}, force ${Math.round(doneOn(iso).force / 60)}. Cuisses aujourd'hui : ${LEGS[(state.checkin[iso] || {}).legs] || "non renseigné"}. Séances du jour : ${sessionsOn(iso).map(s => s.title).join(" | ") || "aucune"}.`,
         `7 derniers jours :\n${past.join("\n") || "rien"}`,
         `Prochains jours prévus :\n${next.join("\n")}`,
         `Règles du plan : jamais 2 séances intenses rattrapées le même jour, rien de fatigant la veille du départ au ski ni pendant l'affûtage (16-19 déc et 11-13 jan), rattrapage seulement si le lendemain est léger, le genou passe avant tout.`
@@ -3827,7 +4294,7 @@
         out.textContent = res.text || "Pas de réponse.";
       } catch (e) {
         out.textContent = e && e.code === "rate_limited" ? "Trop de demandes d'un coup : réessaie dans un moment." : e && e.code === "not_granted" ? "Accès à Claude refusé : rien n'est envoyé." : "Le coach n'a pas pu répondre. Réessaie plus tard.";
-        if (e && e.code === "not_granted") { sampleApi = null; $("coachCard").classList.add("hidden"); renderSnackPanel(); }
+        if (e && e.code === "not_granted") { sampleApi = null; $("coachCard").classList.add("hidden"); renderStackCard(); }
       } finally { btn.disabled = false; }
     }
 
@@ -3840,7 +4307,7 @@
         duration: clampNum(x.duration, 5, 300, 30), type: oneOf(x.type, CUSTOM_TYPES, "work")
       } : null).filter(x => x && x.name);
       if (steps.length < 2 || totalWorkoutSeconds({ steps }) > 20 * 60) return null;
-      return { id: "snack_claude", title: cleanTxt(c.title, 80) || "Snack du coach Claude", subtitle: cleanTxt(c.subtitle, 200), steps };
+      return { id: "snack_claude", title: cleanTxt(c.title, 80) || "Stack du coach Claude", subtitle: cleanTxt(c.subtitle, 200), steps };
     }
 
     async function claudeSnack(btn) {
@@ -3852,7 +4319,8 @@
       box.querySelector("button").classList.add("hidden");
       btn.disabled = true;
       const visuals = Object.values(EXERCISE_VISUALS).map(v => `${v.id} = ${v.title}`).join("\n");
-      const prompt = `Tu es mon préparateur physique ski. Crée UN snack d'entraînement de ${sp.min} minutes (total des durées entre ${sp.min * 60 - 60} et ${sp.min * 60} secondes) à faire maintenant ${sp.loc === "chantier" ? "sur le chantier (escalier, murs, sol de chantier, pas de matériel)" : "à la maison (chaise, canapé, murs)"}${sp.db ? ", avec des petites haltères" : ", sans haltères"}.
+      const fa = freeStackAlloc(realTodayISO(), sp.min);
+      const prompt = `Tu es mon préparateur physique ski. Crée UN stack (mini-séance) d'entraînement de ${sp.min} minutes, avec environ ${Math.round(fa.cardio / 60)} min de cardio et ${Math.round(fa.force / 60)} min de force (ce qui me manque aujourd'hui), pas de cardio intense après 20h, (total des durées entre ${sp.min * 60 - 60} et ${sp.min * 60} secondes) à faire maintenant ${currentLoc(realTodayISO()) === "chantier" ? "sur le chantier (escalier, murs, sol de chantier, pas de matériel)" : "à la maison (chaise, canapé, murs)"}${sp.db ? ", avec des petites haltères" : ", sans haltères"}.
 Adapte l'intensité à ma journée (type de jour, dose déjà faite, jours suivants) et varie par rapport aux séances déjà faites aujourd'hui. Commence par 1 min de mise en route, finis par 30 s de respiration. Respecte mon temps d'effort/récup calibré.
 
 Mon contexte :
@@ -3884,14 +4352,15 @@ type : flow = mobilité, work = effort musculaire, pulse = effort cardio, rest =
     function launchClaudeSnack() {
       if (!lastClaudeSnack) return;
       if (state.selectedDate !== realTodayISO()) { state.selectedDate = realTodayISO(); renderAll(); }
-      openWorkoutPlayer("snack", null, { custom: lastClaudeSnack });
+      openWorkoutPlayer("stack", null, { custom: lastClaudeSnack });
     }
 
     function renderAll() {
       renderHeader();
       renderTodayView();
-      renderTimeline();
-      renderSnackPanel();
+      renderGauges();
+      renderDay();
+      renderStackCard();
       renderScheduleCard();
       renderTestView();
       renderVisualLibraryView();
