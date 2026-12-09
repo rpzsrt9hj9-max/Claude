@@ -184,6 +184,15 @@
         </div>
       </div>
 
+      <div id="retestCard" class="hidden bg-gradient-to-br from-indigo-500/25 via-alpine-card to-alpine-card border-2 border-indigo-400 rounded-3xl p-4 space-y-3 shadow-xl">
+        <div>
+          <span class="text-[10px] font-black uppercase tracking-widest text-indigo-300">RE-TEST DU JOUR</span>
+          <h3 class="text-sm font-black text-white mt-0.5">Mesure tes progrès avant le pic « Piste Noire »</h3>
+          <p id="retestDetail" class="text-[11px] text-slate-300 mt-1 leading-snug"></p>
+        </div>
+        <button onclick="switchTab('test')" class="w-full py-3 rounded-2xl bg-indigo-400 text-slate-950 font-black text-xs">🎯 REFAIRE LE TEST (5 MIN)</button>
+      </div>
+
       <div id="testCalloutCard" class="bg-gradient-to-br from-alpine-orange/25 via-alpine-card to-alpine-card border-2 border-alpine-orange rounded-3xl p-4 shadow-xl">
         <div class="flex items-center gap-3">
           <div id="calloutMiniSvg" class="w-20 h-20 rounded-2xl bg-alpine-bg border border-alpine-orange/40 shrink-0 overflow-hidden flex items-center justify-center"></div>
@@ -218,7 +227,7 @@
           <span class="w-9 h-9 rounded-xl bg-alpine-cyan/15 border border-alpine-cyan/40 flex items-center justify-center text-base shrink-0">👁️</span>
           <div>
             <span class="block text-xs font-black text-white">Pas sûr d'un nom d'exercice ?</span>
-            <span class="block text-[11px] text-slate-400">Ouvrir la Bibliothèque Visuelle Animée (16 mouvements expliqués en clair)</span>
+            <span class="block text-[11px] text-slate-400">Ouvrir la Bibliothèque Visuelle Animée (17 mouvements expliqués en clair)</span>
           </div>
         </div>
         <span class="text-alpine-cyan font-black text-sm shrink-0">→</span>
@@ -236,6 +245,7 @@
           <span id="activeLoadPill" class="px-2.5 py-1 rounded-xl text-xs font-black bg-alpine-cyan/15 text-alpine-cyan border border-alpine-cyan/30 shrink-0">Charge 65%</span>
         </div>
         <p id="activePhaseDesc" class="text-xs text-slate-300 leading-relaxed"></p>
+        <p id="activeDayNote" class="text-xs font-bold leading-relaxed rounded-xl px-3 py-2 border"></p>
         <div class="grid grid-cols-3 gap-2 pt-1">
           <div class="bg-alpine-bg/80 border border-alpine-border/70 rounded-xl p-2"><span class="block text-[10px] font-bold text-slate-400 uppercase">Caisse Cardio</span><span id="focusCardioTxt" class="text-xs font-extrabold text-white">Modérée</span></div>
           <div class="bg-alpine-bg/80 border border-alpine-border/70 rounded-xl p-2"><span class="block text-[10px] font-bold text-slate-400 uppercase">Cuisses</span><span id="focusLegsTxt" class="text-xs font-extrabold text-white">Isométrie</span></div>
@@ -259,6 +269,7 @@
           <button onclick="openWorkoutPreviewModal('ski_daily')" class="px-3.5 py-3.5 rounded-2xl bg-alpine-bg border border-alpine-cyan/40 text-alpine-cyan font-extrabold text-xs hover:bg-alpine-cyan/10 transition shrink-0">👁️ Voir les mouvements</button>
           <button onclick="openWorkoutPlayer('ski_daily')" class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-alpine-cyan to-cyan-300 hover:brightness-110 active:scale-[0.99] text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-alpine-cyan/20 transition">▶ LANCER LE BLOC SKI</button>
         </div>
+        <button id="tiredToggleBtn" onclick="toggleTired()" class="hidden w-full text-left px-3 py-2.5 rounded-2xl border text-xs font-bold transition"></button>
       </div>
 
       <div class="bg-alpine-card border border-alpine-border rounded-3xl p-4 shadow-lg space-y-3">
@@ -266,6 +277,7 @@
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">MATIN AVANT CHANTIER</span>
             <h3 class="text-sm font-black text-white mt-0.5">Réveil articulaire & lymphatique (sans fatigue)</h3>
+            <p id="morningHint" class="text-[11px] font-bold text-amber-300 mt-1 leading-snug"></p>
           </div>
           <button onclick="openWorkoutPreviewModal('morning')" class="text-[11px] font-extrabold text-alpine-cyan bg-alpine-bg border border-alpine-border px-2.5 py-1.5 rounded-xl shrink-0">👁️ Démos</button>
         </div>
@@ -328,6 +340,7 @@
           </div>
           <button onclick="switchTab('plan')" class="px-3 py-2 rounded-xl bg-alpine-bg border border-alpine-border text-xs font-bold text-alpine-cyan hover:border-alpine-cyan transition shrink-0">Courbe 39j →</button>
         </div>
+        <p id="adherenceLine" class="text-[11px] font-bold text-slate-300"></p>
         <div id="recentSessionsList" class="space-y-1.5"></div>
       </div>
     </section>
@@ -499,9 +512,11 @@
         </div>
         <div class="flex flex-wrap items-center gap-3 text-[10px] font-bold text-slate-400">
           <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-cyan inline-block"></i>Montée en charge</span>
-          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-emerald inline-block"></i>Affûtage (-40%)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-emerald inline-block"></i>Récup / Affûtage</span>
           <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-orange inline-block"></i>Jours Ski (19/12 & 14/01)</span>
-          <span class="inline-flex items-center gap-1"><span class="text-alpine-emerald">✓</span>Séance faite</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-slate-600 inline-block"></i>Repos</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-indigo-400 inline-block"></i>Re-test</span>
+          <span class="inline-flex items-center gap-1"><span class="text-alpine-emerald">✓</span>Bloc ski fait</span>
         </div>
         <div id="loadChartScroll" class="overflow-x-auto no-scrollbar pt-4 pb-2">
           <div id="loadChartBars" class="flex items-end gap-1.5 min-w-max h-36 px-1"></div>
@@ -1024,6 +1039,30 @@
             </g>
           </svg>`
       },
+      glute_bridge: {
+        id: "glute_bridge", category: "ski",
+        title: "Pont fessier sur 1 jambe (Ischios & Fessiers)",
+        zone: "Ischio-jambiers & Fessiers (protecteurs des croisés)",
+        how: "Allongé sur le dos, un pied à plat près des fesses, l'autre jambe tendue vers le plafond. Pousse dans le talon au sol pour monter le bassin jusqu'à aligner épaules, hanches et genou, tiens 1 seconde, puis redescends en 3 secondes. Change de jambe à mi-temps.",
+        why: "Les ischios et les fessiers retiennent le tibia vers l'arrière : ce sont eux qui protègent directement le ligament croisé antérieur quand tu te retrouves en arrière sur les skis ou à la réception d'une bosse.",
+        avoid: "Ne cambre pas le bas du dos en haut : serre les fesses et garde les côtes basses. Si l'arrière de la cuisse crampe, rapproche le pied des fesses.",
+        safetyShort: "✓ Pousse dans le talon • Monte, tiens 1s, redescends en 3s",
+        svg: () => {
+          const a = (attr, vals) => `<animate attributeName="${attr}" values="${vals}" keyTimes="0;0.3;0.45;1" dur="3.2s" repeatCount="indefinite"/>`;
+          return `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="15" y1="154" x2="165" y2="154" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 70 104 L 70 84 M 66 89 L 70 83 L 74 89" fill="none" stroke="#00E5FF" stroke-width="2.3" stroke-linecap="round"/>
+            <circle cx="28" cy="142" r="10.5" fill="#E2E8F0"/>
+            <line x1="40" y1="146" x2="96" y2="146" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round">${a("y2", "146;114;114;146")}</line>
+            <line x1="96" y1="146" x2="150" y2="90" stroke="#00E5FF" stroke-width="7" stroke-linecap="round">${a("y1", "146;114;114;146")}${a("y2", "90;62;62;90")}</line>
+            <circle cx="96" cy="146" r="7" fill="#FF6B2C" class="anim-glow">${a("cy", "146;114;114;146")}</circle>
+            <line x1="96" y1="146" x2="124" y2="110" stroke="#FF6B2C" stroke-width="9" stroke-linecap="round">${a("y1", "146;114;114;146")}</line>
+            <line x1="124" y1="110" x2="128" y2="149" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+            <line x1="126" y1="151" x2="144" y2="151" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+          </svg>`;
+        }
+      },
       cat_cow: {
         id: "cat_cow", category: "soir",
         title: "Chat-Vache (Dos rond / Dos creux à 4 pattes)",
@@ -1154,7 +1193,7 @@
         cardio: "Modérée (Aérobie)", legs: "Isométrie & Tempo", knees: "Blindage Axe Vert ++", workoutType: "activation" },
       { id: "p2", start: "2026-12-12", end: "2026-12-15", load: 85, shortName: "Bloc Choc 1B • Caisse",
         title: "12 → 15 Déc — Bloc Choc Court Caisse & Cuisses",
-        desc: "Pic d'intensité avant le 19 décembre : pré-fatigue en chaise 90° + Skaters et fentes freinées pour encaisser ta 1re sortie.",
+        desc: "Pic d'intensité avant le 19 décembre : 3 tours squats tempo + chaise 90° + Skaters + Pop Squats, avec un jour de récup au milieu pour encaisser.",
         cardio: "Haute (HIIT Skaters)", legs: "Chaise + Fentes", knees: "Amorti contrôlé", workoutType: "shock1" },
       { id: "p3", start: "2026-12-16", end: "2026-12-18", load: 40, shortName: "Affûtage #1 (-40%)",
         title: "16 → 18 Déc — Affûtage #1 (Fraîcheur 100% pour le 19 Déc)",
@@ -1170,11 +1209,11 @@
         cardio: "Récup active", legs: "Drainage doux", knees: "Relâchement", workoutType: "regen" },
       { id: "p5a", start: "2026-12-23", end: "2026-12-31", load: 80, shortName: "Force Excentrique",
         title: "23 → 31 Déc — Force Excentrique Cuisses & Foncier",
-        desc: "Construction des grosses cuisses pour le 14 janvier : descentes freinées 3s, fentes arrière et appuis latéraux soutenus.",
+        desc: "Construction des cuisses pour le 14 janvier : descentes freinées 3s, fentes arrière et chaise. Deux jours durs puis un jour de récup ; Noël est un jour de repos complet.",
         cardio: "Foncier 80%", legs: "Freinage excentrique", knees: "Stabilité 1 jambe", workoutType: "eccentric" },
       { id: "p6", start: "2027-01-01", end: "2027-01-10", load: 100, shortName: "Pic « Piste Noire »",
         title: "1 → 10 Jan — Pic Puissance « Piste Noire » Cardio & Plio",
-        desc: "Charge maximale (100%) : enchaînements Chaise 90° + Pop Squats amortis silencieux + Skaters haute cadence.",
+        desc: "Charge maximale en « descentes simulées » de 2 à 3 min (chaise + Skaters + Pop Squats sans pause) suivies d'un temps de télésiège. Re-test le 2 janvier, deux jours durs puis récup.",
         cardio: "Pic HIIT Piste Noire", legs: "Combo Chaise + Sauts", knees: "Réception de velours", workoutType: "black_slope" },
       { id: "p7", start: "2027-01-11", end: "2027-01-13", load: 40, shortName: "Affûtage #2 (-40%)",
         title: "11 → 13 Jan — Affûtage #2 (Jambes de feu sans fatigue)",
@@ -1185,6 +1224,33 @@
         desc: "Deuxième échéance ski atteinte à 100% de tes moyens ! Échauffement Flash 4 min en bas des pistes et profite.",
         cardio: "Pleine caisse !", legs: "Puissance max", knees: "Solides & stables", workoutType: "peak_day" }
     ];
+
+    // Plan jour par jour : alternance dur / modéré / récup + repos (Noël, 1er janvier) + re-test le 2 janvier.
+    // Deux jours durs d'affilée au maximum, jamais deux veilles de ski chargées.
+    const DAY_PLAN = {
+      "2026-12-07": ["medium", 60], "2026-12-08": ["hard", 70], "2026-12-09": ["recovery", 35], "2026-12-10": ["hard", 75], "2026-12-11": ["medium", 65],
+      "2026-12-12": ["hard", 85], "2026-12-13": ["hard", 90], "2026-12-14": ["recovery", 40], "2026-12-15": ["hard", 90],
+      "2026-12-16": ["taper", 50], "2026-12-17": ["taper", 40], "2026-12-18": ["mobility", 20],
+      "2026-12-19": ["peak", 100],
+      "2026-12-20": ["recovery", 25], "2026-12-21": ["recovery", 35], "2026-12-22": ["medium", 55],
+      "2026-12-23": ["hard", 75], "2026-12-24": ["medium", 55], "2026-12-25": ["rest", 0], "2026-12-26": ["hard", 80], "2026-12-27": ["hard", 85],
+      "2026-12-28": ["recovery", 35], "2026-12-29": ["hard", 85], "2026-12-30": ["medium", 70], "2026-12-31": ["recovery", 30],
+      "2027-01-01": ["rest", 0], "2027-01-02": ["test", 50], "2027-01-03": ["hard", 90], "2027-01-04": ["hard", 95], "2027-01-05": ["recovery", 40],
+      "2027-01-06": ["hard", 95], "2027-01-07": ["hard", 100], "2027-01-08": ["recovery", 40], "2027-01-09": ["hard", 100], "2027-01-10": ["medium", 75],
+      "2027-01-11": ["taper", 55], "2027-01-12": ["taper", 40], "2027-01-13": ["mobility", 20],
+      "2027-01-14": ["peak", 100]
+    };
+
+    const DAY_TYPES = {
+      hard:     { label: "Jour intense",   bar: "bg-cyan-300",            note: "Jour intense : c'est le jour où tu progresses. Donne tout sur le bloc ski, et prends le matin sans sauts." },
+      medium:   { label: "Jour modéré",    bar: "bg-alpine-cyan/70",      note: "Jour modéré : bloc ski sans sauts, on soigne la technique et l'axe du genou." },
+      recovery: { label: "Récup active",   bar: "bg-alpine-emerald",      note: "Récup active : on fait circuler le sang, zéro saut, zéro brûlure. C'est ce qui te permet d'encaisser les jours durs." },
+      rest:     { label: "Repos complet",  bar: "bg-slate-600",           note: "Repos complet : tes muscles se renforcent pendant la récupération. Au plus 5 min de mobilité, et la décompression du soir si le dos tire." },
+      taper:    { label: "Affûtage",       bar: "bg-alpine-emerald",      note: "Affûtage : volume réduit, quelques rappels vifs. Tu dois finir la séance avec l'envie d'en faire plus." },
+      mobility: { label: "Veille de ski",  bar: "bg-alpine-emerald/60",   note: "Veille de ski : mobilité seulement, prépare ton sac et couche-toi tôt." },
+      test:     { label: "Re-test",        bar: "bg-indigo-400",          note: "Re-test : refais le test initial pour mesurer tes progrès et recalibrer les séances du pic « Piste Noire »." },
+      peak:     { label: "Jour de ski",    bar: "bg-alpine-orange",       note: "Jour de ski : Flash Bas des Pistes avant la première benne, décompression le soir." }
+    };
 
     // =======================================================================
     // 3. ÉTAT + PERSISTANCE (cache local + compte Claude via db)
@@ -1222,7 +1288,7 @@
       return {
         soundOn: true, morningVariant: "lymphatic", morningExpress: false,
         selectedDate: getSystemClampedDate(), profile: null, testHistory: [], completedSessions: [],
-        testDraft: freshDraft(), updatedAt: 0, resetAt: 0
+        testDraft: freshDraft(), readiness: {}, updatedAt: 0, resetAt: 0
       };
     }
 
@@ -1267,6 +1333,10 @@
         .map(sanitizeSession).filter(x => x && !seen.has(x.id) && seen.add(x.id))
         .sort((a, b) => a.ts - b.ts);
       s.testDraft = sanitizeDraft(raw.testDraft);
+      s.readiness = {};
+      if (raw.readiness && typeof raw.readiness === "object") {
+        Object.keys(raw.readiness).forEach(k => { if (DAY_PLAN[k] && raw.readiness[k] === "tired") s.readiness[k] = "tired"; });
+      }
       s.updatedAt = clampNum(raw.updatedAt, 0, 9e15, 0);
       s.resetAt = clampNum(raw.resetAt, 0, 9e15, 0);
       return s;
@@ -1297,7 +1367,7 @@
       return JSON.parse(JSON.stringify({
         v: 2, updatedAt: state.updatedAt, resetAt: state.resetAt,
         soundOn: state.soundOn, morningVariant: state.morningVariant, morningExpress: state.morningExpress,
-        profile: state.profile, testHistory: state.testHistory.slice(0, 30), testDraft: state.testDraft
+        profile: state.profile, testHistory: state.testHistory.slice(0, 30), testDraft: state.testDraft, readiness: state.readiness
       }));
     }
 
@@ -1309,6 +1379,7 @@
       state.profile = n.profile;
       state.testHistory = n.testHistory;
       state.testDraft = n.testDraft;
+      state.readiness = n.readiness;
       state.updatedAt = n.updatedAt;
       if (n.resetAt > state.resetAt) {
         state.resetAt = n.resetAt;
@@ -1562,13 +1633,40 @@
       return PHASES_CONFIG[0];
     }
 
+    // Programme du jour : type prévu, charge, version allégée si jambes lourdes, rang de progression
+    function getDayPlan(iso) {
+      const phase = getPhaseForDate(iso);
+      const [plannedType, plannedLoad] = DAY_PLAN[iso] || ["medium", phase.load];
+      const tired = state.readiness[iso] === "tired" && (plannedType === "hard" || plannedType === "medium");
+      let hardIndex = 0;
+      for (const d in DAY_PLAN) if (d >= phase.start && d < iso && DAY_PLAN[d][0] === "hard") hardIndex++;
+      return {
+        iso, phase, plannedType, plannedLoad, hardIndex, adjusted: tired,
+        type: tired ? "recovery" : plannedType,
+        load: tired ? Math.round(plannedLoad * 0.45) : plannedLoad
+      };
+    }
+
+    function phaseAvgLoad(p) {
+      const loads = Object.keys(DAY_PLAN).filter(d => d >= p.start && d <= p.end && DAY_PLAN[d][0] !== "rest").map(d => DAY_PLAN[d][1]);
+      return loads.length ? Math.round(loads.reduce((x, y) => x + y, 0) / loads.length) : p.load;
+    }
+
+    function loadTone(day) {
+      if (day.type === "peak") return "bg-alpine-orange/20 text-alpine-orange border-alpine-orange/50";
+      if (day.type === "rest") return "bg-slate-700/40 text-slate-300 border-slate-500/50";
+      if (day.type === "test") return "bg-indigo-500/20 text-indigo-300 border-indigo-400/50";
+      if (day.load <= 55) return "bg-alpine-emerald/20 text-alpine-emerald border-alpine-emerald/50";
+      return "bg-alpine-cyan/15 text-alpine-cyan border-alpine-cyan/40";
+    }
+
     function getAll39Days() {
       const days = [];
       const cur = parseISODate(PROGRAM_START);
       const end = parseISODate(PEAK_2_DATE);
       while (cur <= end) {
         const iso = toISODate(cur);
-        days.push({ iso, phase: getPhaseForDate(iso) });
+        days.push(getDayPlan(iso));
         cur.setDate(cur.getDate() + 1);
       }
       return days;
@@ -1693,74 +1791,176 @@
       };
     }
 
-    function buildDailySkiBlock(isoDate) {
-      const phase = getPhaseForDate(isoDate);
-      const cal = getCalibratedParams();
-      const w = cal.workSec;
-      const r = cal.restSec;
+    function buildMobilityOnly(day) {
+      const isRest = day.type === "rest";
+      return {
+        id: "ski_daily_mobility",
+        title: isRest ? "Repos • Mobilité facultative (5 min)" : "Veille de ski • Mobilité seule (5 min)",
+        subtitle: isRest
+          ? "Jour sans entraînement. Si tu as envie de bouger, juste ce déverrouillage doux : rien qui fatigue."
+          : "Aucune fatigue la veille du ski : on déverrouille chevilles et hanches, c'est tout.",
+        steps: [
+          { block: "Mobilité douce", visualId: "breath_shrug", name: "Respiration & relâchement des épaules", duration: 45, type: "calm" },
+          { block: "Mobilité douce", visualId: "calf_pump", name: "Pompe mollets & grands cercles de bras", duration: 60, type: "flow" },
+          { block: "Mobilité douce", visualId: "ankle_flex", name: "Flexions chevilles angle chaussure (G/D)", duration: 60, type: "flow", bilateral: true },
+          { block: "Mobilité douce", visualId: "hip_open", name: "Ouverture de hanche debout (G/D)", duration: 60, type: "flow", bilateral: true },
+          { block: "Mobilité douce", visualId: "torso_twist", name: "Rotations souples du buste", duration: 45, type: "flow" },
+          { block: "Retour au calme", visualId: "breath_shrug", name: "Respiration lente (souffle 2x plus long)", duration: 45, type: "calm" }
+        ]
+      };
+    }
 
-      if (phase.workoutType === "peak_day") return buildSlopesFlash();
-
-      if (phase.workoutType === "taper" || phase.workoutType === "regen") {
-        const isTaper = phase.workoutType === "taper";
+    function buildLightBlock(day) {
+      if (day.type === "test") {
         return {
-          id: "ski_daily_taper",
-          title: isTaper ? "Affûtage Ski (-40%) • Fraîcheur & Tonicité" : "Régénération Post-Ski & Drainage",
-          subtitle: isTaper
-            ? "Séance légère exprès avant le ski : déverrouille les chevilles et garde le peps sans aucune courbature."
-            : "Relance la circulation dans les cuisses et détends le dos après la sortie du 19 décembre.",
+          id: "ski_daily_test", title: "Échauffement avant Re-test (5 min)",
+          subtitle: "Chauffe chevilles, hanches et genoux, puis va dans l'onglet Test Initial pour refaire ton bilan.",
           steps: [
-            { block: "Mise en route", visualId: "calf_pump", name: "Pompe mollets & grands cercles de bras", duration: 60, type: "flow" },
-            { block: "Mise en route", visualId: "ankle_flex", name: "Flexions chevilles angle chaussure (G/D)", duration: 60, type: "flow", bilateral: true },
-            { block: "Mise en route", visualId: "hip_open", name: "Ouverture de hanche debout (G/D)", duration: 60, type: "flow", bilateral: true },
-            { block: "Rappel Nerveux", visualId: "step_down", name: "Blindage Genou sur 1 jambe (G/D)", duration: 50, type: "work", bilateral: true },
-            { block: "Rappel Nerveux", visualId: "skaters", name: "Récup complète", duration: 25, type: "rest" },
-            { block: "Rappel Nerveux", visualId: isTaper ? "skaters" : "lateral_lunge", name: isTaper ? "Pas de patineur vifs & courts" : "Fentes latérales fluides sans saut", duration: 25, type: "pulse" },
-            { block: "Rappel Nerveux", visualId: "wall_sit", name: "Récup complète", duration: 30, type: "rest" },
-            { block: "Rappel Nerveux", visualId: "wall_sit", name: "Chaise 90° courte d'activation", duration: 30, type: "work" },
-            { block: "Retour au calme", visualId: "breath_shrug", name: "Respiration calme & jambes légères", duration: 60, type: "calm" }
+            { block: "Échauffement re-test", visualId: "calf_pump", name: "Pompe mollets & grands cercles de bras", duration: 60, type: "flow" },
+            { block: "Échauffement re-test", visualId: "ankle_flex", name: "Flexions chevilles angle chaussure (G/D)", duration: 60, type: "flow", bilateral: true },
+            { block: "Échauffement re-test", visualId: "hip_open", name: "Ouverture de hanche debout (G/D)", duration: 60, type: "flow", bilateral: true },
+            { block: "Échauffement re-test", visualId: "squat_tempo", name: "Squats souples d'amplitude", duration: 45, type: "flow" },
+            { block: "Échauffement re-test", visualId: "step_down", name: "Contrôle genou sur 1 jambe (G/D)", duration: 40, type: "work", bilateral: true },
+            { block: "Prêt pour le test", visualId: "wall_sit", name: "Souffle 1 min puis lance le test", duration: 60, type: "calm" }
           ]
         };
       }
+      if (day.type === "taper") {
+        const sharp = day.load >= 50;
+        const steps = [
+          { block: "Mise en route", visualId: "calf_pump", name: "Pompe mollets & grands cercles de bras", duration: 60, type: "flow" },
+          { block: "Mise en route", visualId: "ankle_flex", name: "Flexions chevilles angle chaussure (G/D)", duration: 60, type: "flow", bilateral: true },
+          { block: "Mise en route", visualId: "hip_open", name: "Ouverture de hanche debout (G/D)", duration: 60, type: "flow", bilateral: true },
+          { block: "Rappel genoux", visualId: "step_down", name: "Blindage Genou sur 1 jambe (G/D)", duration: 50, type: "work", bilateral: true },
+          { block: "Rappel genoux", visualId: "glute_bridge", name: "Pont fessier 1 jambe (G/D)", duration: 40, type: "work", bilateral: true },
+          { block: "Rappel nerveux", visualId: "skaters", name: "Relève-toi, récup complète", duration: 25, type: "rest" },
+          { block: "Rappel nerveux", visualId: "skaters", name: "Pas de patineur vifs & courts", duration: 20, type: "pulse" }
+        ];
+        if (sharp) steps.push(
+          { block: "Rappel nerveux", visualId: "skaters", name: "Récup complète", duration: 40, type: "rest" },
+          { block: "Rappel nerveux", visualId: "skaters", name: "Pas de patineur vifs & courts (2e)", duration: 20, type: "pulse" }
+        );
+        steps.push(
+          { block: "Rappel nerveux", visualId: "wall_sit", name: "Récup complète", duration: 30, type: "rest" },
+          { block: "Rappel nerveux", visualId: "wall_sit", name: "Chaise 90° courte d'activation", duration: 25, type: "work" },
+          { block: "Retour au calme", visualId: "breath_shrug", name: "Respiration calme & jambes légères", duration: 60, type: "calm" }
+        );
+        return {
+          id: "ski_daily_taper", title: "Affûtage (-40%) • Fraîcheur & Tonicité",
+          subtitle: sharp
+            ? "Volume réduit, deux rappels vifs pour garder le peps nerveux sans aucune courbature."
+            : "Encore plus léger : déverrouillage et un seul rappel court, rien de plus.",
+          steps
+        };
+      }
+      return {
+        id: "ski_daily_recovery",
+        title: day.adjusted ? "Version allégée • Récup active (jambes lourdes)" : "Récup active • Circulation & contrôle (sans saut)",
+        subtitle: "Zéro saut, zéro brûlure : on relance la circulation dans les cuisses et on entretient l'axe du genou et les ischios.",
+        steps: [
+          { block: "Circulation", visualId: "calf_pump", name: "Pompe mollets & grands cercles de bras", duration: 60, type: "flow" },
+          { block: "Circulation", visualId: "ankle_flex", name: "Flexions chevilles angle chaussure (G/D)", duration: 60, type: "flow", bilateral: true },
+          { block: "Circulation", visualId: "hip_open", name: "Ouverture de hanche debout (G/D)", duration: 60, type: "flow", bilateral: true },
+          { block: "Circulation", visualId: "lateral_lunge", name: "Fentes latérales souples sans forcer", duration: 60, type: "flow" },
+          { block: "Contrôle", visualId: "glute_bridge", name: "Pont fessier 1 jambe lent (G/D)", duration: 60, type: "work", bilateral: true },
+          { block: "Contrôle", visualId: "step_down", name: "Relève-toi doucement", duration: 15, type: "rest" },
+          { block: "Contrôle", visualId: "step_down", name: "Contrôle genou sur 1 jambe (G/D)", duration: 50, type: "work", bilateral: true },
+          { block: "Retour au calme", visualId: "breath_shrug", name: "Respiration lente & épaules relâchées", duration: 60, type: "calm" }
+        ]
+      };
+    }
 
-      const isHighPeak = phase.workoutType === "black_slope" || phase.workoutType === "shock1";
-      const rounds = phase.workoutType === "black_slope" ? 3 : 2;
+    // Bloc ski du jour : dépend du type de jour, de la phase, du test et de la progression dans la phase
+    function buildDailySkiBlock(isoDate) {
+      const day = getDayPlan(isoDate);
+      const phase = day.phase;
+      if (day.type === "peak") return buildSlopesFlash();
+      if (day.type === "rest" || day.type === "mobility") return buildMobilityOnly(day);
+      if (day.type === "recovery" || day.type === "taper" || day.type === "test") return buildLightBlock(day);
+
+      const cal = getCalibratedParams();
+      const r = cal.restSec;
+      const prog = day.type === "hard" ? Math.min(day.hardIndex, 3) * 5 : 0; // +5s par séance dure déjà faite dans la phase
+      const w = Math.min(60, cal.workSec + prog);
+      const wt = phase.workoutType;
+
       const steps = [
         { block: "Échauffement (3 min)", visualId: "calf_pump", name: "Pompe mollets & grands cercles de bras", duration: 60, type: "flow" },
         { block: "Échauffement (3 min)", visualId: "hip_open", name: "Ouverture / Rotation de hanche debout", duration: 60, type: "flow", bilateral: true },
         { block: "Échauffement (3 min)", visualId: "ankle_flex", name: "Flexions chevilles angle chaussure (G/D)", duration: 60, type: "flow", bilateral: true }
       ];
 
+      // Blindage genoux : contrôle 1 jambe (x2 si valgus / tremblement au test) + ischios/fessiers
       const kneeSets = cal.kneeAlert ? 2 : 1;
       for (let k = 1; k <= kneeSets; k++) {
+        const tag = `Blindage Genoux (${k}/${kneeSets})`;
         steps.push(
-          { block: `Blindage Genoux (${k}/${kneeSets})`, visualId: "step_down", name: "Descente freinée 1 jambe • Pied GAUCHE", duration: w, type: "work" },
-          { block: "Blindage Genoux", visualId: "step_down", name: "Change de pied", duration: 12, type: "rest" },
-          { block: `Blindage Genoux (${k}/${kneeSets})`, visualId: "step_down", name: "Descente freinée 1 jambe • Pied DROIT", duration: w, type: "work" },
-          { block: "Blindage Genoux", visualId: "reverse_lunge", name: "Souffle avant le circuit Cuisses & Caisse", duration: r, type: "rest" }
+          { block: tag, visualId: "step_down", name: "Descente freinée 1 jambe • Pied GAUCHE", duration: w, type: "work" },
+          { block: tag, visualId: "step_down", name: "Change de pied", duration: 12, type: "rest" },
+          { block: tag, visualId: "step_down", name: "Descente freinée 1 jambe • Pied DROIT", duration: w, type: "work" }
         );
+        if (k < kneeSets) steps.push({ block: tag, visualId: "step_down", name: "Souffle, 2e série", duration: r, type: "rest" });
       }
+      steps.push(
+        { block: "Ischios & Fessiers", visualId: "glute_bridge", name: "Allonge-toi pour le pont fessier", duration: 12, type: "rest" },
+        { block: "Ischios & Fessiers", visualId: "glute_bridge", name: "Pont fessier 1 jambe (G puis D)", duration: w * 2, type: "work", bilateral: true },
+        { block: "Ischios & Fessiers", visualId: "reverse_lunge", name: "Relève-toi, souffle avant le circuit", duration: r, type: "rest" }
+      );
 
-      for (let t = 1; t <= rounds; t++) {
-        const tag = `Circuit Cuisses & Caisse (${t}/${rounds})`;
-        steps.push(
-          { block: tag, visualId: isHighPeak ? "squat_tempo" : "reverse_lunge", name: isHighPeak ? "Squats tempo contrôlés (3s descente)" : "Fentes arrière freinées (Excentrique)", duration: w, type: "work" },
-          { block: tag, visualId: "wall_sit", name: "Place-toi vite dos au mur !", duration: 10, type: "rest" },
-          { block: tag, visualId: "wall_sit", name: "Chaise 90° contre le mur (Pré-fatigue)", duration: w + 10, type: "work" },
-          { block: tag, visualId: "skaters", name: "Décolle du mur -> Skaters tout de suite !", duration: 10, type: "rest" },
-          { block: tag, visualId: "skaters", name: "Pas de patineur (Skaters Caisse)", duration: w, type: "pulse" },
-          { block: tag, visualId: isHighPeak ? "pop_squats" : "lateral_lunge", name: "Récupération active", duration: r, type: "rest" },
-          { block: tag, visualId: isHighPeak ? "pop_squats" : "lateral_lunge", name: isHighPeak ? "Pop Squats (petits sauts amortis)" : "Fentes latérales (appui ski extérieur)", duration: w, type: "pulse" },
-          { block: tag, visualId: t < rounds ? "reverse_lunge" : "breath_shrug", name: "Récupération Télésiège (respiration nez)", duration: r + 15, type: "rest" }
-        );
+      let detail = "";
+      if (day.type === "medium") {
+        for (let t = 1; t <= 2; t++) {
+          const tag = `Circuit sans saut (${t}/2)`;
+          steps.push(
+            { block: tag, visualId: "reverse_lunge", name: "Fentes arrière freinées (3s descente)", duration: w, type: "work" },
+            { block: tag, visualId: "wall_sit", name: "Place-toi dos au mur", duration: 10, type: "rest" },
+            { block: tag, visualId: "wall_sit", name: "Chaise 90° contre le mur", duration: w, type: "work" },
+            { block: tag, visualId: "lateral_lunge", name: "Décolle du mur", duration: 10, type: "rest" },
+            { block: tag, visualId: "lateral_lunge", name: "Fentes latérales (appui ski extérieur)", duration: w, type: "pulse" },
+            { block: tag, visualId: t < 2 ? "reverse_lunge" : "breath_shrug", name: "Récupération Télésiège (respiration nez)", duration: r + 15, type: "rest" }
+          );
+        }
+        detail = "2 tours sans saut";
+      } else if (wt === "black_slope") {
+        const n = cal.kneeAlert ? 3 : 4;
+        const d = Math.max(25, Math.round(w * 0.75));
+        for (let t = 1; t <= n; t++) {
+          const tag = `Descente simulée (${t}/${n})`;
+          steps.push(
+            { block: tag, visualId: "wall_sit", name: "Chaise 90° (position de vitesse)", duration: d, type: "work" },
+            { block: tag, visualId: "skaters", name: "Enchaîne : Skaters !", duration: 5, type: "rest" },
+            { block: tag, visualId: "skaters", name: "Pas de patineur (virages)", duration: d, type: "pulse" },
+            { block: tag, visualId: "pop_squats", name: "Enchaîne : Pop Squats !", duration: 5, type: "rest" },
+            { block: tag, visualId: "pop_squats", name: "Pop Squats amortis (bosses)", duration: d, type: "pulse" },
+            { block: tag, visualId: t < n ? "wall_sit" : "breath_shrug", name: "Télésiège : récupère en respirant par le nez", duration: 60 + r, type: "rest" }
+          );
+        }
+        detail = `${n} descentes simulées de ${formatMMSS(d * 3 + 10)} sans pause`;
+      } else {
+        const rounds = wt === "activation" ? 2 : 3;
+        const menus = {
+          activation: [["reverse_lunge", "Fentes arrière freinées (3s descente)", "work", w], ["wall_sit", "Chaise 90° contre le mur", "work", w + 10], ["skaters", "Pas de patineur (Skaters)", "pulse", w], ["lateral_lunge", "Fentes latérales (appui ski extérieur)", "pulse", w]],
+          shock1: [["squat_tempo", "Squats tempo contrôlés (3s descente)", "work", w], ["wall_sit", "Chaise 90° contre le mur (pré-fatigue)", "work", w + 10], ["skaters", "Pas de patineur (Skaters)", "pulse", w], ["pop_squats", "Pop Squats (petits sauts amortis)", "pulse", w]],
+          eccentric: [["reverse_lunge", "Fentes arrière freinées (3s descente)", "work", w], ["squat_tempo", "Squats tempo (3s descente)", "work", w], ["wall_sit", "Chaise 90° contre le mur", "work", w + 10], ["skaters", "Pas de patineur (Skaters)", "pulse", w]]
+        };
+        const menu = menus[wt] || menus.activation;
+        for (let t = 1; t <= rounds; t++) {
+          const tag = `Circuit Cuisses & Caisse (${t}/${rounds})`;
+          menu.forEach(([vid, name, type, dur], i) => {
+            if (i > 0) steps.push({ block: tag, visualId: vid, name: "Transition rapide", duration: 10, type: "rest" });
+            steps.push({ block: tag, visualId: vid, name, duration: dur, type });
+          });
+          steps.push({ block: tag, visualId: t < rounds ? menu[0][0] : "breath_shrug", name: "Récupération Télésiège (respiration nez)", duration: r + 15, type: "rest" });
+        }
+        detail = `${rounds} tours`;
       }
 
       steps.push({ block: "Retour au calme", visualId: "breath_shrug", name: "Retour au calme & relâchement épaules", duration: 60, type: "calm" });
 
       return {
-        id: `ski_daily_${phase.id}`,
-        title: `${phase.shortName} • Caisse, Cuisses & Genoux`,
-        subtitle: `Calibré ${cal.levelName} (${w}s effort / ${r}s récup)${cal.kneeAlert ? " + Blindage Genoux x2" : ""}.`,
+        id: `ski_daily_${phase.id}_${day.type}`,
+        title: `${phase.shortName} • ${DAY_TYPES[day.type].label}`,
+        subtitle: `${cal.levelName} • ${w}s effort / ${r}s récup${prog ? ` (+${prog}s de progression)` : ""} • ${detail}${cal.kneeAlert ? " • Blindage genoux x2" : ""}.`,
         steps
       };
     }
@@ -2308,7 +2508,10 @@
       sfx.win();
       renderAll();
       switchTab("today");
-      showToast(`Calibré : ${levelName} • ${focus}`, "🎯");
+      const before = state.testHistory[1];
+      showToast(before
+        ? `Calibré : ${levelName} • Chaise ${wallSitSec - before.wallSitSec >= 0 ? "+" : ""}${wallSitSec - before.wallSitSec}s, Skaters ${skaterReps - before.skaterReps >= 0 ? "+" : ""}${skaterReps - before.skaterReps} depuis le dernier test`
+        : `Calibré : ${levelName} • ${focus}`, "🎯");
     }
 
     // =======================================================================
@@ -2425,8 +2628,30 @@
       let count = 0;
       const cur = parseISODate(getSystemClampedDate());
       if (!dates.has(toISODate(cur))) cur.setDate(cur.getDate() - 1);
-      while (dates.has(toISODate(cur))) { count++; cur.setDate(cur.getDate() - 1); }
+      while (toISODate(cur) >= PROGRAM_START) {
+        const iso = toISODate(cur);
+        if (dates.has(iso)) count++;
+        else if (!DAY_PLAN[iso] || DAY_PLAN[iso][0] !== "rest") break; // un repos prévu ne casse pas la série
+        cur.setDate(cur.getDate() - 1);
+      }
       return count;
+    }
+
+    // Blocs ski faits sur les jours prévus (hors repos) jusqu'à aujourd'hui
+    function calculateAdherence() {
+      const today = getSystemClampedDate();
+      const done = new Set(state.completedSessions.filter(s => s.type === "ski_daily").map(s => s.date));
+      const planned = Object.keys(DAY_PLAN).filter(d => d <= today && DAY_PLAN[d][0] !== "rest");
+      return { done: planned.filter(d => done.has(d)).length, total: planned.length };
+    }
+
+    function toggleTired() {
+      const iso = state.selectedDate;
+      if (state.readiness[iso] === "tired") delete state.readiness[iso];
+      else state.readiness[iso] = "tired";
+      saveState();
+      renderAll();
+      showToast(state.readiness[iso] ? "Version allégée : récup active à la place du bloc prévu" : "Bloc prévu rétabli", state.readiness[iso] ? "🛌" : "💪");
     }
 
     function renderHeader() {
@@ -2436,12 +2661,12 @@
       $("countdownPeak1").textContent = d1 > 0 ? `J-${d1}` : d1 === 0 ? "JOUR J !" : "FAIT ✓";
       $("countdownPeak2").textContent = d2 > 0 ? `J-${d2}` : d2 === 0 ? "JOUR J !" : "FAIT ✓";
 
-      const phase = getPhaseForDate(state.selectedDate);
-      $("headerPhaseShort").textContent = phase.shortName;
-      $("headerLoadValue").textContent = `${phase.load}%`;
+      const hday = getDayPlan(state.selectedDate);
+      $("headerPhaseShort").textContent = DAY_TYPES[hday.type].label;
+      $("headerLoadValue").textContent = `${hday.load}%`;
       const bar = $("headerLoadBar");
-      bar.style.width = `${phase.load}%`;
-      bar.className = `h-full rounded-full transition-all duration-300 ${phase.isPeak ? "bg-alpine-orange" : phase.load <= 45 ? "bg-alpine-emerald" : "bg-alpine-cyan"}`;
+      bar.style.width = `${hday.load}%`;
+      bar.className = `h-full rounded-full transition-all duration-300 ${hday.type === "peak" ? "bg-alpine-orange" : hday.load <= 55 ? "bg-alpine-emerald" : "bg-alpine-cyan"}`;
 
       const badge = $("headerProfileBadge");
       const dot = $("navTestDot");
@@ -2482,18 +2707,49 @@
       }
 
       const realToday = getSystemClampedDate();
-      const phase = getPhaseForDate(state.selectedDate);
+      const day = getDayPlan(state.selectedDate);
+      const phase = day.phase;
       $("activeDateLabel").textContent = formatFrenchDate(state.selectedDate);
       $("resetTodayBtn").classList.toggle("hidden", state.selectedDate === realToday);
       $("activePhaseTitle").textContent = phase.title;
       $("activePhaseDesc").textContent = phase.desc;
 
+      const tone = loadTone(day);
       const pill = $("activeLoadPill");
-      pill.textContent = phase.isPeak ? "JOUR DE SKI 100%" : `Charge ${phase.load}%`;
-      pill.className = `px-2.5 py-1 rounded-xl text-xs font-black shrink-0 border ${
-        phase.isPeak ? "bg-alpine-orange/20 text-alpine-orange border-alpine-orange/50"
-          : phase.load <= 45 ? "bg-alpine-emerald/20 text-alpine-emerald border-alpine-emerald/50"
-          : "bg-alpine-cyan/15 text-alpine-cyan border-alpine-cyan/40"}`;
+      pill.textContent = day.type === "peak" ? "JOUR DE SKI" : day.type === "rest" ? "REPOS" : `Charge ${day.load}%`;
+      pill.className = `px-2.5 py-1 rounded-xl text-xs font-black shrink-0 border ${tone}`;
+      const note = $("activeDayNote");
+      note.textContent = day.adjusted
+        ? "Version allégée activée (jambes lourdes) : récup active aujourd'hui, le plan reprend normalement demain."
+        : DAY_TYPES[day.type].note;
+      note.className = `text-xs font-bold leading-relaxed rounded-xl px-3 py-2 border ${tone}`;
+
+      // Bouton « jambes lourdes » : seulement les jours durs ou modérés
+      const tiredBtn = $("tiredToggleBtn");
+      const canAdjust = day.plannedType === "hard" || day.plannedType === "medium";
+      tiredBtn.classList.toggle("hidden", !canAdjust);
+      tiredBtn.textContent = day.adjusted
+        ? "↩ Je me sens mieux : remettre le bloc prévu"
+        : "🛌 Courbatures fortes, genou qui tire ou grosse journée de chantier ? Passer en version allégée";
+      tiredBtn.className = `${canAdjust ? "" : "hidden "}w-full text-left px-3 py-2.5 rounded-2xl border text-xs font-bold transition ${day.adjusted ? "border-alpine-emerald/50 text-alpine-emerald bg-alpine-emerald/10" : "border-alpine-border text-slate-300 bg-alpine-bg/60 hover:border-slate-500"}`;
+
+      // Rappel re-test
+      const retestDone = state.testHistory.some(h => h.date >= state.selectedDate);
+      $("retestCard").classList.toggle("hidden", !(day.plannedType === "test" && hasProfile && !retestDone));
+      if (hasProfile) $("retestDetail").textContent = `Ton dernier bilan : chaise ${state.profile.wallSitSec}s, ${state.profile.skaterReps} skaters. Le nouveau résultat recalibre tes temps d'effort pour les descentes simulées.`;
+
+      // Conseil matin selon la charge du jour
+      const mh = {
+        hard: "Jour intense : prends le Classique ou l'option Express (pas de sauts), garde tes jambes pour le bloc ski.",
+        medium: "Jour modéré : Classique conseillé, ou Lymphatique Ski+ si tu te sens frais.",
+        recovery: "Jour léger : Lymphatique Ski+ ou Classique, au choix.",
+        rest: "Jour de repos : l'option Express (4 min) suffit.",
+        taper: "Affûtage : option Express seulement.",
+        mobility: "Veille de ski : option Express seulement.",
+        test: "Jour de re-test : rien le matin, ou l'option Express.",
+        peak: "Jour de ski : le Flash Bas des Pistes remplace la séance du matin."
+      };
+      $("morningHint").textContent = mh[day.type] || "";
 
       $("focusCardioTxt").textContent = phase.cardio;
       $("focusLegsTxt").textContent = phase.legs;
@@ -2515,6 +2771,8 @@
 
       $("doneSessionsCount").textContent = state.completedSessions.length;
       $("streakDaysCount").textContent = calculateStreak();
+      const adh = calculateAdherence();
+      $("adherenceLine").textContent = `Plan suivi : ${adh.done} bloc(s) ski sur ${adh.total} jour(s) prévu(s) jusqu'à aujourd'hui (les jours de repos ne comptent pas).`;
 
       const recent = state.completedSessions.slice(-3).reverse();
       $("recentSessionsList").innerHTML = recent.length
@@ -2550,14 +2808,20 @@
       const histSec = $("testHistorySection");
       if (!state.testHistory.length) { histSec.classList.add("hidden"); return; }
       histSec.classList.remove("hidden");
-      $("testHistoryList").innerHTML = state.testHistory.slice(0, 5).map(h => `
+      const delta = (v, unit) => v === 0 ? "" : ` <span class="${v > 0 ? "text-alpine-emerald" : "text-rose-300"} font-black">(${v > 0 ? "+" : ""}${v}${unit})</span>`;
+      $("testHistoryList").innerHTML = state.testHistory.slice(0, 5).map((h, i) => {
+        const prev = state.testHistory[i + 1];
+        const dW = prev ? h.wallSitSec - prev.wallSitSec : 0;
+        const dS = prev ? h.skaterReps - prev.skaterReps : 0;
+        return `
         <div class="bg-alpine-bg border border-alpine-border rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
           <div class="min-w-0">
             <span class="font-black text-white">${esc(h.levelName)}</span>
-            <span class="block text-[11px] text-slate-400">${esc(h.focus)} • Chaise ${h.wallSitSec}s • Skaters ${h.skaterReps}</span>
+            <span class="block text-[11px] text-slate-400">${esc(h.focus)} • Chaise ${h.wallSitSec}s${delta(dW, "s")} • Skaters ${h.skaterReps}${delta(dS, "")}</span>
           </div>
           <span class="text-[11px] font-bold text-alpine-cyan shrink-0">${esc(formatShortDayMonth(h.date))}</span>
-        </div>`).join("");
+        </div>`;
+      }).join("");
     }
 
     function renderVisualLibraryView() {
@@ -2581,17 +2845,14 @@
     function renderPlanView() {
       const days = getAll39Days();
       const barsWrap = $("loadChartBars");
-      const doneDates = new Set(state.completedSessions.map(s => s.date));
+      const doneDates = new Set(state.completedSessions.filter(s => s.type === "ski_daily" || s.type === "slopes_flash").map(s => s.date));
 
       barsWrap.innerHTML = "";
       days.forEach(d => {
         const isSelected = d.iso === state.selectedDate;
         const isDone = doneDates.has(d.iso);
-        const hPct = Math.max(22, d.phase.load);
-        let barColor = "bg-alpine-cyan/75";
-        if (d.phase.isPeak) barColor = "bg-alpine-orange";
-        else if (d.phase.load <= 45) barColor = "bg-alpine-emerald";
-        else if (d.phase.load >= 85) barColor = "bg-cyan-300";
+        const hPct = Math.max(10, d.load);
+        const barColor = DAY_TYPES[d.type].bar;
 
         const btn = document.createElement("button");
         btn.type = "button";
@@ -2599,14 +2860,15 @@
         btn.className = `flex flex-col items-center justify-end h-full w-8 shrink-0 focus:outline-none ${isSelected ? "scale-105" : "opacity-80 hover:opacity-100"}`;
         const badgeTop = d.iso === PEAK_1_DATE ? "🎿1" : d.iso === PEAK_2_DATE ? "🏔️2" : isDone ? "✓" : "";
         btn.innerHTML = `
-          <span class="text-[9px] font-black h-3.5 ${d.phase.isPeak ? "text-alpine-orange" : "text-alpine-emerald"}">${badgeTop}</span>
+          <span class="text-[9px] font-black h-3.5 ${d.type === "peak" ? "text-alpine-orange" : "text-alpine-emerald"}">${badgeTop}</span>
           <div class="w-5 rounded-t-lg transition-all ${barColor} ${isSelected ? "ring-2 ring-white" : ""}" style="height: ${Math.round(hPct * 0.85)}px"></div>
           <span class="text-[9px] font-bold mt-1 tabular-nums ${isSelected ? "text-white font-black" : "text-slate-400"}">${d.iso.slice(8)}/${d.iso.slice(5, 7)}</span>`;
         btn.addEventListener("click", () => selectPlanDayAndPreview(d.iso));
         barsWrap.appendChild(btn);
       });
 
-      const selPhase = getPhaseForDate(state.selectedDate);
+      const selDay = getDayPlan(state.selectedDate);
+      const selPhase = selDay.phase;
       const selWorkout = buildDailySkiBlock(state.selectedDate);
       const selMin = Math.round(totalWorkoutSeconds(selWorkout) / 60);
       const doneThatDay = state.completedSessions.filter(s => s.date === state.selectedDate);
@@ -2614,10 +2876,11 @@
       $("planDayInspector").innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <span class="text-[11px] font-black text-alpine-cyan">${formatFrenchDate(state.selectedDate)}</span>
-          <span class="text-[11px] font-black px-2 py-0.5 rounded-lg ${selPhase.isPeak ? "bg-alpine-orange text-slate-950" : selPhase.load <= 45 ? "bg-alpine-emerald/20 text-alpine-emerald" : "bg-alpine-cyan/20 text-alpine-cyan"}">Charge ${selPhase.load}%</span>
+          <span class="text-[11px] font-black px-2 py-0.5 rounded-lg border ${loadTone(selDay)}">${DAY_TYPES[selDay.type].label} • ${selDay.load}%</span>
         </div>
         <h4 class="text-sm font-black text-white">${selPhase.title}</h4>
-        <p class="text-xs text-slate-300 leading-relaxed">${selPhase.desc}</p>
+        <p class="text-xs text-slate-300 leading-relaxed">${selDay.adjusted ? "Version allégée activée (jambes lourdes)." : DAY_TYPES[selDay.type].note}</p>
+        <p class="text-[11px] text-slate-400 leading-relaxed">Bloc prévu : ${esc(selWorkout.title)}</p>
         ${doneThatDay.length ? `<p class="text-[11px] font-bold text-alpine-emerald">✓ Fait ce jour-là : ${doneThatDay.map(s => esc(s.title)).join(" • ")}</p>` : ""}
         <div class="pt-1 flex gap-2">
           <button onclick="openWorkoutPreviewModal('ski_daily')" class="px-3 py-2.5 rounded-xl bg-alpine-card border border-alpine-cyan/40 text-xs font-extrabold text-alpine-cyan">👁️ Démos</button>
@@ -2630,7 +2893,7 @@
           <button type="button" onclick="selectPlanDayAndPreview('${p.start}')" class="w-full text-left bg-alpine-card border ${isCurrent ? "border-alpine-cyan ring-1 ring-alpine-cyan/40" : p.isPeak ? "border-alpine-orange/50" : "border-alpine-border"} rounded-2xl p-3.5 transition block">
             <div class="flex items-center justify-between gap-2 mb-1">
               <span class="text-[10px] font-extrabold uppercase tracking-wider ${p.isPeak ? "text-alpine-orange" : p.load <= 45 ? "text-alpine-emerald" : "text-alpine-cyan"}">${formatShortDayMonth(p.start)}${p.end !== p.start ? ` → ${formatShortDayMonth(p.end)}` : ""}</span>
-              <span class="text-[11px] font-black text-white">Charge ${p.load}%</span>
+              <span class="text-[11px] font-black text-white">${p.isPeak ? "Ski" : `Charge moy. ${phaseAvgLoad(p)}%`}</span>
             </div>
             <div class="text-xs sm:text-sm font-black text-white">${p.title}</div>
             <p class="text-[11px] text-slate-400 mt-0.5 leading-snug">${p.desc}</p>
