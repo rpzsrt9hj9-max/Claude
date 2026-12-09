@@ -204,6 +204,7 @@
         <div id="timelineList" class="space-y-2"></div>
         <div class="flex flex-wrap gap-2">
           <button id="workTodayBtn" onclick="toggleWorkToday()" class="px-3 py-2 rounded-xl border text-[11px] font-extrabold"></button>
+          <button id="gymTodayBtn" onclick="toggleGymDay()" class="px-3 py-2 rounded-xl border text-[11px] font-extrabold"></button>
           <button id="shiftBtn" onclick="shiftOrUndo()" class="px-3 py-2 rounded-xl border border-alpine-border bg-alpine-bg text-[11px] font-extrabold text-slate-200"></button>
         </div>
       </div>
@@ -571,12 +572,13 @@
         </div>
         <div>
           <span class="block text-[11px] font-bold text-slate-300 mb-1.5">Quand faire le bloc ski les jours de chantier ?</span>
-          <p class="text-[10px] text-slate-400 mb-1.5 leading-snug">Auto : l'intense le soir (pas de jambes cramées avant une journée physique), le modéré et le léger en arrivant sur le chantier.</p>
+          <p class="text-[10px] text-slate-400 mb-1.5 leading-snug">Auto : tout en arrivant sur le chantier, frais. Si ça saute, l'app te propose ce soir en plan B.</p>
           <div id="slotChips" class="flex flex-wrap gap-1.5"></div>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Temps max (jour de chantier)</span><select id="schMaxWork" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></select></label>
           <label class="bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Temps max (jour sans chantier)</span><select id="schMaxOff" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></select></label>
+          <label class="col-span-2 bg-alpine-bg border border-alpine-border rounded-xl px-3 py-2"><span class="block text-[10px] font-bold text-slate-400">Temps à la salle (quand tu y vas, après la dépose des enfants)</span><select id="schMaxGym" onchange="onScheduleInput()" class="w-full bg-transparent text-base font-black text-white outline-none"></select></label>
         </div>
         <p id="scheduleSummary" class="text-[11px] text-slate-300 leading-relaxed"></p>
       </div>
@@ -775,6 +777,39 @@
     // 1. DICTIONNAIRE VISUEL : 16 PANTINS SVG ANIMÉS + EXPLICATIONS
     // =======================================================================
     const EXERCISE_VISUALS = {
+      bike: {
+        id: "bike", category: "ski",
+        title: "Vélo / rameur de salle (cardio ski)",
+        zone: "Cuisses + Cardio (descentes simulées)",
+        how: "Selle réglée pour que la jambe soit presque tendue en bas. En « effort » : résistance élevée, cadence 80-90, tu ne peux plus parler. En « récup » : résistance basse, tu mouline et tu souffles par le nez. Le rameur marche aussi.",
+        why: "Une descente, c'est 45 s à 2 min de cuisses en feu avec le cœur haut : le vélo reproduit ça sans impact pour les genoux, et tu peux pousser plus fort qu'au poids du corps.",
+        avoid: "Ne te mets pas en danseuse avec une résistance trop faible : tu dois sentir la cuisse travailler, pas juste tourner vite.",
+        safetyShort: "✓ Résistance élevée en effort • Genou dans l'axe du pied",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="160" x2="160" y2="160" stroke="#334155" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="125" cy="128" r="24" fill="none" stroke="#334155" stroke-width="5"/>
+            <line x1="125" y1="128" x2="125" y2="160" stroke="#334155" stroke-width="6"/>
+            <line x1="62" y1="160" x2="70" y2="84" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+            <line x1="60" y1="82" x2="80" y2="82" stroke="#475569" stroke-width="6" stroke-linecap="round"/>
+            <line x1="70" y1="100" x2="125" y2="128" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <line x1="112" y1="70" x2="118" y2="122" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <line x1="104" y1="68" x2="122" y2="68" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="88" cy="30" r="11" fill="#E2E8F0"/>
+            <line x1="84" y1="42" x2="72" y2="80" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+            <line x1="80" y1="52" x2="108" y2="68" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+            <g>
+              <line x1="72" y1="80" x2="100" y2="96" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
+              <line x1="100" y1="96" x2="92" y2="128" stroke="#00E5FF" stroke-width="7" stroke-linecap="round"/>
+              <animateTransform attributeName="transform" type="rotate" values="-6 72 80; 8 72 80; -6 72 80" dur="0.9s" repeatCount="indefinite"/>
+            </g>
+            <circle cx="88" cy="88" r="7" fill="#FF6B2C" class="anim-glow"/>
+            <g>
+              <line x1="92" y1="128" x2="92" y2="112" stroke="#FF6B2C" stroke-width="4" stroke-linecap="round"/>
+              <animateTransform attributeName="transform" type="rotate" values="0 92 120; 360 92 120" dur="0.9s" repeatCount="indefinite"/>
+            </g>
+          </svg>`
+      },
       calf_pump: {
         id: "calf_pump", category: "matin",
         title: "Pompe mollets & grands cercles de bras",
@@ -1353,7 +1388,7 @@
     const CAP_CHOICES = [10, 15, 20, 25, 30, 40, 45, 60];
     const SLOT_KEYS = ["auto", "morning", "arrival", "noon", "evening"];
     function freshSchedule() {
-      return { v: 2, workDays: [1, 2, 3, 4, 5], wake: "07:30", leave: "08:15", workStart: "09:15", workEnd: "17:45", eveningFree: "20:30", bed: "22:30", skiSlot: "auto", maxWork: 30, maxOff: 40 };
+      return { v: 2, workDays: [1, 2, 3, 4, 5], wake: "07:30", leave: "08:15", workStart: "09:15", workEnd: "17:45", eveningFree: "20:30", bed: "22:30", skiSlot: "auto", maxWork: 30, maxOff: 40, maxGym: 45 };
     }
     function sanitizeSchedule(x) {
       const d = freshSchedule();
@@ -1365,7 +1400,8 @@
         wake: t("wake"), leave: t("leave"), workStart: t("workStart"), workEnd: t("workEnd"), eveningFree: t("eveningFree"), bed: t("bed"),
         skiSlot: oneOf(x.skiSlot, SLOT_KEYS, d.skiSlot),
         maxWork: CAP_CHOICES.includes(Number(x.maxWork)) ? Number(x.maxWork) : d.maxWork,
-        maxOff: CAP_CHOICES.includes(Number(x.maxOff)) ? Number(x.maxOff) : d.maxOff
+        maxOff: CAP_CHOICES.includes(Number(x.maxOff)) ? Number(x.maxOff) : d.maxOff,
+        maxGym: CAP_CHOICES.includes(Number(x.maxGym)) ? Number(x.maxGym) : d.maxGym
       };
     }
 
@@ -1374,7 +1410,7 @@
       return {
         soundOn: true, morningVariant: "lymphatic", morningExpress: false,
         selectedDate: getSystemClampedDate(), profile: null, testHistory: [], completedSessions: [],
-        testDraft: freshDraft(), readiness: {}, overrides: {}, workOverride: {}, schedule: freshSchedule(),
+        testDraft: freshDraft(), readiness: {}, overrides: {}, workOverride: {}, gymDays: {}, schedule: freshSchedule(),
         updatedAt: 0, resetAt: 0
       };
     }
@@ -1437,6 +1473,10 @@
           }
         });
       }
+      s.gymDays = {};
+      if (raw.gymDays && typeof raw.gymDays === "object") {
+        Object.keys(raw.gymDays).forEach(k => { if (DAY_PLAN[k] && raw.gymDays[k] === true) s.gymDays[k] = true; });
+      }
       s.workOverride = {};
       if (raw.workOverride && typeof raw.workOverride === "object") {
         Object.keys(raw.workOverride).forEach(k => { if (DAY_PLAN[k] && typeof raw.workOverride[k] === "boolean") s.workOverride[k] = raw.workOverride[k]; });
@@ -1473,7 +1513,7 @@
         v: 2, updatedAt: state.updatedAt, resetAt: state.resetAt,
         soundOn: state.soundOn, morningVariant: state.morningVariant, morningExpress: state.morningExpress,
         profile: state.profile, testHistory: state.testHistory.slice(0, 30), testDraft: state.testDraft, readiness: state.readiness,
-        overrides: state.overrides, workOverride: state.workOverride, schedule: state.schedule
+        overrides: state.overrides, workOverride: state.workOverride, gymDays: state.gymDays, schedule: state.schedule
       }));
     }
 
@@ -1488,6 +1528,7 @@
       state.readiness = n.readiness;
       state.overrides = n.overrides;
       state.workOverride = n.workOverride;
+      state.gymDays = n.gymDays;
       state.schedule = n.schedule;
       state.updatedAt = n.updatedAt;
       if (n.resetAt > state.resetAt) {
@@ -1830,10 +1871,11 @@
     function resolveSkiSlot(iso, type) {
       const sc = state.schedule;
       const wake = toMin(sc.wake), leave = toMin(sc.leave), free = toMin(sc.eveningFree), bed = toMin(sc.bed);
+      if (isGymDay(iso)) return { slot: "gym", t: isWorkDay(iso) ? leave + 30 : Math.max(wake + 90, 9 * 60), cap: sc.maxGym };
       if (!isWorkDay(iso)) return { slot: "off", t: Math.max(wake + 150, 10 * 60), cap: sc.maxOff };
       const eveningRoom = bed - free - 45;
       let slot = sc.skiSlot;
-      if (slot === "auto") slot = type === "hard" && eveningRoom >= 15 ? "evening" : "arrival";
+      if (slot === "auto") slot = "arrival"; // le matin, frais : le soir reste en plan B
       const at = {
         morning: { t: wake + 10, cap: Math.min(sc.maxWork, Math.max(10, leave - wake - 20)) },
         arrival: { t: toMin(sc.workStart), cap: sc.maxWork },
@@ -1842,6 +1884,8 @@
       }[slot];
       return { slot, ...at };
     }
+    const GYM_TYPES = ["hard", "medium", "recovery"];
+    function isGymDay(iso) { return Boolean(state.gymDays[iso]) && GYM_TYPES.includes(getDayPlan(iso).type); }
     function getSkiCap(iso) { return resolveSkiSlot(iso, getDayPlan(iso).type).cap * 60; }
 
     function phaseAvgLoad(p) {
@@ -2067,11 +2111,74 @@
       };
     }
 
+    // Séance en salle : charges + vélo/rameur, plus de stimulus qu'au poids du corps
+    function buildGymSession(day, cal, cap) {
+      const wt = day.phase.workoutType;
+      const hard = day.type === "hard";
+      const ecc = wt === "eccentric" ? "4s" : "3s";
+      const calm = [
+        { block: "Retour au calme", visualId: "psoas_stretch", name: "Étirement psoas (G/D)", duration: 60, type: "calm", bilateral: true },
+        { block: "Retour au calme", visualId: "breath_shrug", name: "Respiration lente, épaules relâchées", duration: 60, type: "calm" }
+      ];
+      if (day.type === "recovery") {
+        const steps = [
+          { block: "Vélo récup", visualId: "bike", name: "Vélo très facile, résistance basse (tu peux discuter)", duration: Math.min(900, Math.max(300, cap - 420)), type: "flow" },
+          { block: "Contrôle", visualId: "step_down", name: "Contrôle genou sur 1 jambe (G/D)", duration: 50, type: "work", bilateral: true },
+          { block: "Contrôle", visualId: "glute_bridge", name: "Pont fessier 1 jambe lent (G/D)", duration: 60, type: "work", bilateral: true },
+          { block: "Mobilité", visualId: "hip_open", name: "Ouverture de hanche debout (G/D)", duration: 60, type: "flow", bilateral: true },
+          ...calm
+        ];
+        return { id: "gym_recovery", title: "Salle • Récup active vélo", subtitle: "Vélo tout doux pour faire circuler, puis contrôle genou : tu dois sortir plus frais qu'en entrant.", steps };
+      }
+      const make = (sets, intervals) => {
+        const steps = [
+          { block: "Échauffement", visualId: "bike", name: "Vélo progressif (résistance qui monte toutes les 2 min)", duration: 300, type: "flow" },
+          { block: "Échauffement", visualId: "ankle_flex", name: "Flexions chevilles & hanches (G/D)", duration: 50, type: "flow", bilateral: true },
+          { block: "Blindage genoux", visualId: "step_down", name: "Descente freinée 1 jambe sur step (G/D)", duration: 60, type: "work", bilateral: true }
+        ];
+        const strength = [
+          ["squat_tempo", `Presse à cuisses ou squat goblet : 8 reps, ${ecc} à la descente`, 50, 90],
+          ["reverse_lunge", "Fentes bulgares haltères : 8 reps par jambe (G puis D)", 75, 75],
+          ["glute_bridge", "Hip thrust ou soulevé de terre jambes tendues : 10 reps", 45, 60]
+        ];
+        for (let k = 1; k <= sets; k++) {
+          strength.forEach(([vid, name, work, rest], i) => {
+            if (i === 2 && k > 2) return;
+            steps.push({ block: `Force (${k}/${sets})`, visualId: vid, name, duration: work, type: "work" });
+            steps.push({ block: `Force (${k}/${sets})`, visualId: vid, name: "Récup : recharge, souffle", duration: rest, type: "rest" });
+          });
+        }
+        if (hard) {
+          const long = wt === "black_slope";
+          const on = long ? 90 : 45, off = long ? 90 : 75;
+          for (let t = 1; t <= intervals; t++) {
+            steps.push({ block: `Descentes vélo (${t}/${intervals})`, visualId: "bike", name: long ? "Descente longue : 30s assis lourd, 30s debout, 30s à fond" : "Descente : résistance élevée, cadence 85", duration: on, type: "pulse" });
+            steps.push({ block: `Descentes vélo (${t}/${intervals})`, visualId: "bike", name: "Télésiège : mouline tout doux", duration: off, type: "rest" });
+          }
+        } else {
+          steps.push({ block: "Cardio tempo", visualId: "bike", name: "Vélo tempo : soutenu, tu parles par phrases courtes", duration: intervals * 120, type: "pulse" });
+        }
+        return steps.concat(calm);
+      };
+      const ladder = hard ? [[3, 6], [3, 5], [2, 5], [2, 4], [2, 3], [1, 3]] : [[2, 5], [2, 4], [2, 3], [1, 3], [1, 2]];
+      let steps;
+      for (const [sets, n] of ladder) { steps = make(sets, n); if (steps.reduce((a, x) => a + x.duration, 0) <= cap) break; }
+      return {
+        id: `gym_${day.phase.id}_${day.type}`,
+        title: `Salle • ${day.catchup ? "Rattrapage intense" : DAY_TYPES[day.type].label} • ${day.phase.shortName}`,
+        subtitle: hard
+          ? `Charges lourdes mais propres (2 reps en réserve) puis descentes simulées au vélo${wt === "black_slope" ? " longues comme une piste noire" : ""}. Prends une charge qui rend la dernière rep difficile, jamais moche.`
+          : "Force modérée (3-4 reps en réserve) + vélo tempo. Tu dois finir en te disant que tu aurais pu en faire plus.",
+        steps
+      };
+    }
+
     // Bloc ski du jour : dépend du type de jour, de la phase, du test et de la progression dans la phase
     function buildDailySkiBlock(isoDate, capOverride) {
       const day = getDayPlan(isoDate);
       if (day.type === "peak") return buildSlopesFlash();
       if (day.type === "rest" || day.type === "mobility") return buildMobilityOnly(day);
+      if (isGymDay(isoDate) && !(capOverride && capOverride < 1200)) return buildGymSession(day, getCalibratedParams(), capOverride || getSkiCap(isoDate));
       if (day.type === "recovery" || day.type === "taper" || day.type === "test") return buildLightBlock(day);
 
       // Ajuste au temps dispo : on retire d'abord un tour, puis la 2e série genoux, puis on raccourcit l'échauffement
@@ -3224,9 +3331,11 @@
       }
       if (day.type !== "rest") {
         const mins = Math.round(totalWorkoutSeconds(buildDailySkiBlock(iso)) / 60);
-        const where = { arrival: " • en arrivant au chantier", evening: " • ce soir", noon: " • pause midi", morning: " • avant de partir", off: "" }[slot.slot];
-        items.push({ t: slot.t, key: "ski_daily", label: `Bloc ski : ${DAY_TYPES[day.type].label.toLowerCase()} (${mins} min)${where}`, done: done.some(s => s.type === "ski_daily"), main: true,
-          hint: slot.slot === "arrival" ? "Avant d'attaquer le chantier : garde ta veste les 3 premières minutes s'il fait froid, sol plat et sec, chaussures de sécu OK." : "" });
+        const where = { arrival: " • en arrivant au chantier", evening: " • ce soir", noon: " • pause midi", morning: " • avant de partir", off: "", gym: " • à la salle" }[slot.slot];
+        const skiDone = done.some(s => s.type === "ski_daily");
+        const missedMorning = iso === realTodayISO() && !skiDone && ["arrival", "morning", "gym"].includes(slot.slot) && nowMin() > slot.t + 120;
+        items.push({ t: slot.t, key: "ski_daily", label: `${slot.slot === "gym" ? "🏋️ Salle" : "Bloc ski"} : ${DAY_TYPES[day.type].label.toLowerCase()} (${mins} min)${where}`, done: skiDone, main: true,
+          hint: missedMorning ? `Pas pu ce matin ? Plan B : ce soir à ${sc.eveningFree}.` : slot.slot === "arrival" ? "Garde ta veste les 3 premières minutes s'il fait froid." : "" });
       }
       items.push({ t: bed - 45, key: "evening", label: "Décompression du soir", done: done.some(s => s.type === "evening") });
       items.sort((a, b) => a.t - b.t);
@@ -3281,6 +3390,12 @@
       wb.classList.toggle("hidden", day.type === "peak" || iso < today);
       wb.textContent = work ? "🏗️ Chantier ce jour • changer" : "🏠 Pas de chantier ce jour • changer";
       wb.className = `px-3 py-2 rounded-xl border text-[11px] font-extrabold ${work ? "border-amber-400/50 text-amber-200 bg-amber-400/10" : "border-alpine-emerald/50 text-alpine-emerald bg-alpine-emerald/10"}${day.type === "peak" || iso < today ? " hidden" : ""}`;
+
+      const gb = $("gymTodayBtn");
+      const canGym = iso >= today && GYM_TYPES.includes(day.type) && !skiDoneOn(iso);
+      const gym = isGymDay(iso);
+      gb.className = `px-3 py-2 rounded-xl border text-[11px] font-extrabold ${gym ? "border-violet-400/60 text-violet-200 bg-violet-500/15" : "border-alpine-border text-slate-200 bg-alpine-bg"}${canGym ? "" : " hidden"}`;
+      gb.textContent = gym ? "🏋️ Salle ce jour • annuler" : `🏋️ Je vais à la salle${day.type === "hard" ? " (idéal aujourd'hui)" : ""}`;
 
       const sb = $("shiftBtn");
       const canShift = iso >= today && (day.plannedType === "hard" || day.plannedType === "medium") && !skiDoneOn(iso) && !day.shifted;
@@ -3340,6 +3455,14 @@
       showToast(!cur ? "Jour de chantier : bloc raccourci et placé selon tes horaires" : "Pas de chantier : bloc complet en journée", !cur ? "🏗️" : "🏠");
     }
 
+    function toggleGymDay() {
+      const iso = state.selectedDate;
+      if (state.gymDays[iso]) delete state.gymDays[iso]; else state.gymDays[iso] = true;
+      saveState();
+      renderAll();
+      showToast(state.gymDays[iso] ? `Séance salle prévue à ${fmtMin(resolveSkiSlot(iso, getDayPlan(iso).type).t)} (après la dépose des enfants)` : "Retour au bloc sans matériel", state.gymDays[iso] ? "🏋️" : "🏠");
+    }
+
     function openScheduleCard() {
       switchTab("plan");
       setTimeout(() => $("scheduleCard").scrollIntoView({ behavior: "smooth", block: "start" }), 120);
@@ -3359,7 +3482,7 @@
         ...state.schedule,
         wake: $("schWake").value, leave: $("schLeave").value, workStart: $("schWorkStart").value, workEnd: $("schWorkEnd").value,
         eveningFree: $("schEveningFree").value, bed: $("schBed").value,
-        maxWork: Number($("schMaxWork").value), maxOff: Number($("schMaxOff").value)
+        maxWork: Number($("schMaxWork").value), maxOff: Number($("schMaxOff").value), maxGym: Number($("schMaxGym").value)
       });
       state.schedule = next;
       saveState();
@@ -3382,13 +3505,14 @@
       const opts = v => CAP_CHOICES.map(c => `<option value="${c}" ${c === v ? "selected" : ""} class="bg-slate-900">${c} min</option>`).join("");
       if (document.activeElement !== $("schMaxWork")) $("schMaxWork").innerHTML = opts(sc.maxWork);
       if (document.activeElement !== $("schMaxOff")) $("schMaxOff").innerHTML = opts(sc.maxOff);
+      if (document.activeElement !== $("schMaxGym")) $("schMaxGym").innerHTML = opts(sc.maxGym);
       const slots = [["auto", "✨ Auto (conseillé)"], ["arrival", "🏗️ Arrivée chantier"], ["noon", "🥪 Midi"], ["evening", "🌙 Soir"], ["morning", "🌅 Avant de partir"]];
       $("slotChips").innerHTML = slots.map(([k, l]) => `<button type="button" onclick="setSkiSlot('${k}')" class="px-3 py-2 rounded-xl border text-xs font-black ${sc.skiSlot === k ? "bg-alpine-cyan/15 border-alpine-cyan text-alpine-cyan" : "bg-alpine-bg border-alpine-border text-slate-400"}">${l}</button>`).join("");
       const sum = s => `${fmtMin(s.t)}, ${s.cap} min max`;
-      const anyWork = [...Array(14)].map((_, i) => addDaysISO(realTodayISO(), i)).find(d => isWorkDay(d)) || realTodayISO();
-      const hard = resolveSkiSlot(anyWork, "hard"), med = resolveSkiSlot(anyWork, "medium");
+      const anyWork = [...Array(14)].map((_, i) => addDaysISO(realTodayISO(), i)).find(d => isWorkDay(d) && !state.gymDays[d]) || realTodayISO();
+      const blk = resolveSkiSlot(anyWork, "hard");
       const morningTxt = toMin(sc.leave) - toMin(sc.wake) < 60 ? "réveil express 4 min" : "séance du matin complète";
-      $("scheduleSummary").textContent = `Jours de chantier : ${morningTxt} à ${fmtMin(toMin(sc.wake) + 10)} • séance intense à ${sum(hard)} • séance modérée/légère à ${sum(med)}. Jours sans chantier : vers ${fmtMin(Math.max(toMin(sc.wake) + 150, 600))}, ${sc.maxOff} min max. Décompression à ${fmtMin(toMin(sc.bed) - 45)}.`;
+      $("scheduleSummary").textContent = `Jours de chantier : ${morningTxt} à ${fmtMin(toMin(sc.wake) + 10)} • bloc ski à ${sum(blk)} (plan B ce soir à ${sc.eveningFree}). Jour de salle : ${fmtMin(toMin(sc.leave) + 30)}, ${sc.maxGym} min. Jours sans chantier : vers ${fmtMin(Math.max(toMin(sc.wake) + 150, 600))}, ${sc.maxOff} min max. Décompression à ${fmtMin(toMin(sc.bed) - 45)}.`;
     }
 
 
