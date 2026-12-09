@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>APEX SKI PREP — V1 | Démos Visuelles & Double Pic 19 Déc & 14 Jan</title>
+  <title>APEX SKI PREP — Séjour 20→26 Déc & 14 Jan</title>
   <meta name="claude:search" content="Application de préparation physique au ski, en français : test initial, plan de 39 jours avec deux pics, séances chronométrées avec une démonstration animée de chaque exercice. Interface sombre pensée pour le téléphone, avec un chronomètre plein écran. Les tests, les réglages et les séances validées sont enregistrés d'une visite à l'autre, avec sauvegarde à copier.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,9 +139,9 @@
       </div>
 
       <div class="grid grid-cols-3 gap-2">
-        <button onclick="jumpToPlanDate('2026-12-19')" class="bg-alpine-card border border-alpine-orange/40 rounded-xl px-2.5 py-1.5 text-left hover:border-alpine-orange transition">
+        <button onclick="jumpToPlanDate('2026-12-20')" class="bg-alpine-card border border-alpine-orange/40 rounded-xl px-2.5 py-1.5 text-left hover:border-alpine-orange transition">
           <div class="flex items-center justify-between">
-            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">SKI #1 • 19 DÉC</span>
+            <span class="text-[9px] font-extrabold uppercase tracking-wider text-slate-400">SÉJOUR 20→26 DÉC</span>
             <span class="text-[10px]">🎿</span>
           </div>
           <span id="countdownPeak1" class="block text-sm font-black text-alpine-orange tabular-nums mt-0.5">J-12</span>
@@ -322,7 +322,7 @@
         <div class="bg-alpine-card border border-alpine-orange/30 rounded-3xl p-4 flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-center justify-between">
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-alpine-orange">19 DÉC & 14 JAN • 4'</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-alpine-orange">CHAQUE JOUR DE SKI • 4'</span>
               <button onclick="openWorkoutPreviewModal('slopes_flash')" class="text-[10px] font-bold text-alpine-orange underline">👁️ Démos</button>
             </div>
             <h4 class="text-sm font-black text-white mt-0.5">Flash Bas des Pistes</h4>
@@ -354,7 +354,7 @@
         </div>
         <h2 class="text-lg font-black text-white">Test Initial : Cuisses, Genoux & Caisse</h2>
         <p class="text-xs text-slate-300 mt-1 leading-relaxed">
-          Regarde l'animation de chaque étape puis lance le chrono intégré. Tes scores calibrent tes séances jusqu'au <strong>19 déc</strong> et <strong>14 jan</strong>. Tes saisies sont gardées même si tu fermes l'app en cours de test.
+          Regarde l'animation de chaque étape puis lance le chrono intégré. Tes scores calibrent tes séances jusqu'au séjour du <strong>20 au 26 déc</strong> et au <strong>14 jan</strong>. Tes saisies sont gardées même si tu fermes l'app en cours de test.
         </p>
       </div>
 
@@ -506,14 +506,14 @@
         <div class="flex items-center justify-between">
           <div>
             <span class="text-[10px] font-black uppercase tracking-widest text-alpine-cyan">PÉRIODISATION 39 JOURS</span>
-            <h2 class="text-base font-black text-white">Courbe Double Pic : 19 Déc & 14 Jan</h2>
+            <h2 class="text-base font-black text-white">Courbe Double Pic : Séjour 20→26 Déc & 14 Jan</h2>
           </div>
           <span class="text-[11px] font-bold text-slate-400">Touche un jour</span>
         </div>
         <div class="flex flex-wrap items-center gap-3 text-[10px] font-bold text-slate-400">
           <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-cyan inline-block"></i>Montée en charge</span>
           <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-emerald inline-block"></i>Récup / Affûtage</span>
-          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-orange inline-block"></i>Jours Ski (19/12 & 14/01)</span>
+          <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-alpine-orange inline-block"></i>Jours de ski (20→26/12 & 14/01)</span>
           <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-slate-600 inline-block"></i>Repos</span>
           <span class="inline-flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-sm bg-indigo-400 inline-block"></i>Re-test</span>
           <span class="inline-flex items-center gap-1"><span class="text-alpine-emerald">✓</span>Bloc ski fait</span>
@@ -1180,10 +1180,11 @@
     function getVisualMeta(visualId) { return EXERCISE_VISUALS[visualId] || EXERCISE_VISUALS.calf_pump; }
 
     // =======================================================================
-    // 2. CYCLE FIXE : 7 DÉC 2026 -> 19 DÉC 2026 -> 14 JAN 2027
+    // 2. CYCLE FIXE : 7 DÉC 2026 -> SÉJOUR 20-26 DÉC 2026 -> 14 JAN 2027
     // =======================================================================
     const PROGRAM_START = "2026-12-07";
-    const PEAK_1_DATE   = "2026-12-19";
+    const TRIP_START    = "2026-12-20";
+    const TRIP_END      = "2026-12-26";
     const PEAK_2_DATE   = "2027-01-14";
 
     const PHASES_CONFIG = [
@@ -1192,28 +1193,28 @@
         desc: "Mise en route caisse, alignement genou dans l'axe du pied et premières chaises sans courbatures bloquantes pour le chantier.",
         cardio: "Modérée (Aérobie)", legs: "Isométrie & Tempo", knees: "Blindage Axe Vert ++", workoutType: "activation" },
       { id: "p2", start: "2026-12-12", end: "2026-12-15", load: 85, shortName: "Bloc Choc 1B • Caisse",
-        title: "12 → 15 Déc — Bloc Choc Court Caisse & Cuisses",
-        desc: "Pic d'intensité avant le 19 décembre : 3 tours squats tempo + chaise 90° + Skaters + Pop Squats, avec un jour de récup au milieu pour encaisser.",
+        title: "12 → 15 Déc — Dernier gros bloc avant le séjour",
+        desc: "Squats tempo + chaise 90° + Skaters + Pop Squats en 3 tours : on construit l'endurance des cuisses qui doit tenir 7 jours de ski d'affilée. Un jour de récup au milieu.",
         cardio: "Haute (HIIT Skaters)", legs: "Chaise + Fentes", knees: "Amorti contrôlé", workoutType: "shock1" },
-      { id: "p3", start: "2026-12-16", end: "2026-12-18", load: 40, shortName: "Affûtage #1 (-40%)",
-        title: "16 → 18 Déc — Affûtage #1 (Fraîcheur 100% pour le 19 Déc)",
-        desc: "Volume réduit de 40% : zéro courbature, rappels courts toniques et souplesse cheville pour arriver au top le 19 décembre.",
+      { id: "p3", start: "2026-12-16", end: "2026-12-19", load: 40, shortName: "Affûtage séjour (-40%)",
+        title: "16 → 19 Déc — Affûtage : jambes neuves pour le séjour",
+        desc: "Volume réduit pendant 3 jours, puis mobilité seule le 19 (veille du départ). Tu dois arriver le 20 sans aucune courbature, avec l'envie d'en découdre.",
         cardio: "Rappels brefs", legs: "Fraîcheur maximale", knees: "Souplesse chaussure", workoutType: "taper" },
-      { id: "peak1", start: "2026-12-19", end: "2026-12-19", load: 100, isPeak: true, shortName: "JOUR DE SKI #1",
-        title: "🎿 19 Décembre — JOUR DE SKI #1",
-        desc: "Première session sur les pistes ! Lance le Flash Bas des Pistes (4 min) en chaussures de ski avant la 1re remontée.",
-        cardio: "Sur les pistes !", legs: "100% fraîches", knees: "Chauds dès 9h", workoutType: "peak_day" },
-      { id: "p4", start: "2026-12-20", end: "2026-12-22", load: 35, shortName: "Régénération Post-Ski",
-        title: "20 → 22 Déc — Régénération & Drainage Post-Ski",
-        desc: "Drainage lymphatique des cuisses et décompression du dos après la journée du 19 déc avant d'attaquer le cycle de janvier.",
+      { id: "trip", start: "2026-12-20", end: "2026-12-26", load: 100, isPeak: true, shortName: "SÉJOUR SKI • 7 JOURS",
+        title: "🎿 20 → 26 Déc — SÉJOUR AU SKI (7 jours)",
+        desc: "Objectif : être à fond du premier au dernier jour. Chaque matin le Flash Bas des Pistes, chaque soir la décompression avec les jambes au mur. Aucun renforcement : le ski fait tout le travail, ta seule mission est de récupérer.",
+        cardio: "Sur les pistes !", legs: "Récup chaque soir", knees: "Chauds dès la 1re benne", workoutType: "peak_day" },
+      { id: "p4", start: "2026-12-27", end: "2026-12-29", load: 30, shortName: "Régénération post-séjour",
+        title: "27 → 29 Déc — Retour & Régénération",
+        desc: "Après 7 jours de ski, les cuisses ont encaissé une énorme charge : repos complet le 27 (retour), récup active le 28, reprise douce sans saut le 29.",
         cardio: "Récup active", legs: "Drainage doux", knees: "Relâchement", workoutType: "regen" },
-      { id: "p5a", start: "2026-12-23", end: "2026-12-31", load: 80, shortName: "Force Excentrique",
-        title: "23 → 31 Déc — Force Excentrique Cuisses & Foncier",
-        desc: "Construction des cuisses pour le 14 janvier : descentes freinées 3s, fentes arrière et chaise. Deux jours durs puis un jour de récup ; Noël est un jour de repos complet.",
-        cardio: "Foncier 80%", legs: "Freinage excentrique", knees: "Stabilité 1 jambe", workoutType: "eccentric" },
-      { id: "p6", start: "2027-01-01", end: "2027-01-10", load: 100, shortName: "Pic « Piste Noire »",
-        title: "1 → 10 Jan — Pic Puissance « Piste Noire » Cardio & Plio",
-        desc: "Charge maximale en « descentes simulées » de 2 à 3 min (chaise + Skaters + Pop Squats sans pause) suivies d'un temps de télésiège. Re-test le 2 janvier, deux jours durs puis récup.",
+      { id: "p5", start: "2026-12-30", end: "2027-01-02", load: 60, shortName: "Reprise & Re-test",
+        title: "30 Déc → 2 Jan — Reprise force & Re-test",
+        desc: "Une séance de force freinée le 30, réveillon et 1er janvier tranquilles, puis re-test le 2 pour mesurer tes progrès et recalibrer le pic de janvier.",
+        cardio: "Foncier", legs: "Freinage excentrique", knees: "Stabilité 1 jambe", workoutType: "eccentric" },
+      { id: "p6", start: "2027-01-03", end: "2027-01-10", load: 100, shortName: "Pic « Piste Noire »",
+        title: "3 → 10 Jan — Pic Puissance « Piste Noire » Cardio & Plio",
+        desc: "Charge maximale en « descentes simulées » de 2 à 3 min (chaise + Skaters + Pop Squats sans pause) suivies d'un temps de télésiège. Deux jours durs puis un jour de récup.",
         cardio: "Pic HIIT Piste Noire", legs: "Combo Chaise + Sauts", knees: "Réception de velours", workoutType: "black_slope" },
       { id: "p7", start: "2027-01-11", end: "2027-01-13", load: 40, shortName: "Affûtage #2 (-40%)",
         title: "11 → 13 Jan — Affûtage #2 (Jambes de feu sans fatigue)",
@@ -1230,16 +1231,26 @@
     const DAY_PLAN = {
       "2026-12-07": ["medium", 60], "2026-12-08": ["hard", 70], "2026-12-09": ["recovery", 35], "2026-12-10": ["hard", 75], "2026-12-11": ["medium", 65],
       "2026-12-12": ["hard", 85], "2026-12-13": ["hard", 90], "2026-12-14": ["recovery", 40], "2026-12-15": ["hard", 90],
-      "2026-12-16": ["taper", 50], "2026-12-17": ["taper", 40], "2026-12-18": ["mobility", 20],
-      "2026-12-19": ["peak", 100],
-      "2026-12-20": ["recovery", 25], "2026-12-21": ["recovery", 35], "2026-12-22": ["medium", 55],
-      "2026-12-23": ["hard", 75], "2026-12-24": ["medium", 55], "2026-12-25": ["rest", 0], "2026-12-26": ["hard", 80], "2026-12-27": ["hard", 85],
-      "2026-12-28": ["recovery", 35], "2026-12-29": ["hard", 85], "2026-12-30": ["medium", 70], "2026-12-31": ["recovery", 30],
-      "2027-01-01": ["rest", 0], "2027-01-02": ["test", 50], "2027-01-03": ["hard", 90], "2027-01-04": ["hard", 95], "2027-01-05": ["recovery", 40],
+      "2026-12-16": ["taper", 50], "2026-12-17": ["taper", 40], "2026-12-18": ["taper", 30], "2026-12-19": ["mobility", 20],
+      "2026-12-20": ["peak", 100], "2026-12-21": ["peak", 100], "2026-12-22": ["peak", 100], "2026-12-23": ["peak", 100],
+      "2026-12-24": ["peak", 100], "2026-12-25": ["peak", 100], "2026-12-26": ["peak", 100],
+      "2026-12-27": ["rest", 0], "2026-12-28": ["recovery", 30], "2026-12-29": ["medium", 55],
+      "2026-12-30": ["hard", 75], "2026-12-31": ["recovery", 30], "2027-01-01": ["rest", 0], "2027-01-02": ["test", 50],
+      "2027-01-03": ["hard", 85], "2027-01-04": ["hard", 90], "2027-01-05": ["recovery", 40],
       "2027-01-06": ["hard", 95], "2027-01-07": ["hard", 100], "2027-01-08": ["recovery", 40], "2027-01-09": ["hard", 100], "2027-01-10": ["medium", 75],
       "2027-01-11": ["taper", 55], "2027-01-12": ["taper", 40], "2027-01-13": ["mobility", 20],
       "2027-01-14": ["peak", 100]
     };
+
+    // Conseils jour par jour pendant le séjour (objectif : rester à fond 7 jours)
+    function tripNote(iso) {
+      const n = diffDays(TRIP_START, iso) + 1;
+      if (n === 1) return "Jour 1/7 : Flash 4 min avant la 1re benne. Reprends tes marques sur des pistes faciles la première heure, puis lâche-toi. Ce soir : décompression 12 min.";
+      if (n === 4) return "Jour 4/7, mi-séjour : c'est souvent le jour des cuisses lourdes. Si elles brûlent dès le matin, fais une demi-journée : tu garderas des jambes pour la fin du séjour.";
+      if (n === 7) return "Dernier jour 7/7 : Flash le matin et profite. Arrête-toi avant la descente de trop : la fatigue de fin de séjour, c'est là que les genoux trinquent.";
+      if (n >= 5) return `Jour ${n}/7 : Flash le matin, pause + boisson + collation toutes les 1 h 30. Fin d'après-midi = moment des chutes : dernière descente sur une piste facile, puis décompression ce soir.`;
+      return `Jour ${n}/7 : Flash le matin, pause + boisson + collation toutes les 1 h 30, et 12 min de décompression ce soir (jambes au mur) pour repartir frais demain.`;
+    }
 
     const DAY_TYPES = {
       hard:     { label: "Jour intense",   bar: "bg-cyan-300",            note: "Jour intense : c'est le jour où tu progresses. Donne tout sur le bloc ski, et prends le matin sans sauts." },
@@ -1247,7 +1258,7 @@
       recovery: { label: "Récup active",   bar: "bg-alpine-emerald",      note: "Récup active : on fait circuler le sang, zéro saut, zéro brûlure. C'est ce qui te permet d'encaisser les jours durs." },
       rest:     { label: "Repos complet",  bar: "bg-slate-600",           note: "Repos complet : tes muscles se renforcent pendant la récupération. Au plus 5 min de mobilité, et la décompression du soir si le dos tire." },
       taper:    { label: "Affûtage",       bar: "bg-alpine-emerald",      note: "Affûtage : volume réduit, quelques rappels vifs. Tu dois finir la séance avec l'envie d'en faire plus." },
-      mobility: { label: "Veille de ski",  bar: "bg-alpine-emerald/60",   note: "Veille de ski : mobilité seulement, prépare ton sac et couche-toi tôt." },
+      mobility: { label: "Veille de ski",  bar: "bg-alpine-emerald/60",   note: "Veille de ski : mobilité seulement, prépare ton sac (et vérifie le serrage de tes chaussures) et couche-toi tôt." },
       test:     { label: "Re-test",        bar: "bg-indigo-400",          note: "Re-test : refais le test initial pour mesurer tes progrès et recalibrer les séances du pic « Piste Noire »." },
       peak:     { label: "Jour de ski",    bar: "bg-alpine-orange",       note: "Jour de ski : Flash Bas des Pistes avant la première benne, décompression le soir." }
     };
@@ -1980,7 +1991,7 @@
 
     function buildSlopesFlash() {
       return {
-        id: "slopes_flash", title: "Flash Bas des Pistes (19 Déc & 14 Jan • 4 min)",
+        id: "slopes_flash", title: "Flash Bas des Pistes (chaque jour de ski • 4 min)",
         subtitle: "Activation express en chaussures de ski juste avant de prendre la première benne.",
         steps: [
           { block: "Bas des Pistes", visualId: "ankle_flex", name: "Appuis tibias sur languettes chaussures", duration: 45, type: "flow" },
@@ -2234,7 +2245,7 @@
       renderAll();
 
       $("finishModalDesc").textContent =
-        `« ${playerWorkout.title} » enregistrée pour le ${formatShortDayMonth(playerDate)}. Cap sur le 19 déc et le 14 jan !`;
+        `« ${playerWorkout.title} » enregistrée pour le ${formatShortDayMonth(playerDate)}. Cap sur le séjour du 20 déc et le 14 jan !`;
       const modal = $("finishModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -2630,7 +2641,7 @@
       if (!dates.has(toISODate(cur))) cur.setDate(cur.getDate() - 1);
       while (toISODate(cur) >= PROGRAM_START) {
         const iso = toISODate(cur);
-        if (dates.has(iso)) count++;
+        if (dates.has(iso) || (DAY_PLAN[iso] && DAY_PLAN[iso][0] === "peak" && iso <= getSystemClampedDate())) count++; // skier = s'entraîner
         else if (!DAY_PLAN[iso] || DAY_PLAN[iso][0] !== "rest") break; // un repos prévu ne casse pas la série
         cur.setDate(cur.getDate() - 1);
       }
@@ -2640,7 +2651,7 @@
     // Blocs ski faits sur les jours prévus (hors repos) jusqu'à aujourd'hui
     function calculateAdherence() {
       const today = getSystemClampedDate();
-      const done = new Set(state.completedSessions.filter(s => s.type === "ski_daily").map(s => s.date));
+      const done = new Set(state.completedSessions.filter(s => s.type === "ski_daily" || s.type === "slopes_flash").map(s => s.date));
       const planned = Object.keys(DAY_PLAN).filter(d => d <= today && DAY_PLAN[d][0] !== "rest");
       return { done: planned.filter(d => done.has(d)).length, total: planned.length };
     }
@@ -2656,9 +2667,10 @@
 
     function renderHeader() {
       const realToday = getSystemClampedDate();
-      const d1 = diffDays(realToday, PEAK_1_DATE);
+      const d1 = diffDays(realToday, TRIP_START);
+      const tripDay = diffDays(TRIP_START, realToday) + 1;
       const d2 = diffDays(realToday, PEAK_2_DATE);
-      $("countdownPeak1").textContent = d1 > 0 ? `J-${d1}` : d1 === 0 ? "JOUR J !" : "FAIT ✓";
+      $("countdownPeak1").textContent = d1 > 0 ? `J-${d1}` : tripDay <= 7 ? `JOUR ${tripDay}/7` : "FAIT ✓";
       $("countdownPeak2").textContent = d2 > 0 ? `J-${d2}` : d2 === 0 ? "JOUR J !" : "FAIT ✓";
 
       const hday = getDayPlan(state.selectedDate);
@@ -2721,7 +2733,7 @@
       const note = $("activeDayNote");
       note.textContent = day.adjusted
         ? "Version allégée activée (jambes lourdes) : récup active aujourd'hui, le plan reprend normalement demain."
-        : DAY_TYPES[day.type].note;
+        : day.phase.id === "trip" ? tripNote(day.iso) : DAY_TYPES[day.type].note;
       note.className = `text-xs font-bold leading-relaxed rounded-xl px-3 py-2 border ${tone}`;
 
       // Bouton « jambes lourdes » : seulement les jours durs ou modérés
@@ -2747,7 +2759,7 @@
         taper: "Affûtage : option Express seulement.",
         mobility: "Veille de ski : option Express seulement.",
         test: "Jour de re-test : rien le matin, ou l'option Express.",
-        peak: "Jour de ski : le Flash Bas des Pistes remplace la séance du matin."
+        peak: "Jour de ski : le Flash Bas des Pistes remplace la séance du matin. Ce soir, la décompression 12 min est prioritaire."
       };
       $("morningHint").textContent = mh[day.type] || "";
 
@@ -2759,7 +2771,7 @@
       $("dailySkiDurationBadge").textContent = `${Math.round(totalWorkoutSeconds(dailyWorkout) / 60)} min`;
       $("dailySkiTitle").textContent = dailyWorkout.title;
       $("dailySkiSubtitle").textContent = dailyWorkout.subtitle;
-      const dailyDone = state.completedSessions.some(s => s.date === state.selectedDate && s.type === "ski_daily");
+      const dailyDone = state.completedSessions.some(s => s.date === state.selectedDate && (s.type === "ski_daily" || (day.type === "peak" && s.type === "slopes_flash")));
       $("dailyDoneBadge").classList.toggle("hidden", !dailyDone);
 
       const isLymph = state.morningVariant === "lymphatic";
@@ -2858,7 +2870,7 @@
         btn.type = "button";
         btn.setAttribute("data-plan-iso", d.iso);
         btn.className = `flex flex-col items-center justify-end h-full w-8 shrink-0 focus:outline-none ${isSelected ? "scale-105" : "opacity-80 hover:opacity-100"}`;
-        const badgeTop = d.iso === PEAK_1_DATE ? "🎿1" : d.iso === PEAK_2_DATE ? "🏔️2" : isDone ? "✓" : "";
+        const badgeTop = d.iso >= TRIP_START && d.iso <= TRIP_END ? "🎿" : d.iso === PEAK_2_DATE ? "🏔️2" : isDone ? "✓" : "";
         btn.innerHTML = `
           <span class="text-[9px] font-black h-3.5 ${d.type === "peak" ? "text-alpine-orange" : "text-alpine-emerald"}">${badgeTop}</span>
           <div class="w-5 rounded-t-lg transition-all ${barColor} ${isSelected ? "ring-2 ring-white" : ""}" style="height: ${Math.round(hPct * 0.85)}px"></div>
@@ -2879,7 +2891,7 @@
           <span class="text-[11px] font-black px-2 py-0.5 rounded-lg border ${loadTone(selDay)}">${DAY_TYPES[selDay.type].label} • ${selDay.load}%</span>
         </div>
         <h4 class="text-sm font-black text-white">${selPhase.title}</h4>
-        <p class="text-xs text-slate-300 leading-relaxed">${selDay.adjusted ? "Version allégée activée (jambes lourdes)." : DAY_TYPES[selDay.type].note}</p>
+        <p class="text-xs text-slate-300 leading-relaxed">${selDay.adjusted ? "Version allégée activée (jambes lourdes)." : selPhase.id === "trip" ? tripNote(selDay.iso) : DAY_TYPES[selDay.type].note}</p>
         <p class="text-[11px] text-slate-400 leading-relaxed">Bloc prévu : ${esc(selWorkout.title)}</p>
         ${doneThatDay.length ? `<p class="text-[11px] font-bold text-alpine-emerald">✓ Fait ce jour-là : ${doneThatDay.map(s => esc(s.title)).join(" • ")}</p>` : ""}
         <div class="pt-1 flex gap-2">
@@ -2928,7 +2940,7 @@
         { key: "morning_lymph", badge: "MATIN • LYMPHATIQUE SKI+", data: buildMorningLymphatic(false) },
         { key: "morning_classic", badge: "MATIN • CLASSIQUE SANS SAUT", data: buildMorningClassic(false) },
         { key: "evening", badge: "SOIR • DÉCOMPRESSION CHANTIER", data: buildEveningDecompression() },
-        { key: "slopes_flash", badge: "19 DÉC & 14 JAN • BAS DES PISTES", data: buildSlopesFlash() }
+        { key: "slopes_flash", badge: "CHAQUE JOUR DE SKI • BAS DES PISTES", data: buildSlopesFlash() }
       ];
 
       $("sessionsCatalogList").innerHTML = catalog.map(item => {
