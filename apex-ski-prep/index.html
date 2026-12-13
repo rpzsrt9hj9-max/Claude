@@ -747,6 +747,7 @@
           <button onclick="setVisualFilter('all')" data-vfilter="all" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-black shrink-0">Tous</button>
           <button onclick="setVisualFilter('matin')" data-vfilter="matin" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-black shrink-0">Matin & Drainage</button>
           <button onclick="setVisualFilter('ski')" data-vfilter="ski" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-black shrink-0">Cuisses, Caisse & Genoux</button>
+          <button onclick="setVisualFilter('salle')" data-vfilter="salle" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-black shrink-0">Salle (machines)</button>
           <button onclick="setVisualFilter('soir')" data-vfilter="soir" class="vfilter-btn px-3 py-1.5 rounded-xl text-xs font-black shrink-0">Soir Décompression</button>
         </div>
       </div>
@@ -826,6 +827,7 @@
       <div id="playerSwitchSideBanner" class="hidden px-4 py-1 rounded-xl bg-alpine-orange/20 border border-alpine-orange text-alpine-orange text-xs font-black uppercase tracking-wider animate-pulse">⇄ Change de jambe / de côté !</div>
       <div class="w-full bg-alpine-card border border-alpine-border rounded-3xl p-3 relative">
         <div id="playerRestPreviewTag" class="hidden mb-1.5 py-1 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-black uppercase tracking-wide">SOUFFLE ! REGARDE LE MOUVEMENT À SUIVRE :</div>
+        <button id="playerAddRestBtn" onclick="playerAddRest(30)" class="hidden mb-1.5 text-[11px] font-black text-amber-300 bg-alpine-bg border border-amber-400/40 px-3 py-1 rounded-full">+30 s de repos (machine prise)</button>
         <div class="flex items-center justify-between gap-3">
           <div id="playerVisualStage" class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl bg-alpine-bg border border-alpine-border/80 shrink-0 flex items-center justify-center p-1"></div>
           <div class="flex-1 flex flex-col items-center justify-center pr-1">
@@ -890,6 +892,164 @@
     // 1. DICTIONNAIRE VISUEL : 16 PANTINS SVG ANIMÉS + EXPLICATIONS
     // =======================================================================
     const EXERCISE_VISUALS = {
+      leg_press: {
+        id: "leg_press", category: "salle",
+        title: "Presse à cuisses",
+        zone: "Quadriceps + Fessiers",
+        how: "Dos et fesses collés au dossier, pieds largeur de hanches au milieu du plateau. Descends lentement jusqu'à ~90° de genou, puis pousse fort sans verrouiller les genoux en haut.",
+        why: "Charge lourde sur les cuisses sans fatiguer le dos : la base de la force en virage.",
+        avoid: "Ne décolle pas les fesses du siège en bas, ne laisse pas les genoux rentrer vers l'intérieur.",
+        safetyShort: "✓ Fesses collées • Genoux dans l'axe • Pas de verrouillage en haut",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="160" x2="160" y2="160" stroke="#334155" stroke-width="3"/>
+            <line x1="30" y1="150" x2="70" y2="96" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="40" cy="104" r="10" fill="#E2E8F0"/>
+            <line x1="46" y1="114" x2="70" y2="140" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+            <g>
+              <line x1="70" y1="140" x2="100" y2="104" stroke="#00E5FF" stroke-width="9" stroke-linecap="round"/>
+              <line x1="100" y1="104" x2="128" y2="122" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
+              <line x1="122" y1="96" x2="140" y2="134" stroke="#FF6B2C" stroke-width="7" stroke-linecap="round"/>
+              <animateTransform attributeName="transform" type="translate" values="0 0; 10 -6; 0 0" dur="2.4s" repeatCount="indefinite"/>
+            </g>
+            <line x1="130" y1="150" x2="168" y2="80" stroke="#475569" stroke-width="4" stroke-dasharray="5 4"/>
+          </svg>`
+      },
+      leg_ext: {
+        id: "leg_ext", category: "salle",
+        title: "Leg extension",
+        zone: "Quadriceps (vaste interne, stabilité du genou)",
+        how: "Dos contre le dossier, genou aligné avec l'axe de la machine, rouleau sur le bas du tibia. Tends les jambes sans élan, redescends en 2-3 s.",
+        why: "Isole les quadriceps et renforce le genou dans la position de schuss ; le maintien en haut imite la brûlure des longues pistes.",
+        avoid: "Pas d'à-coups, pas de charge qui t'oblige à décoller les fesses.",
+        safetyShort: "✓ Genou aligné avec l'axe • Sans élan • Descente lente",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="160" x2="160" y2="160" stroke="#334155" stroke-width="3"/>
+            <line x1="60" y1="60" x2="60" y2="118" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+            <line x1="60" y1="118" x2="104" y2="118" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="72" cy="54" r="10" fill="#E2E8F0"/>
+            <line x1="72" y1="66" x2="74" y2="108" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+            <line x1="74" y1="108" x2="110" y2="108" stroke="#00E5FF" stroke-width="9" stroke-linecap="round"/>
+            <g>
+              <line x1="110" y1="108" x2="112" y2="148" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="114" cy="142" r="6" fill="#FF6B2C"/>
+              <animateTransform attributeName="transform" type="rotate" values="0 110 108; -75 110 108; 0 110 108" dur="2.6s" repeatCount="indefinite"/>
+            </g>
+          </svg>`
+      },
+      leg_curl: {
+        id: "leg_curl", category: "salle",
+        title: "Leg curl",
+        zone: "Ischio-jambiers",
+        how: "Genou aligné avec l'axe de la machine, rouleau juste au-dessus du talon. Ramène le talon vers les fesses, puis retiens 3 s au retour.",
+        why: "Des ischios forts freinent le tibia vers l'avant : c'est la meilleure protection du ligament croisé au ski.",
+        avoid: "Ne cambre pas le dos et ne décolle pas les hanches pour tricher.",
+        safetyShort: "✓ Hanches plaquées • Retour freiné 3s",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="132" x2="150" y2="132" stroke="#64748B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="40" y1="132" x2="40" y2="160" stroke="#475569" stroke-width="4"/>
+            <line x1="130" y1="132" x2="130" y2="160" stroke="#475569" stroke-width="4"/>
+            <circle cx="30" cy="114" r="10" fill="#E2E8F0"/>
+            <line x1="42" y1="120" x2="92" y2="122" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+            <line x1="92" y1="122" x2="126" y2="122" stroke="#00E5FF" stroke-width="9" stroke-linecap="round"/>
+            <g>
+              <line x1="126" y1="122" x2="160" y2="122" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="154" cy="114" r="6" fill="#FF6B2C"/>
+              <animateTransform attributeName="transform" type="rotate" values="0 126 122; -95 126 122; 0 126 122" dur="2.6s" repeatCount="indefinite"/>
+            </g>
+          </svg>`
+      },
+      rdl: {
+        id: "rdl", category: "salle",
+        title: "Soulevé de terre jambes semi-tendues (roumain)",
+        zone: "Ischios + Fessiers + Dos",
+        how: "Debout, barre ou haltères contre les cuisses, genoux légèrement fléchis. Pousse les fesses vers l'arrière en gardant le dos plat ; la barre glisse le long des cuisses jusqu'au-dessous des genoux, puis remonte en serrant les fessiers.",
+        why: "Renforce toute la chaîne arrière qui te tient en position basse et protège les genoux, sans la fatigue d'un deadlift lourd au sol.",
+        avoid: "Jamais le dos rond. Charge modérée : arrête la descente quand le dos veut s'arrondir.",
+        safetyShort: "✓ Dos plat • Barre collée aux cuisses • 3 reps en réserve",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="160" x2="160" y2="160" stroke="#334155" stroke-width="3"/>
+            <line x1="84" y1="98" x2="88" y2="128" stroke="#00E5FF" stroke-width="9" stroke-linecap="round"/>
+            <line x1="88" y1="128" x2="84" y2="158" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
+            <g>
+              <line x1="84" y1="98" x2="84" y2="48" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="84" cy="36" r="10" fill="#E2E8F0"/>
+              <line x1="84" y1="56" x2="88" y2="96" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+              <line x1="74" y1="98" x2="102" y2="98" stroke="#FF6B2C" stroke-width="6" stroke-linecap="round"/>
+              <animateTransform attributeName="transform" type="rotate" values="0 84 98; 70 84 98; 0 84 98" dur="3s" repeatCount="indefinite"/>
+            </g>
+          </svg>`
+      },
+      adductor: {
+        id: "adductor", category: "salle",
+        title: "Machine adducteurs / abducteurs",
+        zone: "Intérieur et extérieur des cuisses",
+        how: "Assis, dos contre le dossier. Adducteurs : serre les jambes lentement et retiens 2 s. Abducteurs : écarte en contrôlant le retour.",
+        why: "Stabilise le genou et le bassin quand tu mets sur les carres et quand une jambe part.",
+        avoid: "Amplitude confortable, pas de rebond en position écartée.",
+        safetyShort: "✓ Lent • Retiens 2s • Amplitude confortable",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="56" y1="70" x2="56" y2="120" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="90" cy="46" r="10" fill="#E2E8F0"/>
+            <line x1="90" y1="58" x2="90" y2="104" stroke="#CBD5E1" stroke-width="12" stroke-linecap="round"/>
+            <g>
+              <line x1="86" y1="108" x2="56" y2="150" stroke="#00E5FF" stroke-width="9" stroke-linecap="round"/>
+              <animateTransform attributeName="transform" type="rotate" values="0 86 108; -24 86 108; 0 86 108" dur="2.4s" repeatCount="indefinite"/>
+            </g>
+            <g>
+              <line x1="94" y1="108" x2="124" y2="150" stroke="#00E5FF" stroke-width="9" stroke-linecap="round"/>
+              <animateTransform attributeName="transform" type="rotate" values="0 94 108; 24 94 108; 0 94 108" dur="2.4s" repeatCount="indefinite"/>
+            </g>
+            <circle cx="90" cy="150" r="5" fill="#FF6B2C" class="anim-glow"/>
+          </svg>`
+      },
+      back_ext: {
+        id: "back_ext", category: "salle",
+        title: "Banc à lombaires (extension du dos)",
+        zone: "Lombaires + Fessiers + Ischios",
+        how: "Hanches calées sur le coussin, bras croisés sur la poitrine. Descends le buste lentement puis remonte jusqu'à l'alignement jambes-buste, pas plus haut.",
+        why: "Un dos solide encaisse les heures en position fléchie et les bosses en fin de journée.",
+        avoid: "Pas d'hyperextension en haut, pas d'élan.",
+        safetyShort: "✓ Remonte jusqu'à l'alignement, pas plus • Lent",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="160" x2="160" y2="160" stroke="#334155" stroke-width="3"/>
+            <line x1="96" y1="110" x2="150" y2="150" stroke="#00E5FF" stroke-width="9" stroke-linecap="round"/>
+            <rect x="84" y="104" width="20" height="10" rx="4" fill="#64748B"/>
+            <g>
+              <line x1="96" y1="110" x2="44" y2="84" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="34" cy="78" r="10" fill="#E2E8F0"/>
+              <animateTransform attributeName="transform" type="rotate" values="0 96 110; -60 96 110; 0 96 110" dur="3s" repeatCount="indefinite"/>
+            </g>
+          </svg>`
+      },
+      rower: {
+        id: "rower", category: "salle",
+        title: "Rameur",
+        zone: "Cardio + Jambes + Dos",
+        how: "Pousse d'abord avec les jambes, puis bascule le buste et tire la poignée vers le bas des côtes. Retour dans l'ordre inverse : bras, buste, jambes.",
+        why: "Cardio complet qui fait monter le cœur sans impact, avec une poussée de jambes proche de la relance en ski.",
+        avoid: "Ne tire pas avec le dos rond, ne monte pas les épaules.",
+        safetyShort: "✓ Jambes, buste, bras • Dos droit",
+        svg: () => `
+          <svg viewBox="0 0 180 180" class="w-full h-full">
+            <line x1="20" y1="146" x2="164" y2="146" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="156" cy="128" r="14" fill="none" stroke="#475569" stroke-width="4"/>
+            <g>
+              <circle cx="66" cy="78" r="10" fill="#E2E8F0"/>
+              <line x1="66" y1="90" x2="60" y2="134" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round"/>
+              <line x1="60" y1="134" x2="96" y2="116" stroke="#00E5FF" stroke-width="9" stroke-linecap="round"/>
+              <line x1="96" y1="116" x2="124" y2="140" stroke="#00E5FF" stroke-width="8" stroke-linecap="round"/>
+              <line x1="64" y1="100" x2="104" y2="108" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="106" cy="108" r="4" fill="#FF6B2C"/>
+              <animateTransform attributeName="transform" type="translate" values="30 0; -6 0; 30 0" dur="2.2s" repeatCount="indefinite"/>
+            </g>
+          </svg>`
+      },
       stairs: {
         id: "stairs", category: "ski",
         title: "Montées d'escalier (cardio chantier)",
@@ -2593,65 +2753,118 @@
       };
     }
 
-    // Séance en salle : charges + vélo/rameur, plus de stimulus qu'au poids du corps
+    // Séance en salle : séries par machine (on finit toutes les séries d'une machine avant de passer à la suivante)
+    // Une "série" (manual) attend que tu appuies sur ✓ ; sa durée est une estimation pour les jauges.
+    function gymVariantIndex(iso) {
+      return state.completedSessions.filter(s => s.date < iso && String(s.title || "").startsWith("Salle")).length % 2;
+    }
+
     function buildGymSession(day, cal, cap) {
+      const iso = day.iso || state.selectedDate;
       const wt = day.phase.workoutType;
       const hard = day.type === "hard";
-      const ecc = wt === "eccentric" ? "4s" : "3s";
+      const ecc = wt === "eccentric" ? 4 : 3;
+      const daysToPeak = Math.min(...[TRIP_START, PEAK_2_DATE].filter(d => d > iso).map(d => diffDays(iso, d)), 99);
+      const fresh = daysToPeak <= 5; // dernière salle avant le ski : rien de nouveau, une série de moins, loin de l'échec
+      const variant = fresh ? 0 : gymVariantIndex(iso); // avant le ski : la séance A, déjà connue
       const calm = [
         { block: "Retour au calme", visualId: "psoas_stretch", name: "Étirement psoas (G/D)", duration: 60, type: "calm", bilateral: true },
-        { block: "Retour au calme", visualId: "breath_shrug", name: "Respiration lente, épaules relâchées", duration: 60, type: "calm" }
+        { block: "Retour au calme", visualId: "breath_shrug", name: "Respiration lente, épaules relâchées", duration: 30, type: "calm" }
       ];
-      if (day.type === "recovery") {
+      // Exercice = une machine. sets : nb de séries ; reps : texte ; est : durée estimée d'une série ; rest : repos entre séries
+      const station = (ex, sets, warm) => {
+        const out = [];
+        const tag = ex.short;
+        if (warm) {
+          out.push({ block: `${tag} • chauffe`, visualId: ex.vid, name: `${ex.name} — série de chauffe légère`, reps: "12 reps légères", duration: 40, type: "work", manual: true });
+          out.push({ block: `${tag} • chauffe`, visualId: ex.vid, name: "Récup : monte la charge de travail", duration: 60, type: "rest" });
+        }
+        for (let k = 1; k <= sets; k++) {
+          out.push({ block: `${tag} • série ${k}/${sets}`, visualId: ex.vid, name: ex.name, reps: ex.reps, cue: ex.cue, duration: ex.est, type: "work", manual: true, bilateral: !!ex.bilateral });
+          if (k < sets) out.push({ block: `${tag} • série ${k}/${sets}`, visualId: ex.vid, name: `Récup ${ex.rest}s, reste à la machine`, duration: ex.rest, type: "rest" });
+        }
+        out.push({ block: "Changement de machine", visualId: ex.vid, name: "Note ta charge, bois, va à la machine suivante", duration: 45, type: "rest", transition: true });
+        return out;
+      };
+      const EX = {
+        press:  { short: "Presse", vid: "leg_press", name: "Presse à cuisses", reps: hard ? "8-10 reps" : "12 reps", est: 45, rest: hard ? 105 : 75,
+                  cue: `Descente ${ecc}s jusqu'à ~90° de genou, pousse fort. Genoux dans l'axe des pieds. ${fresh ? "Garde 3 reps en réserve." : "La dernière rep doit être dure, jamais moche."}` },
+        hack:   { short: "Hack squat", vid: "squat_tempo", name: "Hack squat (si pris : squat goblet haltère)", reps: "8-10 reps", est: 45, rest: 105,
+                  cue: `Descente ${ecc}s, remonte puissant. 2 reps en réserve.` },
+        rdl:    { short: "Soulevé roumain", vid: "rdl", name: "Soulevé de terre jambes semi-tendues (barre ou haltères)", reps: "8 reps", est: 40, rest: 105,
+                  cue: "Dos plat, la barre frôle les cuisses, fesses vers l'arrière jusqu'à l'étirement des ischios. Charge modérée : 3 reps en réserve." },
+        curl:   { short: "Leg curl", vid: "leg_curl", name: "Leg curl (assis ou allongé)", reps: hard ? "10-12 reps" : "12-15 reps", est: 40, rest: 60,
+                  cue: "Ramène vite, retiens 3s au retour. Les ischios protègent tes genoux en virage." },
+        ext:    { short: "Leg extension", vid: "leg_ext", name: "Leg extension", reps: hard ? "12 reps + 15s tenu en haut" : "15 reps", est: hard ? 50 : 45, rest: 60,
+                  cue: "Contrôlé, pas d'élan. Sur la dernière rep, tiens jambes tendues 15s : c'est la brûlure du schuss." },
+        bulg:   { short: "Fentes bulgares", vid: "reverse_lunge", name: "Fentes bulgares haltères (G puis D)", reps: "8 reps par jambe", est: 80, rest: 75, bilateral: true,
+                  cue: "Pied arrière sur le banc, descends droit, genou avant dans l'axe. Change de jambe sans pause." },
+        add:    { short: "Adducteurs", vid: "adductor", name: "Machine adducteurs (puis abducteurs si libre)", reps: "15 reps", est: 40, rest: 45,
+                  cue: "Serre lentement, retiens 2s. Stabilise les genoux et les carres." },
+        back:   { short: "Lombaires", vid: "back_ext", name: "Banc à lombaires (extension du dos)", reps: "12 reps lentes", est: 40, rest: 45,
+                  cue: "Monte jusqu'à l'alignement du corps, pas plus haut. Le dos encaisse 6h de ski par jour." },
+        calf:   { short: "Mollets", vid: "calf_pump", name: "Mollets à la presse ou machine mollets", reps: "15 reps", est: 35, rest: 45,
+                  cue: "Grande amplitude, 1s en haut." }
+      };
+      const warmup = (sec, rower) => ({ block: "Échauffement", visualId: rower ? "rower" : "bike", name: `${rower ? "Rameur" : "Vélo"} progressif (ça monte toutes les 2 min)`, duration: sec, type: "pulse" });
+
+      if (day.type === "recovery" || day.type === "taper" || day.type === "test") {
+        const bike = Math.min(900, Math.max(300, cap - 600));
         const steps = [
-          { block: "Vélo récup", visualId: "bike", name: "Vélo très facile, résistance basse (tu peux discuter)", duration: Math.min(900, Math.max(300, cap - 420)), type: "flow" },
-          { block: "Contrôle", visualId: "step_down", name: "Contrôle genou sur 1 jambe (G/D)", duration: 50, type: "work", bilateral: true },
-          { block: "Contrôle", visualId: "glute_bridge", name: "Pont fessier 1 jambe lent (G/D)", duration: 60, type: "work", bilateral: true },
+          { block: "Vélo récup", visualId: "bike", name: "Vélo facile, résistance basse (tu peux discuter)", duration: bike, type: "pulse" },
+          ...station({ ...EX.curl, reps: "15 reps légères", rest: 45 }, 2, false),
+          ...station({ ...EX.ext, reps: "15 reps légères", est: 40, rest: 45, cue: "Charge légère, mouvement fluide : on fait circuler, zéro brûlure." }, 2, false),
           { block: "Mobilité", visualId: "hip_open", name: "Ouverture de hanche debout (G/D)", duration: 60, type: "flow", bilateral: true },
           ...calm
         ];
-        return { id: "gym_recovery", title: "Salle • Récup active vélo", subtitle: "Vélo tout doux pour faire circuler, puis contrôle genou : tu dois sortir plus frais qu'en entrant.", steps };
+        return { id: "gym_recovery", title: "Salle • Récup active", subtitle: "Vélo tout doux puis 2 machines légères : tu dois sortir plus frais qu'en entrant.", steps,
+          machines: "vélo, leg curl, leg extension (léger)" };
       }
-      const make = (sets, intervals) => {
-        const steps = [
-          { block: "Échauffement", visualId: "bike", name: "Vélo progressif (résistance qui monte toutes les 2 min)", duration: 300, type: "flow" },
-          { block: "Échauffement", visualId: "ankle_flex", name: "Flexions chevilles & hanches (G/D)", duration: 50, type: "flow", bilateral: true },
-          { block: "Blindage genoux", visualId: "step_down", name: "Descente freinée 1 jambe sur step (G/D)", duration: 60, type: "work", bilateral: true }
-        ];
-        const strength = [
-          ["squat_tempo", `Presse à cuisses ou squat goblet : 8 reps, ${ecc} à la descente`, 50, 90],
-          ["reverse_lunge", "Fentes bulgares haltères : 8 reps par jambe (G puis D)", 75, 75],
-          ["glute_bridge", "Hip thrust ou soulevé de terre jambes tendues : 10 reps", 45, 60]
-        ];
-        for (let k = 1; k <= sets; k++) {
-          strength.forEach(([vid, name, work, rest], i) => {
-            if (i === 2 && k > 2) return;
-            steps.push({ block: `Force (${k}/${sets})`, visualId: vid, name, duration: work, type: "work" });
-            steps.push({ block: `Force (${k}/${sets})`, visualId: vid, name: "Récup : recharge, souffle", duration: rest, type: "rest" });
-          });
-        }
+
+      // Séance A (dominante quadriceps) / B (chaîne arrière + deadlift), alternées
+      const A = [["press", 4, true], ["curl", 3], ["ext", 3], ["bulg", 2], ["add", 2]];
+      const B = [["rdl", 4, true], ["hack", 3], ["curl", 3], ["ext", 2], ["back", 2]];
+      const M = variant ? [["rdl", 3, true], ["ext", 3], ["curl", 3], ["back", 2]] : [["press", 3, true], ["curl", 3], ["ext", 2], ["add", 2]];
+      const plan = hard ? (variant ? B : A) : M;
+      const rower = !!variant;
+      const long = wt === "black_slope";
+      const make = (lvl) => {
+        // niveaux de réduction : 1 = finisher -1 ; 2 = dernier exo retiré ; 3 = 1 série de moins sur la machine principale ; 4+ = encore
+        let list = plan.map(([k, s, w]) => [k, s, w]);
+        if (fresh) list = list.map(([k, s, w]) => [k, Math.max(2, s - 1), w]);
+        let fin = hard ? (long ? 4 : 5) : 600;
+        if (lvl >= 1) fin = hard ? fin - 1 : 480;
+        if (lvl >= 2) list = list.slice(0, -1);
+        if (lvl >= 3) list[0][1] = Math.max(2, list[0][1] - 1);
+        if (lvl >= 4) list = list.map(([k, s, w]) => [k, Math.max(2, s - 1), w]);
+        if (lvl >= 5) { list = list.slice(0, -1); fin = hard ? Math.max(2, fin - 1) : 360; }
+        if (lvl >= 6) { list = list.slice(0, 2); fin = hard ? 2 : 300; }
+        const steps = [warmup(lvl >= 4 ? 240 : 300, rower)];
+        list.forEach(([k, s, w]) => steps.push(...station(EX[k], s, w)));
         if (hard) {
-          const long = wt === "black_slope";
-          const on = long ? 90 : 45, off = long ? 90 : 75;
-          for (let t = 1; t <= intervals; t++) {
-            steps.push({ block: `Descentes vélo (${t}/${intervals})`, visualId: "bike", name: long ? "Descente longue : 30s assis lourd, 30s debout, 30s à fond" : "Descente : résistance élevée, cadence 85", duration: on, type: "pulse" });
-            steps.push({ block: `Descentes vélo (${t}/${intervals})`, visualId: "bike", name: "Télésiège : mouline tout doux", duration: off, type: "rest" });
+          const on = long ? 90 : 40, off = long ? 90 : 80, mach = rower ? "Rameur" : "Vélo";
+          for (let t = 1; t <= fin; t++) {
+            steps.push({ block: `Descentes ${mach.toLowerCase()} (${t}/${fin})`, visualId: rower ? "rower" : "bike", name: long ? `${mach} : 30s fort, 30s plus fort, 30s à fond` : `${mach} : à fond, comme une descente`, duration: on, type: "pulse" });
+            if (t < fin) steps.push({ block: `Descentes ${mach.toLowerCase()} (${t}/${fin})`, visualId: rower ? "rower" : "bike", name: "Télésiège : tout doux", duration: off, type: "rest" });
           }
         } else {
-          steps.push({ block: "Cardio tempo", visualId: "bike", name: "Vélo tempo : soutenu, tu parles par phrases courtes", duration: intervals * 120, type: "pulse" });
+          steps.push({ block: "Cardio tempo", visualId: rower ? "rower" : "bike", name: `${rower ? "Rameur" : "Vélo"} tempo : soutenu, tu parles par phrases courtes`, duration: fin, type: "pulse" });
         }
-        return steps.concat(calm);
+        return { steps: steps.concat(calm), list };
       };
-      const ladder = hard ? [[3, 6], [3, 5], [2, 5], [2, 4], [2, 3], [1, 3]] : [[2, 5], [2, 4], [2, 3], [1, 3], [1, 2]];
-      let steps;
-      for (const [sets, n] of ladder) { steps = make(sets, n); if (steps.reduce((a, x) => a + x.duration, 0) <= cap) break; }
+      let res;
+      for (let lvl = 0; lvl <= 6; lvl++) { res = make(lvl); if (res.steps.reduce((a, x) => a + x.duration, 0) <= cap) break; }
+      const names = res.list.map(([k, s]) => `${EX[k].short.toLowerCase()} ${s}×${EX[k].reps.split(" ")[0]}`);
       return {
-        id: `gym_${day.phase.id}_${day.type}`,
-        title: `Salle • ${day.catchup ? "Rattrapage intense" : DAY_TYPES[day.type].label} • ${day.phase.shortName}`,
-        subtitle: hard
-          ? `Charges lourdes mais propres (2 reps en réserve) puis descentes simulées au vélo${wt === "black_slope" ? " longues comme une piste noire" : ""}. Prends une charge qui rend la dernière rep difficile, jamais moche.`
-          : "Force modérée (3-4 reps en réserve) + vélo tempo. Tu dois finir en te disant que tu aurais pu en faire plus.",
-        steps
+        id: `gym_${day.phase.id}_${day.type}_${variant ? "b" : "a"}`,
+        title: `Salle ${variant ? "B" : "A"} • ${day.catchup ? "Rattrapage intense" : DAY_TYPES[day.type].label} • ${day.phase.shortName}`,
+        subtitle: (hard
+          ? (variant ? "Séance B — chaîne arrière : soulevé roumain, hack squat, ischios, lombaires, puis descentes au rameur." : "Séance A — quadriceps : presse lourde, ischios, extensions, fentes bulgares, adducteurs, puis descentes au vélo.")
+          : "Séance modérée : peu de machines, charges confortables (3-4 reps en réserve), puis cardio tempo.")
+          + " Toutes les séries sur une machine avant de passer à la suivante. Appuie sur ✓ à la fin de chaque série : le repos démarre tout seul."
+          + (fresh ? " Dernière salle avant le ski : une série de moins, rien de nouveau, 3 reps en réserve." : ""),
+        machines: `${rower ? "rameur" : "vélo"}, ${names.join(", ")}, puis ${hard ? "intervalles" : "tempo"} ${rower ? "rameur" : "vélo"}`,
+        steps: res.steps
       };
     }
 
@@ -2865,7 +3078,7 @@
               </div>
             </div>
             <div class="text-right shrink-0">
-              <span class="block text-xs font-black text-white tabular-nums">${st.duration}s</span>
+              <span class="block text-xs font-black text-white tabular-nums">${st.manual ? (st.reps || "série") : `${st.duration}s`}</span>
               <span class="text-[10px] font-bold text-alpine-cyan">Démo →</span>
             </div>
           </button>`;
@@ -2997,12 +3210,13 @@
         if (whole !== prevWhole) {
           const st = playerWorkout.steps[pStepIdx];
           const half = Math.floor(st.duration / 2);
-          if (st.bilateral && whole === half && whole > 3) sfx.half();
-          if (whole <= 3 && whole >= 1) sfx.tick();
+          if (!st.manual && st.bilateral && whole === half && whole > 3) sfx.half();
+          if (!st.manual && whole <= 3 && whole >= 1) sfx.tick();
           if (whole % 5 === 0) saveResume();
           prevWhole = whole;
         }
 
+        if (pStepRem <= 0 && playerWorkout.steps[pStepIdx].manual) { renderPlayerUI(); return; } // série : on attend ton ✓
         if (pStepRem <= 0) {
           if (pStepIdx < playerWorkout.steps.length - 1) {
             pStepIdx++;
@@ -3033,7 +3247,35 @@
       if (playerOpen) renderPlayerUI();
     }
 
-    function playerTogglePlay() { if (pRunning) playerPause(); else playerStart(); }
+    function playerTogglePlay() {
+      const st = playerWorkout && playerWorkout.steps[pStepIdx];
+      if (pRunning && st && st.manual) { playerSetDone(); return; }
+      if (pRunning) playerPause(); else playerStart();
+    }
+
+    // Série terminée : on passe au repos (qui démarre tout seul)
+    function playerSetDone() {
+      if (!playerWorkout) return;
+      if (pStepIdx >= playerWorkout.steps.length - 1) { finishPlayerWorkout(); return; }
+      pStepIdx++;
+      pStepRem = playerWorkout.steps[pStepIdx].duration;
+      pLastTick = Date.now();
+      pRenderedVisualKey = "";
+      saveResume();
+      const nxt = playerWorkout.steps[pStepIdx];
+      if (nxt.type === "rest" || nxt.type === "calm") sfx.rest(); else sfx.go();
+      if (!pRunning) playerStart(); else renderPlayerUI();
+    }
+
+    // Repos un peu plus long si la machine suivante est prise
+    function playerAddRest(sec) {
+      if (!playerWorkout) return;
+      const st = playerWorkout.steps[pStepIdx];
+      if (st.type !== "rest") return;
+      pStepRem += sec;
+      saveResume();
+      renderPlayerUI();
+    }
 
     function playerPrevStep() {
       if (!playerWorkout) return;
@@ -3111,9 +3353,16 @@
       $("playerTotalBar").style.width = `${totalPct.toFixed(1)}%`;
       $("playerStepCounter").textContent = `${pStepIdx + 1} / ${playerWorkout.steps.length}`;
       $("playerBlockLabel").textContent = step.block;
-      $("playerBigTime").textContent = formatMMSS(pStepRem);
+      const big = $("playerBigTime");
+      if (step.manual) {
+        big.textContent = step.reps || "Série";
+        big.className = "text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight text-center";
+      } else {
+        big.textContent = formatMMSS(pStepRem);
+        big.className = "text-5xl sm:text-6xl font-black tabular-nums text-white tracking-tight leading-none";
+      }
 
-      const stepPct = step.duration > 0 ? Math.max(0, (pStepRem / step.duration) * 100) : 0;
+      const stepPct = step.duration > 0 ? (step.manual ? Math.min(100, ((step.duration - pStepRem) / step.duration) * 100) : Math.max(0, (pStepRem / step.duration) * 100)) : 0;
       const stepBar = $("playerStepBar");
       stepBar.style.width = `${stepPct.toFixed(1)}%`;
 
@@ -3122,16 +3371,25 @@
       const meta = getVisualMeta(displayVisualId);
 
       const restBanner = $("playerRestPreviewTag");
-      if (isRestWithNext) {
-        restBanner.classList.remove("hidden");
-        restBanner.textContent = `SOUFFLE ! À SUIVRE DANS ${Math.ceil(pStepRem)}S : ${nextStep.name.toUpperCase()}`;
-        $("playerExName").textContent = `À suivre : ${nextStep.name}`;
+      const bannerRest = "mb-1.5 py-1 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-black uppercase tracking-wide";
+      const bannerSet = "mb-1.5 py-1 px-2.5 rounded-xl bg-alpine-cyan/15 border border-alpine-cyan/40 text-alpine-cyan text-[11px] font-black uppercase tracking-wide";
+      const howTarget = isRestWithNext ? nextStep : step;
+      if (step.manual) {
+        restBanner.className = bannerSet;
+        restBanner.textContent = `⏱ ${formatMMSS(Math.max(0, step.duration - pStepRem))} • appuie sur ✓ quand la série est faite`;
+        $("playerExName").textContent = step.name;
+      } else if (isRestWithNext) {
+        restBanner.className = bannerRest;
+        const nm = nextStep.manual ? `${nextStep.name} — ${nextStep.reps || ""}` : nextStep.name;
+        restBanner.textContent = `SOUFFLE ! ${step.transition ? "MACHINE SUIVANTE" : "À SUIVRE"} DANS ${Math.ceil(pStepRem)}S : ${nm.toUpperCase()}`;
+        $("playerExName").textContent = `À suivre : ${nextStep.name}${nextStep.manual && nextStep.reps ? ` (${nextStep.reps})` : ""}`;
       } else {
-        restBanner.classList.add("hidden");
+        restBanner.className = bannerRest + " hidden";
         $("playerExName").textContent = step.name;
       }
+      $("playerAddRestBtn").classList.toggle("hidden", !(step.type === "rest" && nextStep && nextStep.manual));
 
-      $("playerExPlainHow").textContent = meta.how;
+      $("playerExPlainHow").textContent = howTarget.cue ? `${howTarget.cue} — ${meta.how}` : meta.how;
       $("playerExSafety").textContent = meta.safetyShort;
 
       const visualCacheKey = `${pStepIdx}_${displayVisualId}`;
@@ -3155,14 +3413,17 @@
       stepBar.className = `h-full ${barCls} transition-all duration-150`;
 
       const half = step.duration / 2;
-      const showSwitch = step.bilateral && pStepRem <= half && pStepRem >= half - 5;
+      const showSwitch = !step.manual && step.bilateral && pStepRem <= half && pStepRem >= half - 5;
       $("playerSwitchSideBanner").classList.toggle("hidden", !showSwitch);
 
       $("playerNextName").textContent = nextStep ? nextStep.name : "Fin de la séance 🏔️";
-      $("playerNextDur").textContent = nextStep ? `${nextStep.duration}s` : "00s";
+      $("playerNextDur").textContent = nextStep ? (nextStep.manual ? (nextStep.reps || "série") : `${nextStep.duration}s`) : "00s";
 
       const ppBtn = $("playerPlayPauseBtn");
-      if (pRunning) {
+      if (pRunning && step.manual) {
+        ppBtn.textContent = "✓ SÉRIE FAITE";
+        ppBtn.className = "col-span-3 py-3.5 rounded-2xl bg-alpine-emerald text-slate-950 font-black text-base tracking-wide shadow-lg shadow-alpine-emerald/25 active:scale-95";
+      } else if (pRunning) {
         ppBtn.textContent = "⏸ PAUSE";
         ppBtn.className = "col-span-3 py-3.5 rounded-2xl bg-alpine-cardLight border border-alpine-cyan text-alpine-cyan font-black text-base tracking-wide active:scale-95";
       } else {
@@ -4066,9 +4327,10 @@
         } else if (b.kind === "stack" || b.kind === "gym") {
           if (a.cardio + a.force < 60) return;
           const tot = a.cardio + a.force;
-          body = b.kind === "gym" ? `≈ ${fmtM(Math.max(tot, state.schedule.maxGym * 60))} min : charges + vélo/rameur` : `≈ ${fmtM(tot)} min : ${blockAllocTxt(a)}${b.evening ? " • sans cardio intense" : ""}`;
+          body = b.kind === "gym" ? `≈ ${state.schedule.maxGym} min, une machine à la fois : ${gymMachinesTxt(iso)}` : `≈ ${fmtM(tot)} min : ${blockAllocTxt(a)}${b.evening ? " • sans cardio intense" : ""}`;
           btns = b.kind === "gym"
-            ? `<button onclick="openWorkoutPlayer('ski_daily')" class="px-3 py-1.5 rounded-xl bg-alpine-cyan text-slate-950 text-[11px] font-black">▶</button>`
+            ? `<button onclick="openWorkoutPreviewModal('ski_daily')" class="px-2.5 py-1.5 rounded-xl bg-alpine-card border border-alpine-border text-[11px] font-black text-slate-200">Voir</button>
+               <button onclick="openWorkoutPlayer('ski_daily')" class="px-3 py-1.5 rounded-xl bg-alpine-cyan text-slate-950 text-[11px] font-black">▶</button>`
             : `<button onclick="launchBlock('${b.id}')" class="px-3 py-1.5 rounded-xl bg-alpine-cyan text-slate-950 text-[11px] font-black">▶</button>`;
         } else if (b.kind === "decomp") {
           if (decompDone) return;
@@ -4359,7 +4621,7 @@ type : flow = mobilité, work = effort musculaire, pulse = effort cardio, rest =
         const w = sanitizeCustomWorkout(val);
         if (!w) throw { code: "bad_output" };
         lastClaudeSnack = w;
-        txt.textContent = `${w.title} (${Math.round(totalWorkoutSeconds(w) / 60)} min)\n${w.subtitle}\n\n${w.steps.filter(x => x.type !== "rest").map(x => `• ${x.name} (${x.duration}s)`).join("\n")}`;
+        txt.textContent = `${w.title} (${Math.round(totalWorkoutSeconds(w) / 60)} min)\n${w.subtitle}\n\n${w.steps.filter(x => x.type !== "rest").map(x => `• ${x.name} (${x.manual ? x.reps : `${x.duration}s`})`).join("\n")}`;
         box.querySelector("button").classList.remove("hidden");
       } catch (e) {
         txt.textContent = e && e.code === "rate_limited" ? "Trop de demandes : réessaie dans un moment, ou lance le snack standard."
@@ -4378,6 +4640,11 @@ type : flow = mobilité, work = effort musculaire, pulse = effort cardio, rest =
     // =======================================================================
     // 14. DEMAIN & AGENDA PARTAGEABLE (pour organiser ta journée avec Claude)
     // =======================================================================
+    function gymMachinesTxt(iso) {
+      try { const w = buildGymSession(getDayPlan(iso), getCalibratedParams(), state.schedule.maxGym * 60); return w.machines || "charges + vélo/rameur"; }
+      catch (e) { return "charges + vélo/rameur"; }
+    }
+
     function agendaDay(iso) {
       const p = planDay(iso);
       const sc = state.schedule;
@@ -4387,7 +4654,7 @@ type : flow = mobilité, work = effort musculaire, pulse = effort cardio, rest =
       p.blocks.forEach(b => {
         const a = b.alloc, tot = a.cardio + a.force;
         if (b.kind === "wake") { const m = work ? 4 : 15; items.push({ start: b.t, min: m, what: `${b.label} (${m} min, classique = cardio ou lymphatique = réveil doux)` }); }
-        else if (b.kind === "gym") items.push({ start: b.t, min: sc.maxGym, what: `SALLE DE SPORT ${sc.maxGym} min (charges + vélo/rameur)` });
+        else if (b.kind === "gym") items.push({ start: b.t, min: sc.maxGym, what: `SALLE DE SPORT ${sc.maxGym} min, une machine à la fois (${gymMachinesTxt(iso)})` });
         else if (b.kind === "stack" && tot >= 60) items.push({ start: b.t, min: Math.round(tot / 60), what: `${b.label} ≈ ${Math.round(tot / 60)} min (${blockAllocTxt(a)})${b.evening ? ", sans cardio intense" : ""}` });
         else if (b.kind === "decomp") items.push({ start: b.t, min: 12, what: "Décompression avant de dormir (12 min, détente)" });
         else if (b.kind === "flash") items.push({ start: b.t, min: 4, what: "Flash bas des pistes (4 min)" });
