@@ -1620,7 +1620,7 @@
     // Deux jours durs d'affilée au maximum, jamais deux veilles de ski chargées.
     const DAY_PLAN = {
       "2026-12-07": ["medium", 60], "2026-12-08": ["hard", 70], "2026-12-09": ["recovery", 35], "2026-12-10": ["hard", 80], "2026-12-11": ["medium", 60],
-      "2026-12-12": ["hard", 85], "2026-12-13": ["medium", 65], "2026-12-14": ["hard", 90], "2026-12-15": ["medium", 65], "2026-12-16": ["hard", 85],
+      "2026-12-12": ["hard", 85], "2026-12-13": ["medium", 65], "2026-12-14": ["hard", 90], "2026-12-15": ["recovery", 35], "2026-12-16": ["hard", 85],
       "2026-12-17": ["taper", 40], "2026-12-18": ["mobility", 20], "2026-12-19": ["mobility", 20],
       "2026-12-20": ["peak", 100], "2026-12-21": ["peak", 100], "2026-12-22": ["peak", 100], "2026-12-23": ["peak", 100],
       "2026-12-24": ["peak", 100], "2026-12-25": ["peak", 100], "2026-12-26": ["peak", 100],
@@ -2143,7 +2143,8 @@
     // =======================================================================
     const TARGET_MIN = { hard: [55, 60], medium: [40, 45], recovery: [20, 20], taper: [20, 20], test: [20, 20], mobility: [0, 0], rest: [0, 0], peak: [60, 60] };
     const CARDIO_SHARE = { hard: 0.45, medium: 0.5, recovery: 0.5, taper: 0.4, test: 0.5, peak: 0.5, mobility: 0, rest: 0 };
-    const GYM_DEFAULTS = ["2026-12-10", "2026-12-14", "2026-12-16", "2026-12-30", "2027-01-04", "2027-01-06", "2027-01-08"];
+    // Jambes en salle : lun 14 et mer 16 avant le départ ; au retour lundi / mercredi / vendredi, sauf jours fériés (ven 1er jan sauté)
+    const GYM_DEFAULTS = ["2026-12-10", "2026-12-14", "2026-12-16", "2026-12-28", "2026-12-30", "2027-01-04", "2027-01-06", "2027-01-08", "2027-01-11"];
     const CARDIO_CUTOFF = 20 * 60;
     const EX_TYPES = ["ski_daily", "stack", "snack", "manual", "ski_day", "morning"];
     const LEGS = { fresh: "fraîches", normal: "normales", heavy: "lourdes", pain: "douleur" };
