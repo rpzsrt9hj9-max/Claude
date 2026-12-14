@@ -2271,7 +2271,7 @@
       }
       if (!gym) B.push({ id: "wake", kind: "wake", t: work ? ws : wake + 10, end: work ? ws + 150 : wake + 180, label: work ? "Réveil sur le chantier" : "Réveil" });
       if (total > 0) {
-        if (gym) B.push({ id: "gym", kind: "gym", t: work ? toMin(sc.leave) + 30 : Math.max(wake + 90, 9 * 60), end: 13 * 60, cap: sc.maxGym * 60, label: "Salle de sport" });
+        if (gym) B.push({ id: "gym", kind: "gym", t: work ? toMin(sc.leave) + 30 : Math.max(wake + 90, 9 * 60), end: CARDIO_CUTOFF, cap: sc.maxGym * 60, label: "Salle de sport" }); // reste dispo jusqu'à 20h si tu y vas plus tard
         else B.push({ id: "am", kind: "stack", t: work ? ws + 10 : 10 * 60, end: work ? 12 * 60 : 12 * 60 + 30, cap: work ? 1200 : 1500, label: "Stack du matin" });
         if (work) B.push({ id: "noon", kind: "stack", t: 12 * 60 + 15, end: 14 * 60, cap: 1200, label: "Stack de midi" });
         B.push({ id: "pm", kind: "stack", t: work ? 15 * 60 : 15 * 60 + 30, end: work ? we : 19 * 60, cap: 1200, label: "Stack de l'après-midi" });
